@@ -5,7 +5,7 @@ const day31: Lesson = {
   stage: "application",
   title: "Reported speech: she said that…",
   objective: "Report statements, questions and requests.",
-  builds_on: "Reported speech moves frames one step into the past and changes questions back to statement order (Day 17). Requests use ask / tell + person + to (Day 11). Section 31 of your notes (heading only; content authored for this course).",
+  builds_on: "Topic 31 of the syllabus: telling what someone said.",
   outcome: "Pass on messages accurately.",
   minutes: 25,
   explanation: [

@@ -4,9 +4,9 @@
  */
 import type { FrameId, Skill } from "@/content/types";
 import { schedule, type ReviewItem, type ReviewKind } from "@/engine/srs";
-import { reorderState } from "./reorder";
+import { reorderState, reorderStateV3 } from "./reorder";
 
-export const STATE_VERSION = 2; // 2 = days follow the syllabus order (see ./reorder)
+export const STATE_VERSION = 3; // 2 = syllabus order, 3 = Day N = syllabus topic N (see ./reorder)
 
 export type PlacementResult = {
   takenAt: string;
@@ -380,7 +380,9 @@ export function parseState(raw: string | null): LearnerState {
       version: STATE_VERSION,
     };
     // saved before the course followed the syllabus order: move progress to the new day numbers
-    return (data.version ?? 1) < 2 ? reorderState(parsed) : parsed;
+    const v = data.version ?? 1;
+    const v2 = v < 2 ? reorderState(parsed) : parsed;
+    return v < 3 ? reorderStateV3(v2) : v2;
   } catch {
     return emptyState();
   }

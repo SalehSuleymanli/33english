@@ -10,7 +10,7 @@ export const PRICES = {
 
 export const PREMIUM_FEATURES = [
   "All 33 days of the course",
-  "Days 8–33: modals, possession, passive, perfect forms, conditionals, relative clauses and more",
+  "Days 8–33: relative clauses, the perfect, the passive, conditionals, reported speech, IELTS and more",
   "All real-life scenarios",
   "Detailed progress by frame and skill",
   "Future courses and learning paths as they are released",

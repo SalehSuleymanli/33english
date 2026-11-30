@@ -2,230 +2,71 @@ import type { Teach } from "./types";
 
 export const TEACH_03: Teach = {
   day: 3,
-  summary: {
-    az: "Bu dərsdə ikinci çərçivəni, vəziyyət çərçivəsini öyrənirsiniz: Subject + am / is / are. Bu struktur kimin kim olduğunu, necə olduğunu və harada olduğunu bildirir. İngilis dilində ən çox işlənən cümlə modellərindən biridir.",
-    ru: "В этом уроке вы изучаете вторую рамку — рамку состояния: Subject + am / is / are. Эта структура говорит, кто человек, какой он и где находится. Это одна из самых частых моделей английского предложения.",
-  },
+  summary: { az: "Hərəkət haqqında danışmaq. Hərəkət ümumiyyətlə, adətən olursa → sadə forma (I play). Elə o anda davam edirsə → to be + feil-ing (I am playing). Hər ikisi indiki, keçmiş və gələcəkdə.", ru: "Как говорить о действиях. Если действие бывает вообще, обычно → простая форма (I play). Если идёт прямо сейчас → to be + глагол-ing (I am playing). Обе — в настоящем, прошедшем и будущем." },
   sections: [
     {
-      id: "meaning",
-      title: { az: "1. \"To be\" nə üçündür?", ru: "1. Зачем нужен «to be»?" },
+      id: "goal",
+      title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "Azərbaycan dilində \"Mən tələbəyəm\", \"O, yorğundur\" deyirik: \"olmaq\" mənası şəkilçi ilə (-am, -dır) ifadə olunur. İngilis dilində isə şəkilçi yoxdur, buna görə ayrıca feil lazımdır: \"to be\". İndiki zamanda onun üç forması var: am, is, are. \"I am a student\" hərfən \"Mən varam tələbə\" kimi qurulur: mübtəda + be + təsvir.",
-            ru: "В русском в настоящем времени мы говорим «Я студент», «Он устал» — глагол «быть» опускается. В английском так нельзя: в каждом предложении нужен глагол, поэтому используется «to be». В настоящем времени у него три формы: am, is, are. «I am a student» буквально звучит как «Я есть студент»: подлежащее + be + описание.",
-          },
-        },
-        {
-          kind: "tip",
-          text: {
-            az: "Qızıl qayda: ingilis cümləsində feil mütləqdir. Cümlədə başqa feil yoxdursa və siz kimisə və ya nəyisə təsvir edirsinizsə, am / is / are lazımdır.",
-            ru: "Золотое правило: в английском предложении обязательно есть глагол. Если другого глагола нет и вы описываете кого-то или что-то, нужен am / is / are.",
-          },
-        },
-        {
-          kind: "formula",
-          label: { az: "Təsdiq cümləsi", ru: "Утвердительное предложение" },
-          parts: [
-            { text: "She", role: "subject", note: { az: "Mübtəda: kim və ya nə haqqında danışırıq.", ru: "Подлежащее: о ком или о чём говорим." } },
-            { text: "is", role: "be", note: { az: "\"To be\" feili, mübtədaya uyğun forma.", ru: "Глагол «to be» в форме, согласованной с подлежащим." } },
-            { text: "a doctor / tired / at home", role: "complement", note: { az: "Təsvir: isim (kim?), sifət (necə?) və ya yer (harada?).", ru: "Описание: существительное (кто?), прилагательное (какой?) или место (где?)." } },
-          ],
-          example: "She is a doctor.",
-        },
+        { kind: "p", text: { az: "Bütün dərsi bir cədvəl izah edir: edirəm, hazırda edirəm, etdim, edirdim, edəcəm, etməkdə olacam. Hansını demək istədiyini tap — ingiliscəsi yanındadır.", ru: "Весь урок объясняет одна таблица: делаю, делаю сейчас, сделал, делал, сделаю, буду делать (в процессе). Найдите, что вы хотите сказать — английский рядом." } },
+        { kind: "tip", text: { az: "He / she / it ilə indiki sadə zamanda feilə -s artırılır: he plays. Did, do, does-dan sonra feil sadə formada qalır: Did you play?", ru: "С he / she / it в настоящем простом к глаголу добавляется -s: he plays. После did, do, does глагол остаётся в начальной форме: Did you play?" } },
+      ],
+    },
+    {
+      id: "formula",
+      title: { az: "2. Formula", ru: "2. Формула" },
+      blocks: [
+        { kind: "formula", label: { az: "S + VERB (adətən)", ru: "S + VERB (обычно)" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "play", role: "verb", note: { az: "nə edir (adətən)", ru: "что делает (обычно)" } }, { text: "football", role: "object", note: { az: "nəyi", ru: "что" } }], example: "I play football every Sunday." },
+        { kind: "formula", label: { az: "S + AM / IS / ARE + VERB-ING (hazırda)", ru: "S + AM / IS / ARE + VERB-ING (сейчас)" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "am", role: "be", note: { az: "hazırda", ru: "сейчас" } }, { text: "playing", role: "verb", note: { az: "feil + ing", ru: "глагол + ing" } }, { text: "football", role: "object", note: { az: "nəyi", ru: "что" } }], example: "I am playing football now." },
+      ],
+    },
+    {
+      id: "translate",
+      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      blocks: [
+        { kind: "p", text: { az: "Bu cədvəli yadda saxla — bütün dərs budur:", ru: "Запомните эту таблицу — в ней весь урок:" } },
+        { kind: "examples", items: [
+            { en: "I do", az: "Mən edirəm (adətən)", ru: "Я делаю (обычно)" },
+            { en: "I am doing", az: "Mən hazırda edirəm", ru: "Я делаю сейчас" },
+            { en: "I did", az: "Mən etdim", ru: "Я сделал" },
+            { en: "I was doing", az: "Mən edirdim (o vaxt)", ru: "Я делал (в тот момент)" },
+            { en: "I will do", az: "Mən edəcəm", ru: "Я сделаю" },
+            { en: "I will be doing", az: "Mən etməkdə olacam", ru: "Я буду делать (в процессе)" },
+          ] },
       ],
     },
     {
       id: "forms",
-      title: { az: "2. Am, is, are: hansı əvəzlik hansı formanı alır", ru: "2. Am, is, are: какое местоимение с какой формой" },
+      title: { az: "4. Bütün formalar", ru: "4. Все формы" },
       blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Mübtəda", ru: "Подлежащее" }, { az: "Tam forma", ru: "Полная форма" }, { az: "İxtisar", ru: "Сокращение" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["I", "I am", "I'm", "I'm from Baku."],
-            ["you", "you are", "you're", "You're right."],
-            ["he / she / it", "he is / she is / it is", "he's / she's / it's", "She's my sister. It's cold."],
-            ["we", "we are", "we're", "We're ready."],
-            ["they", "they are", "they're", "They're at work."],
-            ["Ali / my car / the book", "is", "Ali's", "Ali's at home. My car is new."],
-            ["my parents / the books", "are", "—", "My parents are teachers."],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "İxtisarlar danışıqda və qeyri-rəsmi yazıda normaldır, rəsmi yazıda (müraciət, esse) tam forma daha yaxşıdır. Qeyd: \"you\" həm tək (sən, siz), həm cəm (siz) üçün işlənir və həmişə \"are\" ilə gəlir.",
-            ru: "Сокращения нормальны в речи и неформальном письме; в официальном письме (заявление, эссе) лучше полная форма. Обратите внимание: «you» означает и «ты/вы» в единственном числе, и «вы» во множественном, и всегда используется с «are».",
-          },
-        },
-      ],
-    },
-    {
-      id: "neg-q",
-      title: { az: "3. İnkar, sual və qısa cavablar", ru: "3. Отрицание, вопрос и краткие ответы" },
-      blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Forma", ru: "Форма" }, { az: "Quruluş", ru: "Структура" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["−", "subject + am/is/are + not", "I'm not tired. He isn't (He's not) here. They aren't (They're not) ready."],
-            ["?", "Am/Is/Are + subject + …?", "Am I late? Is she a nurse? Are you OK?"],
-            ["Short +", "Yes, + pronoun + am/is/are.", "Yes, I am. Yes, she is. Yes, we are."],
-            ["Short −", "No, + pronoun + 'm not / isn't / aren't.", "No, I'm not. No, she isn't. No, we aren't."],
-            ["Wh- ?", "Wh-word + am/is/are + subject?", "Where are you? How old is he? What's your name?"],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "İnkarda \"not\" sözü \"be\" feilindən sonra gəlir. \"I am not\" yalnız \"I'm not\" kimi ixtisar olunur (\"I amn't\" deyilmir). Sual üçün \"be\" mübtədadan əvvələ keçir, köməkçi \"do\" lazım deyil: \"Are you a student?\", \"Do you are…?\" yox. Qısa təsdiq cavabında ixtisar işlənmir: \"Yes, I am\", \"Yes, I'm\" yox.",
-            ru: "В отрицании «not» ставится после глагола «be». «I am not» сокращается только как «I'm not» («I amn't» не говорят). Для вопроса «be» встаёт перед подлежащим, вспомогательный «do» не нужен: «Are you a student?», а не «Do you are…?». В кратком утвердительном ответе сокращение не используется: «Yes, I am», а не «Yes, I'm».",
-          },
-        },
-      ],
-    },
-    {
-      id: "uses",
-      title: { az: "4. \"To be\" ilə nələri deyirik", ru: "4. Что мы говорим с «to be»" },
-      blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Məna", ru: "Значение" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["name, identity", "I'm Leyla. This is my friend Murad."],
-            ["job (a/an + job)", "She's an engineer. He's a taxi driver."],
-            ["age", "I'm 25 (years old). How old are you?"],
-            ["origin, nationality", "We're from Ganja. They're Turkish."],
-            ["feelings, states", "I'm hungry. Are you OK? She's worried."],
-            ["description", "The flat is small but comfortable."],
-            ["location", "My keys are in the car. Where is the station?"],
-            ["weather, time, distance (it)", "It's sunny. It's 7 o'clock. It's 3 km from here."],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "Bir neçə vacib məqam. Peşədən əvvəl \"a/an\" mütləqdir: \"She is a doctor\". Yaş \"be\" ilə deyilir, \"have\" ilə yox: \"I am 30\", \"I have 30 years\" yox. Hava, saat və məsafə haqqında danışarkən mübtəda olaraq \"it\" işlənir, hətta Azərbaycan və ya rus dilində heç bir mübtəda olmasa belə: \"Soyuqdur\" / «Холодно» → It's cold.",
-            ru: "Несколько важных моментов. Перед профессией обязателен «a/an»: «She is a doctor». Возраст выражается через «be», а не «have»: «I am 30», а не «I have 30 years». О погоде, времени и расстоянии говорят с подлежащим «it», хотя в русском подлежащего нет: «Холодно» → It's cold.",
-          },
-        },
-        {
-          kind: "p",
-          text: {
-            az: "Hiss və vəziyyətlərin bir çoxu ingilis dilində sifətdir və \"be\" ilə işlənir, halbuki Azərbaycan və rus dillərində onlar feil kimi səslənə bilər: \"I am hungry\" (acmışam), \"I am afraid\" (qorxuram), \"I am late\" (gecikirəm), \"I am interested in music\" (musiqi ilə maraqlanıram).",
-            ru: "Многие чувства и состояния в английском выражаются прилагательными с «be», хотя в русском это глаголы: «I am hungry» (я голоден / хочу есть), «I am afraid» (я боюсь), «I am late» (я опаздываю), «I am interested in music» (я интересуюсь музыкой).",
-          },
-        },
-      ],
-    },
-    {
-      id: "pronouns",
-      title: { az: "5. Şəxs əvəzlikləri və yiyəlik sözləri", ru: "5. Личные и притяжательные местоимения" },
-      blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Mübtəda", ru: "Подлежащее" }, { az: "Yiyəlik", ru: "Притяжательное" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["I", "my", "I'm Aysel. My brother is a pilot."],
-            ["you", "your", "You're kind. Your English is good."],
-            ["he", "his", "He's busy. His phone is off."],
-            ["she", "her", "She's at work. Her office is big."],
-            ["it", "its", "It's a nice café. Its coffee is great."],
-            ["we", "our", "We're neighbours. Our flat is on the 5th floor."],
-            ["they", "their", "They're students. Their teacher is strict."],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "Azərbaycan dilində \"o\" həm kişi, həm qadın, həm də əşya üçündür. İngilis dilində isə seçim etməlisiniz: kişi → he, qadın → she, əşya və heyvan → it. Bu, azərbaycanlıların ən çox səhv etdiyi yerlərdən biridir.",
-            ru: "В русском род есть, поэтому «он/она» выбирать привычно. Но в английском предметы почти всегда «it», даже если в русском они мужского или женского рода: «стол — он» → the table — it, «машина — она» → the car — it.",
-          },
-        },
-      ],
-    },
-    {
-      id: "compare",
-      title: { az: "6. Müqayisə: be yoxsa başqa feil?", ru: "6. Сравнение: be или другой глагол?" },
-      blocks: [
-        {
-          kind: "compare",
-          items: [
-            {
-              en: "I am a teacher. / I teach English.",
-              text: {
-                az: "Birincidə kim olduğumu deyirəm (vəziyyət, 2-ci çərçivə). İkincidə nə etdiyimi deyirəm (hərəkət, 3-cü çərçivə). Bunları qarışdırmayın: \"I am teach\" səhvdir.",
-                ru: "В первом я говорю, кто я (состояние, рамка 2). Во втором — что я делаю (действие, рамка 3). Не смешивайте их: «I am teach» — ошибка.",
-              },
-            },
-            {
-              en: "I agree. (not: I am agree)",
-              text: {
-                az: "\"Agree\" feildir, sifət deyil, ona görə \"be\" lazım deyil. Eyni şey like, want, know, think üçün də keçərlidir: \"I like it\", \"I am like it\" yox.",
-                ru: "«Agree» — глагол, а не прилагательное, поэтому «be» не нужен. То же с like, want, know, think: «I like it», а не «I am like it».",
-              },
-            },
-            {
-              en: "It is cold. / I am cold.",
-              text: {
-                az: "\"It is cold\" — hava soyuqdur. \"I am cold\" — mən üşüyürəm. Hər ikisi düzgündür, amma mənaları fərqlidir.",
-                ru: "«It is cold» — на улице/в комнате холодно. «I am cold» — мне холодно. Оба верны, но значат разное.",
-              },
-            },
-          ],
-        },
+        { kind: "table", head: [{ az: "Zaman", ru: "Время" }, { az: "Sadə", ru: "Простое" }, { az: "Davamedici", ru: "Длительное" }], rows: [["Present +", "I play · he plays", "I am playing"], ["Present ? −", "Do you play? · I don't play", "Are you playing? · I'm not playing"], ["Past +", "I played", "I was playing"], ["Past ? −", "Did you play? · I didn't play", "Were you playing? · I wasn't playing"], ["Future +", "I will play", "I will be playing"], ["Future ? −", "Will you play? · I won't play", "Will you be playing? · I won't be playing"]] },
       ],
     },
     {
       id: "examples",
-      title: { az: "7. Nümunələr və tərcümələr", ru: "7. Примеры с переводом" },
+      title: { az: "5. Nümunələr", ru: "5. Примеры" },
       blocks: [
-        {
-          kind: "examples",
-          items: [
-            { en: "Hi, I'm Kamran. I'm a designer.", az: "Salam, mən Kamranam. Dizaynerəm.", ru: "Привет, я Камран. Я дизайнер." },
-            { en: "My sister is 19. She's a student.", az: "Bacım 19 yaşındadır. O, tələbədir.", ru: "Моей сестре 19. Она студентка." },
-            { en: "We're not from here. We're from Lankaran.", az: "Biz buralı deyilik. Lənkərandanıq.", ru: "Мы не отсюда. Мы из Ленкорани." },
-            { en: "Is this seat free? — Yes, it is.", az: "Bu yer boşdur? — Bəli.", ru: "Это место свободно? — Да." },
-            { en: "Are they your colleagues? — No, they aren't. They're my cousins.", az: "Onlar sənin həmkarlarındır? — Yox. Əmim uşaqlarıdır.", ru: "Это твои коллеги? — Нет. Это мои двоюродные братья." },
-            { en: "I'm sorry, I'm late.", az: "Bağışlayın, gecikmişəm.", ru: "Извините, я опоздал." },
-            { en: "The museum is closed on Mondays.", az: "Muzey bazar ertəsi bağlıdır.", ru: "По понедельникам музей закрыт." },
-            { en: "Where are my glasses? — They're on the table.", az: "Eynəyim haradadır? — Masanın üstündədir.", ru: "Где мои очки? — На столе." },
-            { en: "How are you? — I'm fine, thanks.", az: "Necəsən? — Yaxşıyam, sağ ol.", ru: "Как дела? — Хорошо, спасибо." },
-            { en: "It's very hot today.", az: "Bu gün çox istidir.", ru: "Сегодня очень жарко." },
-            { en: "Your idea is interesting.", az: "Sənin fikrin maraqlıdır.", ru: "Твоя идея интересная." },
-            { en: "What's your phone number?", az: "Telefon nömrən neçədir?", ru: "Какой у тебя номер телефона?" },
-          ],
-        },
+        { kind: "examples", items: [
+            { en: "She works at a bank.", az: "O, bankda işləyir.", ru: "Она работает в банке." },
+            { en: "He is working now.", az: "O, hazırda işləyir.", ru: "Он сейчас работает." },
+            { en: "I watched a film yesterday.", az: "Dünən film izlədim.", ru: "Вчера я посмотрел фильм." },
+            { en: "The boy you told me about was playing outside.", az: "Dediyin oğlan çöldə oynayırdı.", ru: "Мальчик, о котором ты говорил, играл на улице." },
+            { en: "Tomorrow at nine Tofig will be working.", az: "Sabah saat doqquzda Tofiq işləməkdə olacaq.", ru: "Завтра в девять Тофиг будет работать." },
+            { en: "Do you play football?", az: "Futbol oynayırsan?", ru: "Ты играешь в футбол?" },
+          ] },
       ],
     },
     {
       id: "mistakes",
-      title: { az: "8. Tipik səhvlər", ru: "8. Типичные ошибки" },
+      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        {
-          kind: "mistakes",
-          items: [
-            { wrong: "I student.", right: "I am a student.", why: { az: "Feil buraxılıb. Azərbaycan dilində \"-am\" şəkilçisi var, ingilis dilində isə \"am\" ayrıca sözdür. Peşədən əvvəl \"a\" da lazımdır.", ru: "Пропущен глагол. В русском «быть» в настоящем опускается, в английском — нет. Перед профессией нужен ещё «a»." } },
-            { wrong: "She is teacher.", right: "She is a teacher.", why: { az: "Tək saylı peşədən əvvəl \"a/an\" mütləqdir.", ru: "Перед профессией в единственном числе обязателен «a/an»." } },
-            { wrong: "I have 25 years.", right: "I am 25 (years old).", why: { az: "Yaş \"be\" ilə deyilir. \"Have\" burada mümkün deyil.", ru: "Возраст выражается через «be». «Have» здесь невозможен." } },
-            { wrong: "I am agree with you.", right: "I agree with you.", why: { az: "Agree feildir. Feildən əvvəl \"am\" qoyulmur.", ru: "Agree — глагол. Перед ним «am» не ставится." } },
-            { wrong: "Do you are tired?", right: "Are you tired?", why: { az: "\"Be\" ilə sual üçün \"do\" lazım deyil; \"be\" özü önə keçir.", ru: "В вопросе с «be» не нужен «do»; «be» сам выходит вперёд." } },
-            { wrong: "Is cold today.", right: "It is cold today.", why: { az: "İngilis cümləsində mübtəda mütləqdir. Hava üçün \"it\" işlənir.", ru: "В английском предложении подлежащее обязательно. Для погоды — «it»." } },
-            { wrong: "My brother, she is a doctor.", right: "My brother is a doctor. He is…", why: { az: "Kişi üçün he, qadın üçün she. Bir mübtədanı iki dəfə təkrar etmirik.", ru: "Для мужчины he, для женщины she. Подлежащее не повторяем дважды." } },
-            { wrong: "Are you hungry? — Yes, I'm.", right: "Yes, I am.", why: { az: "Qısa təsdiq cavabında ixtisar edilmir.", ru: "В кратком утвердительном ответе сокращение не используется." } },
-          ],
-        },
+        { kind: "mistakes", items: [{ wrong: "He play football.", right: "He plays football.", why: { az: "He / she / it → -s.", ru: "He / she / it → -s." } }, { wrong: "Did you played?", right: "Did you play?", why: { az: "Did-dən sonra sadə forma.", ru: "После did — начальная форма." } }, { wrong: "I am play now.", right: "I am playing now.", why: { az: "Hazırda → feil + ing.", ru: "Сейчас → глагол + ing." } }, { wrong: "I playing football.", right: "I am playing football.", why: { az: "-ing-dən əvvəl am / is / are lazımdır.", ru: "Перед -ing нужен am / is / are." } }] },
       ],
     },
   ],
   recap: [
-    { az: "İngilis cümləsində feil mütləqdir: təsvir üçün am / is / are işlədin.", ru: "В английском предложении обязателен глагол: для описания используйте am / is / are." },
-    { az: "I → am; he, she, it → is; you, we, they → are.", ru: "I → am; he, she, it → is; you, we, they → are." },
-    { az: "İnkar: am/is/are + not. Sual: Am/Is/Are + mübtəda? \"Do\" lazım deyil.", ru: "Отрицание: am/is/are + not. Вопрос: Am/Is/Are + подлежащее? «Do» не нужен." },
-    { az: "Peşədən əvvəl a/an, yaş \"be\" ilə, hava və saat \"it\" ilə.", ru: "Перед профессией a/an, возраст через «be», погода и время через «it»." },
+    { az: "Adətən → I do; hazırda → I am doing.", ru: "Обычно → I do; сейчас → I am doing." },
+    { az: "Etdim → I did; edirdim → I was doing.", ru: "Сделал → I did; делал (в процессе) → I was doing." },
+    { az: "Edəcəm → I will do; etməkdə olacam → I will be doing.", ru: "Сделаю → I will do; буду делать → I will be doing." },
   ],
 };

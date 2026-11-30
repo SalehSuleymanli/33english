@@ -18,7 +18,7 @@ export const SCENARIOS: Scenario[] = [
     id: "first-meeting",
     title: "Meeting someone new",
     summary: "Introduce yourself, ask where someone is from, and keep the conversation going.",
-    afterDay: 3,
+    afterDay: 2,
     frames: ["states", "actions"],
     dialogue: {
       title: "At a friend's party",
@@ -47,7 +47,7 @@ export const SCENARIOS: Scenario[] = [
     id: "directions",
     title: "Asking for directions",
     summary: "Ask where something is and understand simple directions.",
-    afterDay: 2,
+    afterDay: 1,
     frames: ["existence", "states"],
     dialogue: {
       title: "Looking for a pharmacy",
@@ -76,7 +76,7 @@ export const SCENARIOS: Scenario[] = [
     id: "cafe-order",
     title: "Ordering at a café",
     summary: "Order food and drink, ask what there is, and pay.",
-    afterDay: 5,
+    afterDay: 3,
     frames: ["existence", "modals", "possession"],
     dialogue: {
       title: "Breakfast order",
@@ -107,7 +107,7 @@ export const SCENARIOS: Scenario[] = [
     id: "routine",
     title: "Talking about your day",
     summary: "Describe your routine and ask about someone else's.",
-    afterDay: 5,
+    afterDay: 3,
     frames: ["actions"],
     dialogue: {
       title: "New colleagues",
@@ -135,7 +135,7 @@ export const SCENARIOS: Scenario[] = [
     id: "trip-story",
     title: "Your last trip",
     summary: "Talk about a past trip: where you went, what you did, how it was.",
-    afterDay: 6,
+    afterDay: 3,
     frames: ["actions", "states"],
     dialogue: {
       title: "Back from holiday",
@@ -165,7 +165,7 @@ export const SCENARIOS: Scenario[] = [
     id: "experiences",
     title: "Have you ever…?",
     summary: "Share life experiences and ask follow-up questions.",
-    afterDay: 16,
+    afterDay: 11,
     frames: ["actions"],
     dialogue: {
       title: "Getting to know each other",
@@ -193,7 +193,7 @@ export const SCENARIOS: Scenario[] = [
     id: "plans",
     title: "Explaining your plans",
     summary: "Talk about what you're going to do and why.",
-    afterDay: 18,
+    afterDay: 13,
     frames: ["actions", "modals"],
     dialogue: {
       title: "Weekend plans",
@@ -221,7 +221,7 @@ export const SCENARIOS: Scenario[] = [
     id: "interview",
     title: "A job interview",
     summary: "Answer common interview questions about your experience and skills.",
-    afterDay: 29,
+    afterDay: 28,
     frames: ["actions", "modals", "states"],
     dialogue: {
       title: "Customer service interview",
@@ -251,7 +251,7 @@ export const SCENARIOS: Scenario[] = [
     id: "workplace",
     title: "Updates at work",
     summary: "Give and ask for updates on tasks — clearly and politely.",
-    afterDay: 30,
+    afterDay: 29,
     frames: ["passive", "actions"],
     dialogue: {
       title: "Monday stand-up",
@@ -279,7 +279,7 @@ export const SCENARIOS: Scenario[] = [
     id: "opinions",
     title: "Sharing an opinion",
     summary: "Give your opinion, compare options and explain why.",
-    afterDay: 14,
+    afterDay: 16,
     frames: ["states"],
     dialogue: {
       title: "City or countryside?",
@@ -307,7 +307,7 @@ export const SCENARIOS: Scenario[] = [
     id: "disagree",
     title: "Disagreeing politely",
     summary: "Disagree without sounding rude, and suggest an alternative.",
-    afterDay: 27,
+    afterDay: 26,
     frames: ["modals", "states"],
     dialogue: {
       title: "Planning a team event",
@@ -335,7 +335,7 @@ export const SCENARIOS: Scenario[] = [
     id: "airport",
     title: "At the airport",
     summary: "Check in, ask about delays and find your gate.",
-    afterDay: 21,
+    afterDay: 17,
     frames: ["passive", "modals", "existence"],
     dialogue: {
       title: "A delayed flight",

@@ -5,9 +5,9 @@ export const EXAM_FOUNDATION: Test = {
   kind: "exam",
   title: { en: "Foundation grammar exam", az: "Təməl qrammatika imtahanı", ru: "Экзамен по базовой грамматике" },
   description: {
-    en: "Days 1–10: there is, to be, simple and continuous tenses, modals and have — in the present, past and future. New sentences, not copied from the lessons.",
-    az: "1–10-cu günlər: there is, to be, sadə və davamedici zamanlar, modal feillər və have — indiki, keçmiş və gələcək zamanda. Dərslərdən köçürülməmiş yeni cümlələr.",
-    ru: "Дни 1–10: there is, to be, простые и длительные времена, модальные глаголы и have — в настоящем, прошедшем и будущем. Новые предложения, не из уроков.",
+    en: "Days 1–5: there is, to be, simple and continuous tenses, modals and have — in the present, past and future. New sentences, not copied from the lessons.",
+    az: "1–5-ci günlər: there is, to be, sadə və davamedici zamanlar, modal feillər və have — indiki, keçmiş və gələcək zamanda. Dərslərdən köçürülməmiş yeni cümlələr.",
+    ru: "Дни 1–5: there is, to be, простые и длительные времена, модальные глаголы и have — в настоящем, прошедшем и будущем. Новые предложения, не из уроков.",
   },
   minutes: 20,
   timed: true,

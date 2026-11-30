@@ -5,9 +5,9 @@ export const EXAM_COMMUNICATION: Test = {
   kind: "exam",
   title: { en: "Communication grammar exam", az: "Ünsiyyət qrammatika imtahanı", ru: "Экзамен «Общение»" },
   description: {
-    en: "Days 20–33: feelings, conditionals, used to, preferences, connectors, -ing or to, modal + have + V3, complex passives, reported speech and storytelling.",
-    az: "20–33-cü günlər: hisslər, şərt cümlələri, used to, üstünlük, bağlayıcılar, -ing və ya to, modal + have + V3, mürəkkəb passive, dolayı nitq və hekayə.",
-    ru: "Дни 20–33: чувства, условные предложения, used to, предпочтения, связки, -ing или to, модальный + have + V3, сложный пассив, косвенная речь и рассказ.",
+    en: "Days 17–33: feelings, conditionals, used to, preferences, connectors, -ing or to, modal + have + V3, complex passives, reported speech and storytelling.",
+    az: "17–33-cü günlər: hisslər, şərt cümlələri, used to, üstünlük, bağlayıcılar, -ing və ya to, modal + have + V3, mürəkkəb passive, dolayı nitq və hekayə.",
+    ru: "Дни 17–33: чувства, условные предложения, used to, предпочтения, связки, -ing или to, модальный + have + V3, сложный пассив, косвенная речь и рассказ.",
   },
   minutes: 20,
   timed: true,

@@ -111,10 +111,10 @@ describe("achievements and placement", () => {
   });
   it("placement suggests a start day", () => {
     const all = Object.fromEntries(PLACEMENT.map((q) => [q.id, q.answer]));
-    expect(scorePlacement(all)).toMatchObject({ score: 18, suggestedStartDay: 20, band: "connector" });
+    expect(scorePlacement(all)).toMatchObject({ score: 18, suggestedStartDay: 17, band: "connector" });
     expect(scorePlacement({}).suggestedStartDay).toBe(1);
     const foundationOnly = Object.fromEntries(PLACEMENT.filter((q) => !["combination", "communication"].includes(q.area)).map((q) => [q.id, q.answer]));
-    expect(scorePlacement(foundationOnly).suggestedStartDay).toBe(11);
+    expect(scorePlacement(foundationOnly).suggestedStartDay).toBe(6);
   });
 });
 
@@ -130,11 +130,41 @@ describe("course reorder (v2)", () => {
       vocab: {},
       bookmarks: {},
     };
+    const { v3ExerciseId } = await import("@/lib/learner/reorder");
     const s = parseState(JSON.stringify(old));
-    expect(Object.keys(s.lessons).map(Number).sort((a, b) => a - b)).toEqual([5, 19]);
-    expect(s.attempts[0]).toMatchObject({ exerciseId: "d28-p01", day: 28 });
-    expect(s.review["d19-p02"]).toMatchObject({ day: 19 });
-    // a state already on v2 is left alone
-    expect(Object.keys(parseState(JSON.stringify(s)).lessons).map(Number).sort((a, b) => a - b)).toEqual([5, 19]);
+    // v1 11 (passive) → v2 19 → v3 14; v1 12 no longer exists; v1 5 → v3 3, which also needs v2 6 and 7 → started
+    expect(Object.keys(s.lessons).map(Number).sort((a, b) => a - b)).toEqual([3, 14]);
+    expect(s.lessons[14].status).toBe("completed");
+    expect(s.lessons[3].status).toBe("started");
+    expect(s.attempts[0].exerciseId).toBe(v3ExerciseId("d28-p01"));
+    // a state already on the current version is left alone
+    expect(Object.keys(parseState(JSON.stringify(s)).lessons).map(Number).sort((a, b) => a - b)).toEqual([3, 14]);
+  });
+});
+
+describe("course rebuild (v3)", () => {
+  it("merged days need every source lesson; split days inherit; exercises keep their history", async () => {
+    const { parseState } = await import("@/lib/learner/state");
+    const { V3_IDS } = await import("@/lib/learner/reorder-v3-ids");
+    const now = new Date().toISOString();
+    const done = (day: number) => ({ day, status: "completed", startedAt: now, updatedAt: now });
+    const v2 = {
+      version: 2,
+      lessons: { 1: done(1), 2: done(2), 3: done(3), 14: done(14), 28: done(28) },
+      attempts: [],
+      review: { "d14-p01": { itemId: "d14-p01", kind: "exercise", day: 14, box: 2, dueAt: now, lapses: 0, reviews: 1, updatedAt: now } },
+      vocab: {},
+      bookmarks: {},
+    };
+    const s = parseState(JSON.stringify(v2));
+    expect(s.lessons[1].status).toBe("completed"); // v2 1 + 2 both done
+    expect(s.lessons[2].status).toBe("started"); // v2 3 done, 4 not
+    expect(s.lessons[9].status).toBe("completed"); // as … as ← v2 14
+    expect(s.lessons[16].status).toBe("completed"); // the difference ← v2 14
+    expect(s.lessons[27].status).toBe("completed"); // prepositions ← v2 28
+    expect(s.lessons[30].status).toBe("completed"); // as / like ← v2 28
+    const id = V3_IDS["d14-p01"];
+    expect(id).toBeTruthy();
+    expect(s.review[id]).toMatchObject({ box: 2, day: Number(id.slice(1, 3)) });
   });
 });

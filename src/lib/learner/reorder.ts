@@ -1,3 +1,5 @@
+import { V3_IDS } from "./reorder-v3-ids";
+
 /**
  * Course reorder (v2): the 33 days now follow the order of the original
  * syllabus. Progress saved under the old day numbers is moved to the new ones,
@@ -71,5 +73,56 @@ export function reorderState<T extends Shape>(s: T): T {
   }
   const reday = <V extends { day: number }>(rec: Record<string, V>) =>
     Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, { ...v, day: newDay(v.day) ?? 0 }])) as Record<string, V>;
+  return { ...s, lessons, attempts, review: review as T["review"], vocab: reday(s.vocab), bookmarks: reday(s.bookmarks) };
+}
+
+/* ---------------- v3: Day N = topic N of the syllabus (30 Nov 2026) ---------------- */
+
+
+/** v3 day ← the v2 days it was built from. Merged days list several; split days repeat a source. */
+export const V3_FROM_V2: Record<number, number[]> = {
+  1: [1, 2], 2: [3, 4], 3: [5, 6, 7], 4: [8, 9], 5: [10], 6: [11], 7: [12], 8: [13], 9: [14], 10: [15],
+  11: [16], 12: [17], 13: [18], 14: [19], 15: [20], 16: [14], 17: [21], 18: [22], 19: [23], 20: [24],
+  21: [25], 22: [26], 23: [27], 24: [27], 25: [26], 26: [27], 27: [28], 28: [29], 29: [30], 30: [28],
+  31: [31], 32: [32], 33: [33],
+};
+
+/** v2 day → main v3 day (for things tied to one day: answers, saved words, bookmarks). */
+export const V2_TO_V3: Record<number, number> = {
+  1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 6: 3, 7: 3, 8: 4, 9: 4, 10: 5, 11: 6, 12: 7, 13: 8, 14: 9, 15: 10, 16: 11,
+  17: 12, 18: 13, 19: 14, 20: 15, 21: 17, 22: 18, 23: 19, 24: 20, 25: 21, 26: 22, 27: 23, 28: 27, 29: 28,
+  30: 29, 31: 31, 32: 32, 33: 33,
+};
+
+/** Old exercise id → new id; exercises that no longer exist get an "old:" prefix so they never clash. */
+export function v3ExerciseId(id: string): string {
+  if (!/^d\d\d-/.test(id)) return id;
+  return V3_IDS[id] ?? `old:${id}`;
+}
+
+type LessonRec = { day: number; status: string; updatedAt?: string };
+
+/** A merged day counts as completed only when every lesson it was built from was completed. */
+export function reorderStateV3<T extends Shape>(s: T): T {
+  const lessons: Record<number, T["lessons"][number]> = {};
+  for (const [nd, srcs] of Object.entries(V3_FROM_V2)) {
+    const recs = srcs.map((d) => s.lessons[d] as unknown as LessonRec | undefined).filter(Boolean) as LessonRec[];
+    if (!recs.length) continue;
+    const all = recs.length === srcs.length && recs.every((r) => r.status === "completed");
+    const latest = [...recs].sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""))[0];
+    lessons[Number(nd)] = { ...(latest as object), day: Number(nd), status: all ? "completed" : "started" } as T["lessons"][number];
+  }
+  const attempts: T["attempts"] = s.attempts.map((a) => {
+    const id = v3ExerciseId(a.exerciseId);
+    return { ...a, exerciseId: id, day: dayOfId(id, V2_TO_V3[a.day] ?? 0) };
+  });
+  const review: Record<string, T["review"][string]> = {};
+  for (const v of Object.values(s.review)) {
+    const id = v3ExerciseId(v.itemId);
+    if (id.startsWith("old:")) continue; // that exercise no longer exists
+    review[id] = { ...v, itemId: id, day: dayOfId(id, V2_TO_V3[v.day] ?? 0) } as T["review"][string];
+  }
+  const reday = <V extends { day: number }>(rec: Record<string, V>) =>
+    Object.fromEntries(Object.entries(rec).map(([k, v]) => [k, { ...v, day: V2_TO_V3[v.day] ?? v.day }])) as Record<string, V>;
   return { ...s, lessons, attempts, review: review as T["review"], vocab: reday(s.vocab), bookmarks: reday(s.bookmarks) };
 }
