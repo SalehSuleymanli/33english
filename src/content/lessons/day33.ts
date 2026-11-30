@@ -5,14 +5,14 @@ const day33: Lesson = {
   stage: "application",
   title: "IELTS: exam-ready English",
   objective: "Use the six frames to structure IELTS-style speaking answers and short essays.",
-  builds_on: "Exams reward range: using many frames and linking them. Everything from Days 1–32 becomes a toolkit. Section 33 of your notes (heading only; content authored for this course).",
+  builds_on: "Topic 33 of the syllabus: IELTS. No new grammar — everything from Days 1–32 becomes an exam toolkit.",
   outcome: "Answer exam-style speaking questions with confidence.",
   minutes: 30,
   explanation: [
     "Exam speaking tests like IELTS score you on **fluency and coherence, vocabulary, grammatical range and accuracy, and pronunciation**. This lesson prepares you for the format — it is not an official IELTS assessment.",
     "**Show range by moving between frames**. One answer can use existence (There are many parks…), states (It's quite busy…), actions (I usually go…), modals (You can…), possession (It has…) and passive (It was built…).",
     "**Extend every answer** with a simple formula: **Answer → Reason → Example → (Contrast)**. 'Yes, I do (answer), because it helps me relax (reason). For example, I go running every Saturday (example). Although it's hard in winter… (contrast).'",
-    "For **Part 2** (a 1–2 minute talk), use the cue card as your structure and the story tenses from Day 32. For **Part 3** (discussion), give opinions with In my opinion…, compare with Day 22–23 forms, and speculate with might / could / would.",
+    "For **Part 2** (a 1–2 minute talk), use the cue card as your structure and the story tenses from Day 32. For **Part 3** (discussion), give opinions with In my opinion…, compare with Day 18–19 forms, and speculate with might / could / would.",
     "For **writing**, organize ideas: introduction (rephrase the question + your view), two body paragraphs (one idea each, with an example), conclusion. Use connectors: Firstly, Moreover, However, On the other hand, In conclusion.",
   ],
   patterns: [
@@ -50,7 +50,7 @@ const day33: Lesson = {
     { wrong: "In my opinion, I think that…", right: "In my opinion, … / I think that…", why: "Choose one opinion phrase — both together repeat the idea." },
     { wrong: "Nowadays, technology is very very important.", right: "Nowadays, technology plays an essential role in our lives.", why: "Show vocabulary range instead of repeating very." },
     { wrong: "Firstly… Secondly… Thirdly… Fourthly…", right: "Firstly… Moreover… However… In conclusion…", why: "Vary connectors; use them to show logic, not just numbers." },
-    { wrong: "I am agree with this opinion.", right: "I agree with this opinion.", why: "Frame mixing still costs marks at any level (Day 3!)." },
+    { wrong: "I am agree with this opinion.", right: "I agree with this opinion.", why: "Frame mixing still costs marks at any level (Day 2!)." },
   ],
   guided: {
     goal: "Build an extended answer: I enjoy cooking because it helps me relax, for example on Sunday evenings.",

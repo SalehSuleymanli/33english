@@ -5,9 +5,9 @@ export const EXAM_EXPANSION: Test = {
   kind: "exam",
   title: { en: "Expansion grammar exam", az: "Genişlənmə qrammatika imtahanı", ru: "Экзамен «Расширение»" },
   description: {
-    en: "Days 11–19: want someone to, comparisons, who / which / that, as … as, it + adjective + to, perfect tenses, question words, going to and the passive.",
-    az: "11–19-cu günlər: want someone to, müqayisə, who / which / that, as … as, it + sifət + to, Perfect zamanlar, sual sözləri, going to və passive.",
-    ru: "Дни 11–19: want someone to, сравнения, who / which / that, as … as, it + прилагательное + to, времена Perfect, вопросительные слова, going to и пассив.",
+    en: "Days 6–16: want someone to, comparisons, who / which / that, as … as, it + adjective + to, perfect tenses, question words, going to and the passive.",
+    az: "6–16-cı günlər: want someone to, müqayisə, who / which / that, as … as, it + sifət + to, Perfect zamanlar, sual sözləri, going to və passive.",
+    ru: "Дни 6–16: want someone to, сравнения, who / which / that, as … as, it + прилагательное + to, времена Perfect, вопросительные слова, going to и пассив.",
   },
   minutes: 20,
   timed: true,

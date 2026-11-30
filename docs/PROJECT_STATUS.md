@@ -1,5 +1,15 @@
 # Project status
 
+## 30 November 2026 — Day N = syllabus topic N (course rebuild v3)
+
+Approved by the founder in the plan doc "33English — yeni dərs planı". Every day now teaches exactly topic N of the founder's list (STRUCTURES, 1–33).
+
+- Days 1–4 merge what used to take 9 days: there is (all tenses + no need to / flying car / for you / the boy you told me about), to be, S + V simple and continuous (one 6-row translation table), modals with can / be able to.
+- New split days: 16 the difference, 22 each other / either / neither, 23 despite / according to, 24 whether / although, 25 prefer / would rather, 26 not only / the thing is, 27 prepositions, 30 as / like, so / such, -ing or to.
+- All 33 AZ/RU explanations rewritten translation-first (formula → translation table → forms → examples → mistakes); perfect tenses are taught only through translation (etmişəm = have done, etmişdim = had done). Source data: `scripts/teach_v3/*.py`, generator `scripts/teach_v3/gen.py`; lessons rebuilt by `scripts/rebuild_v3.py` with `scripts/lessonkit.py`.
+- Stages: Foundation 1–5, Expansion 6–10, Combination 11–16, Communication 17–27, Application 28–33. Exams: 1–5, 6–16, 17–33. Placement: builder → Day 6, connector → Day 17. Free days stay 1–7.
+- Progress migration: browser state v3 (`src/lib/learner/reorder.ts`, exact exercise-id map in `reorder-v3-ids.ts`); Supabase `supabase/migrations/20261130000000_course_rebuild_v3.sql` (run once by the owner before release). A merged day counts as completed only if all its source lessons were completed.
+
 ## November 2026 — course follows the syllabus order
 
 The 33 days now follow the order of the founder's original syllabus (STRUCTURES PDF, topics 1–33).

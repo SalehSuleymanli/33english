@@ -2,160 +2,68 @@ import type { Teach } from "./types";
 
 export const TEACH_26: Teach = {
   day: 26,
-  summary: {
-    az: "Bu dərsdə seçim və qarşılıqlı münasibət ifadə edən strukturları öyrənirsiniz: each other / one another, either … or, neither … nor, both … and, prefer və would rather. Bunlar seçim etmək, qərar vermək və fikir bildirmək üçün lazımdır.",
-    ru: "В этом уроке вы изучите структуры для выбора и взаимных отношений: each other / one another, either … or, neither … nor, both … and, prefer и would rather. Они нужны, чтобы выбирать, принимать решения и выражать предпочтения.",
-  },
+  summary: { az: "Danışığı təbii edən ifadələr: not only … but also (təkcə … deyil, həm də), the thing is (məsələ ondadır ki), the main question is (əsas sual …-dır).", ru: "Фразы, которые делают речь естественной: not only … but also (не только …, но и), the thing is (дело в том, что), the main question is (главный вопрос — …)." },
   sections: [
     {
-      id: "each-other",
-      title: { az: "1. Each other / one another: bir-birini", ru: "1. Each other / one another: друг друга" },
+      id: "goal",
+      title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "\"Each other\" qarşılıqlı hərəkəti bildirir: \"They love each other\" — onlar bir-birini sevirlər. \"One another\" eyni mənadadır, bir az daha rəsmidir və adətən ikidən çox şəxs üçün işlənir. \"Themselves\" ilə qarışdırmayın: \"They looked at each other\" (bir-birinə baxdılar) ≠ \"They looked at themselves\" (hər biri özünə baxdı).",
-            ru: "«Each other» выражает взаимное действие: «They love each other» — они любят друг друга. «One another» значит то же, звучит чуть официальнее и обычно для более чем двух людей. Не путайте с «themselves»: «They looked at each other» (посмотрели друг на друга) ≠ «They looked at themselves» (каждый посмотрел на себя).",
-          },
-        },
+        { kind: "p", text: { az: "Bu ifadələr fikir bildirəndə və mübahisədə lazımdır, IELTS danışığında da çox işə yarayır. Hər birini hazır qəlib kimi öyrən.", ru: "Эти фразы нужны, когда высказываешь мнение и споришь, и очень полезны на устной части IELTS. Учите их как готовые шаблоны." } },
       ],
     },
     {
-      id: "either",
-      title: { az: "2. Both … and, either … or, neither … nor", ru: "2. Both … and, either … or, neither … nor" },
+      id: "formula",
+      title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Quruluş", ru: "Структура" }, { az: "Məna", ru: "Значение" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["both A and B", "həm A, həm B / и A, и B", "Both my brother and my sister live abroad."],
-            ["either A or B", "ya A, ya da B / либо A, либо B", "You can pay either by card or in cash."],
-            ["neither A nor B", "nə A, nə də B / ни A, ни B", "Neither my wife nor I like horror films."],
-            ["either (of them)", "hər hansı biri (ikidən) / любой из двух", "Either day is fine for me."],
-            ["neither (of them)", "heç biri (ikidən) / ни один из двух", "Neither answer is correct."],
-            ["not … either", "də … yox / тоже не", "I don't like it either."],
-            ["So do I / Neither do I", "mən də / я тоже (не)", "I love tea. — So do I. I don't smoke. — Neither do I."],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "\"Neither … nor\" özü inkardır, ona görə feil təsdiq formasında olur: \"Neither of them came\", \"Neither of them didn't come\" yox. Azərbaycan dilində \"nə ... nə də gəlmədi\" deyirik (iki inkar), ingilis dilində isə bu mümkün deyil. Rus dilində də «ни … ни … не пришёл» — eyni səhvin mənbəyi.",
-            ru: "«Neither … nor» само является отрицанием, поэтому глагол в утвердительной форме: «Neither of them came», а не «Neither of them didn't come». По-русски мы говорим «ни один из них не пришёл» — с двойным отрицанием, а в английском так нельзя.",
-          },
-        },
-        {
-          kind: "formula",
-          label: { az: "Neither … nor", ru: "Neither … nor" },
-          parts: [
-            { text: "Neither", role: "negation", note: { az: "Nə (inkar artıq buradadır).", ru: "Ни (отрицание уже здесь)." } },
-            { text: "Ali", role: "subject", note: { az: "Birinci.", ru: "Первый." } },
-            { text: "nor", role: "connector", note: { az: "nə də.", ru: "ни." } },
-            { text: "Murad", role: "subject", note: { az: "İkinci; feil ona uyğunlaşır.", ru: "Второй; глагол согласуется с ним." } },
-            { text: "was there", role: "verb", note: { az: "Feil təsdiqdə!", ru: "Глагол в утвердительной форме!" } },
-          ],
-          example: "Neither Ali nor Murad was there.",
-        },
+        { kind: "formula", label: { az: "NOT ONLY A BUT ALSO B", ru: "NOT ONLY A BUT ALSO B" }, parts: [{ text: "He is", role: "subject", note: { az: "o, …-dır", ru: "он" } }, { text: "not only smart", role: "complement", note: { az: "təkcə ağıllı deyil", ru: "не только умный" } }, { text: "but also kind", role: "complement", note: { az: "həm də mehriban", ru: "но и добрый" } }], example: "He is not only smart but also kind." },
+        { kind: "formula", label: { az: "THE MAIN QUESTION IS + SUAL SÖZÜ + CÜMLƏ", ru: "THE MAIN QUESTION IS + ВОПР. СЛОВО + ПРЕДЛ." }, parts: [{ text: "The main question is", role: "subject", note: { az: "əsas sual", ru: "главный вопрос" } }, { text: "how", role: "question", note: { az: "necə", ru: "как" } }, { text: "we pay for it", role: "verb", note: { az: "nəqli sıra", ru: "обычный порядок слов" } }], example: "The main question is how we pay for it." },
       ],
     },
     {
-      id: "prefer",
-      title: { az: "3. Prefer: üstün tutmaq", ru: "3. Prefer: предпочитать" },
+      id: "translate",
+      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
       blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Quruluş", ru: "Структура" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["prefer A to B (general)", "I prefer tea to coffee."],
-            ["prefer -ing to -ing", "I prefer walking to driving."],
-            ["prefer to + V1", "I prefer to work in the morning."],
-            ["would prefer to + V1 (specific moment)", "I'd prefer to stay home tonight."],
-            ["would prefer + noun", "Would you prefer tea or coffee?"],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "\"Prefer A to B\" quruluşunda \"than\" deyil, \"to\" işlənir: \"I prefer cats to dogs\". \"Would prefer\" isə konkret vəziyyət üçün nəzakətli seçimdir: \"Would you prefer to sit inside or outside?\"",
-            ru: "В «prefer A to B» используется «to», а не «than»: «I prefer cats to dogs». «Would prefer» — вежливый выбор в конкретной ситуации: «Would you prefer to sit inside or outside?»",
-          },
-        },
+        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "examples", items: [
+            { en: "He is not only smart but also kind.", az: "O, təkcə ağıllı deyil, həm də mehribandır.", ru: "Он не только умный, но и добрый." },
+            { en: "The thing is, I don't have time.", az: "Məsələ ondadır ki, vaxtım yoxdur.", ru: "Дело в том, что у меня нет времени." },
+            { en: "The main question is how we pay for it.", az: "Əsas sual onu necə ödəyəcəyimizdir.", ru: "Главный вопрос — как мы за это заплатим." },
+            { en: "The problem is that we're late.", az: "Problem ondadır ki, gecikirik.", ru: "Проблема в том, что мы опаздываем." },
+            { en: "The point is that we need help.", az: "Əsas fikir budur ki, köməyə ehtiyacımız var.", ru: "Суть в том, что нам нужна помощь." },
+            { en: "To be honest, I didn't like it.", az: "Düzünü desəm, xoşuma gəlmədi.", ru: "Честно говоря, мне не понравилось." },
+          ] },
       ],
     },
     {
-      id: "rather",
-      title: { az: "4. Would rather: daha çox istərdim", ru: "4. Would rather: я бы лучше" },
+      id: "forms",
+      title: { az: "4. Bütün formalar", ru: "4. Все формы" },
       blocks: [
-        {
-          kind: "formula",
-          label: { az: "Would rather + V1 (than + V1)", ru: "Would rather + V1 (than + V1)" },
-          parts: [
-            { text: "I", role: "subject", note: { az: "Mübtəda.", ru: "Подлежащее." } },
-            { text: "'d rather", role: "modal", note: { az: "would rather — modal kimi: \"to\" yoxdur.", ru: "would rather — как модальный: без «to»." } },
-            { text: "walk", role: "verb", note: { az: "Feilin sadə forması.", ru: "Начальная форма глагола." } },
-            { text: "than take a taxi", role: "other", note: { az: "Müqayisə: than + V1.", ru: "Сравнение: than + V1." } },
-          ],
-          example: "I'd rather walk than take a taxi.",
-        },
-        {
-          kind: "p",
-          text: {
-            az: "\"Would rather\" modal feil kimi davranır: ondan sonra \"to\" gəlmir. İnkar: \"I'd rather not\" (istəməzdim) — nəzakətlə imtina etməyin çox təbii yoludur. Başqasının hərəkəti üçün: \"I'd rather you didn't smoke here\" — burada siqaret çəkməməyinizi istərdim (Past Simple ilə!).",
-            ru: "«Would rather» ведёт себя как модальный глагол: после него «to» не ставится. Отрицание: «I'd rather not» (я бы не хотел) — очень естественный способ вежливо отказаться. О действии другого человека: «I'd rather you didn't smoke here» — я бы предпочёл, чтобы вы здесь не курили (с Past Simple!).",
-          },
-        },
-        {
-          kind: "compare",
-          items: [
-            { en: "I'd prefer to stay. / I'd rather stay.", text: { az: "Məna eynidir. Prefer-dən sonra \"to\" var, rather-dən sonra yoxdur.", ru: "Смысл одинаковый. После prefer есть «to», после rather — нет." } },
-          ],
-        },
+        { kind: "table", head: [{ az: "İfadə", ru: "Выражение" }, { az: "Nə üçün", ru: "Для чего" }], rows: [["not only … but also", "ikinci, daha güclü fikir / второй, более сильный довод"], ["The thing is, …", "əsl problem / настоящая проблема"], ["The main question is …", "diqqəti əsas suala yönəlt / главный вопрос"], ["The point is that …", "əsas fikir / суть"], ["I see your point, but …", "nəzakətli etiraz / вежливое несогласие"]] },
       ],
     },
     {
       id: "examples",
-      title: { az: "5. Nümunələr və tərcümələr", ru: "5. Примеры с переводом" },
+      title: { az: "5. Nümunələr", ru: "5. Примеры" },
       blocks: [
-        {
-          kind: "examples",
-          items: [
-            { en: "We've known each other since childhood.", az: "Bir-birimizi uşaqlıqdan tanıyırıq.", ru: "Мы знаем друг друга с детства." },
-            { en: "The players congratulated one another.", az: "Oyunçular bir-birini təbrik etdilər.", ru: "Игроки поздравили друг друга." },
-            { en: "Both options are good.", az: "Hər iki variant yaxşıdır.", ru: "Оба варианта хорошие." },
-            { en: "We can either eat out or order food.", az: "Ya bayırda yeyə bilərik, ya da yemək sifariş edərik.", ru: "Мы можем либо поесть в ресторане, либо заказать еду." },
-            { en: "Neither of my parents speaks English.", az: "Valideynlərimin heç biri ingiliscə danışmır.", ru: "Ни один из моих родителей не говорит по-английски." },
-            { en: "I haven't seen it either.", az: "Mən də onu görməmişəm.", ru: "Я тоже этого не видел." },
-            { en: "I'm hungry. — So am I.", az: "Acmışam. — Mən də.", ru: "Я голоден. — Я тоже." },
-            { en: "I prefer summer to winter.", az: "Yayı qışdan üstün tuturam.", ru: "Я предпочитаю лето зиме." },
-            { en: "Would you prefer to meet on Monday or Tuesday?", az: "Bazar ertəsi görüşməyi üstün tutursunuz, yoxsa çərşənbə axşamı?", ru: "Вам удобнее встретиться в понедельник или во вторник?" },
-            { en: "I'd rather stay at home tonight.", az: "Bu axşam evdə qalmağı üstün tuturam.", ru: "Сегодня вечером я бы лучше остался дома." },
-            { en: "Do you want to come? — I'd rather not, thanks.", az: "Gəlmək istəyirsən? — Yox, sağ ol, istəməzdim.", ru: "Пойдёшь? — Пожалуй, нет, спасибо." },
-          ],
-        },
+        { kind: "examples", items: [
+            { en: "The plan is not only cheaper but also faster.", az: "Plan təkcə ucuz deyil, həm də sürətlidir.", ru: "План не только дешевле, но и быстрее." },
+            { en: "I see your point, but the thing is, it's too expensive.", az: "Fikrini başa düşürəm, amma məsələ ondadır ki, çox bahadır.", ru: "Понимаю тебя, но дело в том, что это слишком дорого." },
+            { en: "The main question is who will do the work.", az: "Əsas sual işi kimin görəcəyidir.", ru: "Главный вопрос — кто будет делать работу." },
+            { en: "She speaks not only English but also French.", az: "O, təkcə ingiliscə yox, həm də fransızca danışır.", ru: "Она говорит не только по-английски, но и по-французски." },
+          ] },
       ],
     },
     {
       id: "mistakes",
       title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        {
-          kind: "mistakes",
-          items: [
-            { wrong: "Neither of them didn't come.", right: "Neither of them came.", why: { az: "Neither özü inkardır; ikinci inkar olmaz.", ru: "Neither уже отрицание; второго не нужно." } },
-            { wrong: "I don't like it too.", right: "I don't like it either.", why: { az: "İnkarda \"too\" yox, \"either\".", ru: "В отрицании не «too», а «either»." } },
-            { wrong: "I prefer tea than coffee.", right: "I prefer tea to coffee.", why: { az: "Prefer A TO B.", ru: "Prefer A TO B." } },
-            { wrong: "I'd rather to stay.", right: "I'd rather stay.", why: { az: "Would rather-dən sonra \"to\" yoxdur.", ru: "После would rather нет «to»." } },
-            { wrong: "They helped each others.", right: "They helped each other.", why: { az: "Each other dəyişmir.", ru: "Each other не меняется." } },
-            { wrong: "Either you or me are wrong.", right: "Either you or I am wrong.", why: { az: "Feil ikinci hissəyə uyğunlaşır; mübtəda formasında I.", ru: "Глагол согласуется со второй частью; в роли подлежащего — I." } },
-          ],
-        },
+        { kind: "mistakes", items: [{ wrong: "He is not only smart but kind.", right: "He is not only smart but also kind.", why: { az: "But also — also buraxılmır.", ru: "But also — also не пропускается." } }, { wrong: "The main question is who will pay for it?", right: "The main question is who will pay for it.", why: { az: "Nəqli sıra, sual işarəsi yoxdur.", ru: "Обычный порядок, без вопросительного знака." } }, { wrong: "The thing is that, I'm busy.", right: "The thing is, I'm busy.", why: { az: "Danışıqda: The thing is, + cümlə.", ru: "В речи: The thing is, + предложение." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Each other / one another = bir-birini.", ru: "Each other / one another = друг друга." },
-    { az: "Both … and, either … or, neither … nor (feil təsdiqdə).", ru: "Both … and, either … or, neither … nor (глагол утвердительный)." },
-    { az: "Prefer A to B; would prefer to + V1.", ru: "Prefer A to B; would prefer to + V1." },
-    { az: "Would rather + V1 (than + V1); I'd rather not.", ru: "Would rather + V1 (than + V1); I'd rather not." },
+    { az: "Təkcə … deyil, həm də → not only … but also.", ru: "Не только …, но и → not only … but also." },
+    { az: "Məsələ ondadır ki → The thing is, …", ru: "Дело в том, что → The thing is, …" },
+    { az: "Əsas sual → The main question is + nəqli sıra.", ru: "Главный вопрос → The main question is + обычный порядок." },
   ],
 };

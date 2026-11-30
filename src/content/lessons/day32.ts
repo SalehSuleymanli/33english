@@ -5,7 +5,7 @@ const day32: Lesson = {
   stage: "application",
   title: "Linking words: telling a story",
   objective: "Sequence events with first, then, after that, meanwhile, eventually and narrative tenses.",
-  builds_on: "Stories combine the past simple (Day 6), past continuous (Day 7), past perfect (Day 16's had form) and linking words. Section 32 of your notes (heading only; content authored for this course).",
+  builds_on: "Topic 32 of the syllabus: the main linking words that join sentences into a story or an answer.",
   outcome: "Tell a clear, engaging story about something that happened.",
   minutes: 25,
   explanation: [

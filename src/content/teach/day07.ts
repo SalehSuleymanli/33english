@@ -2,217 +2,69 @@ import type { Teach } from "./types";
 
 export const TEACH_07: Teach = {
   day: 7,
-  summary: {
-    az: "Bu dərsdə hərəkət çərçivəsinin \"davamlı\" zamanlarını öyrənirsiniz: Present, Past və Future Continuous. Bu zamanlar hərəkətin müəyyən anda davam etdiyini, prosesdə olduğunu bildirir. Formulu sadədir: be + feil-ing.",
-    ru: "В этом уроке вы изучаете «длительные» времена рамки действия: Present, Past и Future Continuous. Они показывают, что действие длится, находится в процессе в определённый момент. Формула простая: be + глагол-ing.",
-  },
+  summary: { az: "Müqayisə etmək: \"Tofiqdən ağıllıyam\" = I am smarter than Tofig; \"ən ağıllı\" = the smartest. Sadə qayda: qısa sözə -er / -est, uzun sözə more / the most.", ru: "Сравнение: «я умнее Тофига» = I am smarter than Tofig; «самый умный» = the smartest. Простое правило: короткому слову -er / -est, длинному — more / the most." },
   sections: [
     {
-      id: "idea",
-      title: { az: "1. Davamlılıq ideyası", ru: "1. Идея длительности" },
+      id: "goal",
+      title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "Simple zamanlar hərəkəti bütöv bir fakt kimi görür: \"I work\" (ümumiyyətlə işləyirəm), \"I worked\" (işlədim, bitdi). Continuous zamanlar isə hərəkətin ortasına \"kamera\" kimi baxır: hərəkət başlayıb, hələ bitməyib, prosesdədir. \"I am working\" — indi, bu an işin içindəyəm.",
-            ru: "Простые времена видят действие как целый факт: «I work» (вообще работаю), «I worked» (поработал, всё). Длительные времена смотрят на действие изнутри, как камера: действие началось, ещё не закончилось, оно в процессе. «I am working» — сейчас, в этот момент я в процессе работы.",
-          },
-        },
-        {
-          kind: "formula",
-          label: { az: "Ümumi formula", ru: "Общая формула" },
-          parts: [
-            { text: "Subject", role: "subject", note: { az: "Kim?", ru: "Кто?" } },
-            { text: "am / is / are · was / were · will be", role: "be", note: { az: "\"Be\" zamanı göstərir: indi, keçmiş, gələcək.", ru: "«Be» показывает время: настоящее, прошедшее, будущее." } },
-            { text: "verb + ing", role: "verb", note: { az: "Feil -ing ilə: prosesi göstərir.", ru: "Глагол с -ing: показывает процесс." } },
-          ],
-          example: "She is reading. She was reading. She will be reading.",
-        },
-        {
-          kind: "tip",
-          text: {
-            az: "Continuous-da köməkçi feil \"be\"-dir, \"do\" deyil. Buna görə sual və inkar 2-ci çərçivədəki kimi qurulur: Are you working? I'm not working.",
-            ru: "В Continuous вспомогательный глагол — «be», а не «do». Поэтому вопрос и отрицание строятся как в рамке 2: Are you working? I'm not working.",
-          },
-        },
+        { kind: "p", text: { az: "\"Daha …\" → -er + than və ya more + than. \"Ən …\" → the + -est və ya the most.", ru: "«Более …» → -er + than или more + than. «Самый …» → the + -est или the most." } },
       ],
     },
     {
-      id: "ing",
-      title: { az: "2. -ing formasının yazılışı", ru: "2. Правописание формы -ing" },
+      id: "formula",
+      title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Qayda", ru: "Правило" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["+ ing", "work → working, read → reading, play → playing"],
-            ["-e → ing", "make → making, write → writing (but see → seeing)"],
-            ["short verb: double consonant", "sit → sitting, run → running, swim → swimming"],
-            ["-ie → ying", "lie → lying, die → dying"],
-          ],
-        },
+        { kind: "formula", label: { az: "S + TO BE + SİFƏT-ER / MORE + SİFƏT + THAN", ru: "S + TO BE + ПРИЛ.-ER / MORE + ПРИЛ. + THAN" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "am", role: "be", note: { az: "-am", ru: "есть" } }, { text: "smarter", role: "complement", note: { az: "daha ağıllı", ru: "умнее" } }, { text: "than Tofig", role: "other", note: { az: "Tofiqdən", ru: "чем Тофиг" } }], example: "I am smarter than Tofig." },
+        { kind: "formula", label: { az: "S + TO BE + THE + SİFƏT-EST / THE MOST + SİFƏT", ru: "S + TO BE + THE + ПРИЛ.-EST / THE MOST + ПРИЛ." }, parts: [{ text: "He", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "is", role: "be", note: { az: "-dır", ru: "есть" } }, { text: "the smartest", role: "complement", note: { az: "ən ağıllı", ru: "самый умный" } }, { text: "student", role: "object", note: { az: "kim", ru: "кто" } }], example: "He is the smartest student I have ever seen." },
       ],
     },
     {
-      id: "present",
-      title: { az: "3. Present Continuous: indi baş verən", ru: "3. Present Continuous: то, что происходит сейчас" },
+      id: "translate",
+      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
       blocks: [
-        {
-          kind: "table",
-          head: [{ az: "İstifadə", ru: "Употребление" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["right now, at this moment", "I'm cooking. Can I call you back?"],
-            ["around now, these days (temporary)", "She's studying for her exams this month."],
-            ["changing situations", "Prices are going up. Your English is getting better."],
-            ["fixed future arrangements", "We're meeting them on Saturday. (Day 18)"],
-          ],
-        },
-        {
-          kind: "table",
-          head: [{ az: "Forma", ru: "Форма" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["+", "I'm working. He's sleeping. They're playing."],
-            ["−", "I'm not working. He isn't sleeping. They aren't playing."],
-            ["?", "Am I talking too fast? Is he sleeping? Are they playing?"],
-            ["Short answers", "Yes, he is. / No, he isn't."],
-            ["Wh- ?", "What are you doing? Where is she going?"],
-          ],
-        },
+        { kind: "p", text: { az: "Nə demək istəyirsən?", ru: "Что вы хотите сказать?" } },
+        { kind: "examples", items: [
+            { en: "I am smarter than Tofig.", az: "Tofiqdən ağıllıyam.", ru: "Я умнее Тофига." },
+            { en: "I am more handsome than Tofig.", az: "Tofiqdən yaraşıqlıyam.", ru: "Я красивее Тофига." },
+            { en: "I am eight times more handsome than Tofig.", az: "Tofiqdən səkkiz dəfə yaraşıqlıyam.", ru: "Я в восемь раз красивее Тофига." },
+            { en: "I am smarter than he thinks.", az: "Onun düşündüyündən ağıllıyam.", ru: "Я умнее, чем он думает." },
+            { en: "I am the smartest student.", az: "Ən ağıllı tələbəyəm.", ru: "Я самый умный студент." },
+            { en: "I am the most beautiful student.", az: "Ən gözəl tələbəyəm.", ru: "Я самая красивая студентка." },
+            { en: "He is the smartest student I have ever seen in my life.", az: "O, həyatımda gördüyüm ən ağıllı tələbədir.", ru: "Он самый умный студент, которого я видел в жизни." },
+          ] },
       ],
     },
     {
-      id: "past",
-      title: { az: "4. Past Continuous: keçmişdə müəyyən anda", ru: "4. Past Continuous: в определённый момент в прошлом" },
+      id: "forms",
+      title: { az: "4. Bütün formalar", ru: "4. Все формы" },
       blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "Past Continuous keçmişdə konkret bir anda davam edən hərəkəti bildirir: \"At 8 o'clock I was having dinner.\" Çox vaxt Past Simple ilə birlikdə işlənir: uzun hərəkət (Continuous) qısa hərəkətlə (Simple) kəsilir. \"I was walking home when it started to rain.\" — Evə gedirdim (proses), yağış başladı (qısa hadisə).",
-            ru: "Past Continuous выражает действие, которое длилось в конкретный момент в прошлом: «At 8 o'clock I was having dinner.» Часто используется вместе с Past Simple: длинное действие (Continuous) прерывается коротким (Simple). «I was walking home when it started to rain.» — Я шёл домой (процесс), пошёл дождь (короткое событие).",
-          },
-        },
-        {
-          kind: "table",
-          head: [{ az: "Forma", ru: "Форма" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["+", "I was reading. They were waiting."],
-            ["−", "I wasn't reading. They weren't waiting."],
-            ["?", "Were you sleeping? What was she doing?"],
-            ["when / while", "I was cooking when he called. While I was cooking, he called."],
-          ],
-        },
-      ],
-    },
-    {
-      id: "future",
-      title: { az: "5. Future Continuous: gələcəkdə müəyyən anda", ru: "5. Future Continuous: в определённый момент в будущем" },
-      blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "Future Continuous gələcəkdə konkret anda davam edəcək hərəkəti bildirir: \"This time tomorrow I'll be flying to London.\" (Sabah bu vaxt Londona uçuram olacam — yəni təyyarədə olacağam.) Həmçinin nəzakətli sual üçün işlənir: \"Will you be using the car tonight?\" (Bu axşam maşından istifadə edəcəksən? — xahiş etməzdən əvvəl ehtiyatla soruşmaq).",
-            ru: "Future Continuous выражает действие, которое будет длиться в конкретный момент в будущем: «This time tomorrow I'll be flying to London.» (Завтра в это время я буду лететь в Лондон.) Также используется для вежливого вопроса: «Will you be using the car tonight?» (Ты будешь пользоваться машиной вечером? — осторожно, прежде чем попросить.)",
-          },
-        },
-        {
-          kind: "table",
-          head: [{ az: "Forma", ru: "Форма" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["+", "I'll be working at 10."],
-            ["−", "I won't be working at 10."],
-            ["?", "Will you be working at 10? — Yes, I will."],
-          ],
-        },
-      ],
-    },
-    {
-      id: "states",
-      title: { az: "6. Vəziyyət feilləri: continuous-da işlənmir", ru: "6. Глаголы состояния: не используются в Continuous" },
-      blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "Bəzi feillər hərəkət deyil, vəziyyət bildirir: bilmək, sevmək, istəmək, sahib olmaq. Onlar adətən continuous formada işlənmir, hətta \"indi\" mənasında da: \"I know the answer\" (\"I am knowing\" yox), \"I want some water\" (\"I am wanting\" yox).",
-            ru: "Некоторые глаголы выражают не действие, а состояние: знать, любить, хотеть, обладать. Обычно они не используются в Continuous даже в значении «сейчас»: «I know the answer» (не «I am knowing»), «I want some water» (не «I am wanting»).",
-          },
-        },
-        {
-          kind: "signals",
-          words: ["know", "understand", "believe", "remember", "like", "love", "hate", "want", "need", "prefer", "own", "belong", "seem", "mean"],
-          text: {
-            az: "Bu feillər adətən Simple zamanlarda işlənir. İstisna: \"have\" sahiblik mənasında continuous olmur (\"I have a car\"), amma hərəkət mənasında olur: \"I'm having lunch\" (nahar edirəm), \"We're having a great time\".",
-            ru: "Эти глаголы обычно используются в простых временах. Исключение: «have» в значении обладания не бывает в Continuous («I have a car»), но в значении действия — бывает: «I'm having lunch» (я обедаю), «We're having a great time».",
-          },
-        },
-      ],
-    },
-    {
-      id: "compare",
-      title: { az: "7. Simple və Continuous: fərq nədir?", ru: "7. Simple и Continuous: в чём разница?" },
-      blocks: [
-        {
-          kind: "compare",
-          items: [
-            { en: "I work in a bank. / I'm working at home today.", text: { az: "Birinci daimi vəziyyətdir, ikinci müvəqqəti.", ru: "Первое — постоянная ситуация, второе — временная." } },
-            { en: "She drinks coffee. / She's drinking coffee.", text: { az: "Birinci vərdişdir (ümumiyyətlə içir), ikinci bu andır (indi içir).", ru: "Первое — привычка (вообще пьёт), второе — этот момент (сейчас пьёт)." } },
-            { en: "I read a book yesterday. / I was reading a book at 9.", text: { az: "Past Simple bitmiş hərəkətdir. Past Continuous saat 9-da prosesin ortası; bitib-bitmədiyi vacib deyil.", ru: "Past Simple — законченное действие. Past Continuous — середина процесса в 9 часов; закончилось ли оно, не важно." } },
-            { en: "I'll call you at 6. / I'll be driving at 6.", text: { az: "Will + feil saat 6-da baş verəcək hadisədir. Will be + -ing saat 6-da davam edəcək prosesdir (o vaxt maşın sürəcəyəm, zəng edə bilmərəm).", ru: "Will + глагол — событие в 6 часов. Will be + -ing — процесс, который будет идти в 6 (я буду за рулём, позвонить не смогу)." } },
-          ],
-        },
-        {
-          kind: "signals",
-          words: ["now", "right now", "at the moment", "today", "this week", "Look!", "Listen!", "at 8 yesterday", "when", "while", "this time tomorrow"],
-          text: {
-            az: "Bu ifadələr continuous zamanlara işarədir. \"Now\" və \"at the moment\" Present Continuous, \"at 8 yesterday\" və \"while\" Past Continuous, \"this time tomorrow\" Future Continuous üçün tipikdir.",
-            ru: "Эти выражения указывают на длительные времена. «Now» и «at the moment» — Present Continuous, «at 8 yesterday» и «while» — Past Continuous, «this time tomorrow» — Future Continuous.",
-          },
-        },
+        { kind: "table", head: [{ az: "Söz", ru: "Слово" }, { az: "Daha", ru: "Более" }, { az: "Ən", ru: "Самый" }], rows: [["smart", "smarter", "the smartest"], ["big", "bigger", "the biggest"], ["easy", "easier", "the easiest"], ["beautiful", "more beautiful", "the most beautiful"], ["good", "better", "the best"], ["bad", "worse", "the worst"]] },
       ],
     },
     {
       id: "examples",
-      title: { az: "8. Nümunələr və tərcümələr", ru: "8. Примеры с переводом" },
+      title: { az: "5. Nümunələr", ru: "5. Примеры" },
       blocks: [
-        {
-          kind: "examples",
-          items: [
-            { en: "Sorry, I can't talk. I'm driving.", az: "Bağışla, danışa bilmirəm. Maşın sürürəm.", ru: "Извини, не могу говорить. Я за рулём." },
-            { en: "What are you doing this weekend?", az: "Bu həftə sonu nə edirsən?", ru: "Что ты делаешь на этих выходных?" },
-            { en: "The children are playing in the garden.", az: "Uşaqlar bağçada oynayırlar.", ru: "Дети играют в саду." },
-            { en: "She isn't working today. She's ill.", az: "O, bu gün işləmir. Xəstədir.", ru: "Она сегодня не работает. Она болеет." },
-            { en: "It's getting dark.", az: "Hava qaralır.", ru: "Темнеет." },
-            { en: "What were you doing at midnight?", az: "Gecə yarısı nə edirdin?", ru: "Что ты делал в полночь?" },
-            { en: "I was having a shower when the doorbell rang.", az: "Duş qəbul edirdim ki, qapı zəngi çalındı.", ru: "Я принимал душ, когда позвонили в дверь." },
-            { en: "While we were walking, it started to snow.", az: "Biz gəzərkən qar yağmağa başladı.", ru: "Пока мы гуляли, пошёл снег." },
-            { en: "This time next week I'll be lying on the beach.", az: "Gələn həftə bu vaxt çimərlikdə uzanmış olacağam.", ru: "На следующей неделе в это время я буду лежать на пляже." },
-            { en: "Will you be using your laptop tonight?", az: "Bu axşam noutbukundan istifadə edəcəksən?", ru: "Ты будешь пользоваться ноутбуком вечером?" },
-            { en: "I know you're tired, but we need to finish.", az: "Bilirəm ki, yorulmusan, amma bitirməliyik.", ru: "Я знаю, что ты устал, но нам нужно закончить." },
-          ],
-        },
+        { kind: "examples", items: [
+            { en: "Baku is bigger than Ganja.", az: "Bakı Gəncədən böyükdür.", ru: "Баку больше Гянджи." },
+            { en: "This is the best day of my life.", az: "Bu, həyatımın ən yaxşı günüdür.", ru: "Это лучший день в моей жизни." },
+            { en: "English is easier than Russian.", az: "İngilis dili rus dilindən asandır.", ru: "Английский легче русского." },
+            { en: "Today is worse than yesterday.", az: "Bu gün dünəndən pisdir.", ru: "Сегодня хуже, чем вчера." },
+          ] },
       ],
     },
     {
       id: "mistakes",
-      title: { az: "9. Tipik səhvlər", ru: "9. Типичные ошибки" },
+      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        {
-          kind: "mistakes",
-          items: [
-            { wrong: "I working now.", right: "I am working now.", why: { az: "\"Be\" köməkçi feili buraxılıb. -ing tək başına feil deyil.", ru: "Пропущен вспомогательный «be». Форма с -ing сама по себе не глагол." } },
-            { wrong: "Do you working?", right: "Are you working?", why: { az: "Continuous-da köməkçi \"be\"-dir, \"do\" yox.", ru: "В Continuous вспомогательный глагол — «be», а не «do»." } },
-            { wrong: "I am knowing him.", right: "I know him.", why: { az: "Know vəziyyət feilidir, continuous-da işlənmir.", ru: "Know — глагол состояния, в Continuous не используется." } },
-            { wrong: "I am go to work every day.", right: "I go to work every day.", why: { az: "Vərdiş üçün Present Simple. \"Am\" + V1 heç vaxt düzgün deyil.", ru: "Для привычки — Present Simple. «Am» + V1 никогда не бывает правильным." } },
-            { wrong: "When he called, I cooked.", right: "When he called, I was cooking.", why: { az: "Zəng gələndə bişirmə prosesdə idi — Past Continuous lazımdır. \"I cooked\" zəngdən sonra bişirməyə başladım deməkdir.", ru: "Когда он позвонил, готовка уже шла — нужен Past Continuous. «I cooked» значит, что я начал готовить после звонка." } },
-            { wrong: "She is study English.", right: "She is studying English.", why: { az: "\"Is\"-dən sonra hərəkət feili -ing ilə gəlməlidir.", ru: "После «is» глагол действия должен быть с -ing." } },
-          ],
-        },
+        { kind: "mistakes", items: [{ wrong: "more smarter", right: "smarter", why: { az: "-er ilə more birlikdə olmur.", ru: "-er и more вместе не бывают." } }, { wrong: "the most smartest", right: "the smartest", why: { az: "-est ilə most birlikdə olmur.", ru: "-est и most вместе не бывают." } }, { wrong: "better then you", right: "better than you", why: { az: "Müqayisədə than.", ru: "В сравнении — than." } }, { wrong: "gooder", right: "better", why: { az: "good → better → the best.", ru: "good → better → the best." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Continuous = be + feil-ing: hərəkət prosesdədir.", ru: "Continuous = be + глагол-ing: действие в процессе." },
-    { az: "Present: am/is/are + -ing (indi). Past: was/were + -ing (keçmiş an). Future: will be + -ing (gələcək an).", ru: "Present: am/is/are + -ing (сейчас). Past: was/were + -ing (момент в прошлом). Future: will be + -ing (момент в будущем)." },
-    { az: "Uzun proses (Past Continuous) + qısa hadisə (Past Simple): I was cooking when he called.", ru: "Длинный процесс (Past Continuous) + короткое событие (Past Simple): I was cooking when he called." },
-    { az: "Know, like, want, need kimi vəziyyət feilləri continuous-da işlənmir.", ru: "Глаголы состояния (know, like, want, need) не используются в Continuous." },
+    { az: "Qısa söz: -er than / the -est.", ru: "Короткое слово: -er than / the -est." },
+    { az: "Uzun söz: more … than / the most ….", ru: "Длинное слово: more … than / the most …." },
+    { az: "İstisna: good → better → the best; bad → worse → the worst.", ru: "Исключения: good → better → the best; bad → worse → the worst." },
   ],
 };

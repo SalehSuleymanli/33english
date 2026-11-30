@@ -67,7 +67,7 @@ test.describe("learning flow", () => {
     await page.reload();
     await expect(page.getByText("1 of 33 days complete.")).toBeVisible();
     await page.goto("/course");
-    await expect(page.getByRole("link", { name: /Day 1: There is, there are/ })).toContainText("best 100%");
+    await expect(page.getByRole("link", { name: /Day 1: There is \/ there are/ })).toContainText("best 100%");
     await page.goto("/words");
     await expect(page.getByText(day01.vocabulary[0].term, { exact: true })).toBeVisible();
     await page.goto("/progress");

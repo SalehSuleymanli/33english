@@ -2,158 +2,67 @@ import type { Teach } from "./types";
 
 export const TEACH_20: Teach = {
   day: 20,
-  summary: {
-    az: "Bu dərsdə hissləri dəqiq ifadə etməyi öyrənirsiniz: feel + sifət, It feels + sifət + to + feil, What does it feel like?, -ed və -ing sifətlərin fərqi (bored / boring) və zəngin emosiya lüğəti. Hisslərini düzgün izah edə bilmək dərin, səmimi söhbətin açarıdır.",
-    ru: "В этом уроке вы научитесь точно выражать чувства: feel + прилагательное, It feels + прилагательное + to + глагол, What does it feel like?, разница между прилагательными на -ed и -ing (bored / boring) и богатый словарь эмоций. Умение объяснить свои чувства — ключ к глубокому, искреннему разговору.",
-  },
+  summary: { az: "Used to — keçmişdə adət olan, indi olmayan şey: \"əvvəllər tennis oynayırdım\" = I used to play tennis.", ru: "Used to — то, что было привычкой в прошлом, а сейчас нет: «раньше я играл в теннис» = I used to play tennis." },
   sections: [
     {
-      id: "feel",
-      title: { az: "1. Feel + sifət", ru: "1. Feel + прилагательное" },
+      id: "goal",
+      title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "\"Feel\" vəziyyət bildirən feildir və ondan sonra sifət gəlir, zərf yox: \"I feel tired\", \"She feels nervous\". \"I feel good\" düzgündür (özümü yaxşı hiss edirəm); \"I feel well\" isə \"sağlamam\" mənasındadır. Sual: \"How do you feel?\" və ya \"How are you feeling?\" — hər ikisi düzgündür; \"feel\" hisslər mənasında continuous-da da işlənə bilər.",
-            ru: "«Feel» — глагол состояния, после него идёт прилагательное, а не наречие: «I feel tired», «She feels nervous». «I feel good» — правильно (я хорошо себя чувствую); «I feel well» значит «я здоров». Вопрос: «How do you feel?» или «How are you feeling?» — оба верны; «feel» в значении чувства может быть и в Continuous.",
-          },
-        },
-        {
-          kind: "formula",
-          label: { az: "Subject + feel + sifət", ru: "Subject + feel + прилагательное" },
-          parts: [
-            { text: "I", role: "subject", note: { az: "Kim hiss edir.", ru: "Кто чувствует." } },
-            { text: "feel", role: "verb", note: { az: "Hiss feili (zamana görə dəyişir: felt, will feel).", ru: "Глагол чувства (меняется по времени: felt, will feel)." } },
-            { text: "a bit nervous", role: "complement", note: { az: "Sifət (zərf yox).", ru: "Прилагательное (не наречие)." } },
-            { text: "about the interview", role: "other", note: { az: "Nədən? about / because …", ru: "Из-за чего? about / because …" } },
-          ],
-          example: "I feel a bit nervous about the interview.",
-        },
+        { kind: "p", text: { az: "Azərbaycanca \"əvvəllər …-ırdım\", rusca «раньше …-л» deyəndə → used to + feil. Sual və inkarda did gəlir, used-in \"d\"-si düşür: Did you use to…? I didn't use to…", ru: "Когда по-русски «раньше делал» → used to + глагол. В вопросе и отрицании — did, а в used пропадает «d»: Did you use to…? I didn't use to…" } },
       ],
     },
     {
-      id: "it-feels",
-      title: { az: "2. It feels + sifət + to… və feel like", ru: "2. It feels + прилагательное + to… и feel like" },
+      id: "formula",
+      title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Quruluş", ru: "Структура" }, { az: "Məna", ru: "Значение" }, { az: "Nümunə", ru: "Пример" }],
-          rows: [
-            ["It feels + adj + to + V1", "bir hərəkətin necə hiss etdirdiyi / каково делать что-то", "It feels great to be home."],
-            ["What does it feel like (to …)?", "necə hissdir? / каково это?", "What does it feel like to live abroad?"],
-            ["It feels like + noun / clause", "elə bil … / как будто", "It feels like a dream. It feels like I've known you for years."],
-            ["feel like + -ing / noun", "istəmək, həvəs / хотеться", "I don't feel like cooking tonight. I feel like a pizza."],
-            ["make someone feel + adj", "kimdəsə hiss yaratmaq / заставлять чувствовать", "This song makes me feel happy."],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "\"Feel like + -ing\" çox işlək danışıq ifadəsidir: \"I don't feel like going out\" — çölə çıxmaq istəmirəm, həvəsim yoxdur. Rus dilindəki «мне не хочется» qarşılığıdır. \"What does it feel like?\" isə təcrübə haqqında soruşmaq üçündür; cavab adətən \"It feels…\" ilə başlayır.",
-            ru: "«Feel like + -ing» — очень частое разговорное выражение: «I don't feel like going out» — мне не хочется никуда идти. Это аналог «мне не хочется». «What does it feel like?» — чтобы спросить об опыте; ответ обычно начинается с «It feels…».",
-          },
-        },
+        { kind: "formula", label: { az: "S + USED TO + VERB", ru: "S + USED TO + VERB" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "used to", role: "modal", note: { az: "əvvəllər", ru: "раньше" } }, { text: "play", role: "verb", note: { az: "oynayırdım", ru: "играл" } }, { text: "tennis", role: "object", note: { az: "nəyi", ru: "во что" } }], example: "I used to play tennis." },
       ],
     },
     {
-      id: "ed-ing",
-      title: { az: "3. -ed və -ing sifətlər", ru: "3. Прилагательные на -ed и -ing" },
+      id: "translate",
+      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
       blocks: [
-        {
-          kind: "p",
-          text: {
-            az: "Bu, ən çox səhv edilən mövzulardan biridir. -ed ilə bitən sifət insanın hissini bildirir (I'm bored — darıxıram). -ing ilə bitən sifət isə həmin hissi yaradan şeyi təsvir edir (The film is boring — film darıxdırıcıdır). \"I'm boring\" desəniz, \"mən darıxdırıcı adamam\" demiş olursunuz!",
-            ru: "Это одна из самых частых ошибок. Прилагательное на -ed выражает чувство человека (I'm bored — мне скучно). Прилагательное на -ing описывает то, что вызывает это чувство (The film is boring — фильм скучный). Сказав «I'm boring», вы скажете «я скучный человек»!",
-          },
-        },
-        {
-          kind: "table",
-          head: [{ az: "Hiss (-ed)", ru: "Чувство (-ed)" }, { az: "Səbəb (-ing)", ru: "Причина (-ing)" }],
-          rows: [
-            ["I'm bored.", "The lesson is boring."],
-            ["She's interested in art.", "Art is interesting."],
-            ["We were surprised.", "The news was surprising."],
-            ["He's tired.", "The trip was tiring."],
-            ["I'm confused.", "The instructions are confusing."],
-            ["They were excited.", "The match was exciting."],
-            ["I felt embarrassed.", "It was an embarrassing moment."],
-            ["She's worried.", "The situation is worrying."],
-          ],
-        },
+        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "examples", items: [
+            { en: "I used to play tennis.", az: "Mən əvvəllər tennis oynayırdım.", ru: "Раньше я играл в теннис." },
+            { en: "I used to speak Spanish.", az: "Mən əvvəllər ispanca danışırdım.", ru: "Раньше я говорил по-испански." },
+            { en: "I used to have blonde hair.", az: "Mənim əvvəllər sarı saçlarım var idi.", ru: "Раньше у меня были светлые волосы." },
+            { en: "Did you use to live here?", az: "Əvvəllər burada yaşayırdın?", ru: "Ты раньше жил здесь?" },
+            { en: "I didn't use to like coffee.", az: "Əvvəllər qəhvəni sevmirdim.", ru: "Раньше я не любил кофе." },
+            { en: "There used to be a cinema here.", az: "Burada əvvəllər kinoteatr var idi.", ru: "Здесь раньше был кинотеатр." },
+          ] },
       ],
     },
     {
-      id: "vocabulary",
-      title: { az: "4. Emosiyalar lüğəti: dəqiq sözlər", ru: "4. Словарь эмоций: точные слова" },
+      id: "forms",
+      title: { az: "4. Bütün formalar", ru: "4. Все формы" },
       blocks: [
-        {
-          kind: "table",
-          head: [{ az: "Əsas söz", ru: "Базовое слово" }, { az: "Daha dəqiq / güclü", ru: "Точнее / сильнее" }],
-          rows: [
-            ["happy", "glad, pleased, delighted, thrilled, grateful, relieved"],
-            ["sad", "upset, disappointed, down, heartbroken, lonely"],
-            ["angry", "annoyed, irritated, frustrated, furious"],
-            ["afraid", "nervous, anxious, worried, scared, terrified"],
-            ["surprised", "amazed, shocked, astonished"],
-            ["tired", "exhausted, worn out, sleepy"],
-            ["calm", "relaxed, peaceful, at ease"],
-          ],
-        },
-        {
-          kind: "p",
-          text: {
-            az: "Ön sözlərə diqqət: angry WITH someone, angry ABOUT something; afraid OF; interested IN; worried ABOUT; proud OF; disappointed WITH/IN; tired OF (bezmək). \"Relieved\" — \"rahatladım, yüküm yüngülləşdi\" deməkdir və Azərbaycan və rus dillərinə tək sözlə çətin tərcümə olunur.",
-            ru: "Внимание к предлогам: angry WITH someone, angry ABOUT something; afraid OF; interested IN; worried ABOUT; proud OF; disappointed WITH/IN; tired OF (надоело). «Relieved» значит «почувствовал облегчение» — одним словом на русский переводится с трудом.",
-          },
-        },
+        { kind: "table", head: [{ az: "Forma", ru: "Форма" }, { az: "Nümunə", ru: "Пример" }], rows: [["+", "I used to play."], ["?", "Did you use to play?"], ["−", "I didn't use to play."], ["there", "There used to be a park here."]] },
       ],
     },
     {
       id: "examples",
-      title: { az: "5. Nümunələr və tərcümələr", ru: "5. Примеры с переводом" },
+      title: { az: "5. Nümunələr", ru: "5. Примеры" },
       blocks: [
-        {
-          kind: "examples",
-          items: [
-            { en: "I feel really tired today.", az: "Bu gün özümü çox yorğun hiss edirəm.", ru: "Сегодня я очень устал." },
-            { en: "How are you feeling after the operation?", az: "Əməliyyatdan sonra özünü necə hiss edirsən?", ru: "Как ты себя чувствуешь после операции?" },
-            { en: "It feels strange to be back at school.", az: "Məktəbə qayıtmaq qəribə hissdir.", ru: "Странно снова оказаться в школе." },
-            { en: "What does it feel like to be a parent?", az: "Valideyn olmaq necə hissdir?", ru: "Каково это — быть родителем?" },
-            { en: "I don't feel like talking right now.", az: "İndi danışmaq istəmirəm.", ru: "Мне сейчас не хочется разговаривать." },
-            { en: "I was so relieved when I heard the news.", az: "Xəbəri eşidəndə çox rahatladım.", ru: "Я почувствовал огромное облегчение, когда услышал новость." },
-            { en: "She was disappointed with the results.", az: "Nəticələrdən məyus oldu.", ru: "Она была разочарована результатами." },
-            { en: "The film was so boring that I fell asleep.", az: "Film o qədər darıxdırıcı idi ki, yuxuya getdim.", ru: "Фильм был таким скучным, что я уснул." },
-            { en: "I'm a bit worried about my exams.", az: "İmtahanlarıma görə bir az narahatam.", ru: "Я немного волнуюсь из-за экзаменов." },
-            { en: "That music always makes me feel calm.", az: "O musiqi məndə həmişə sakitlik yaradır.", ru: "Эта музыка всегда меня успокаивает." },
-            { en: "I'm proud of you.", az: "Səninlə fəxr edirəm.", ru: "Я горжусь тобой." },
-            { en: "It feels like we've known each other forever.", az: "Elə bil bir-birimizi əbədən tanıyırıq.", ru: "Такое чувство, будто мы знакомы целую вечность." },
-          ],
-        },
+        { kind: "examples", items: [
+            { en: "We used to go to the village every summer.", az: "Hər yay kəndə gedirdik.", ru: "Каждое лето мы ездили в деревню." },
+            { en: "He used to smoke, but not anymore.", az: "Əvvəllər siqaret çəkirdi, indi yox.", ru: "Раньше он курил, а теперь нет." },
+            { en: "I usually get up at seven.", az: "Adətən saat yeddidə oyanıram (indi).", ru: "Обычно я встаю в семь (сейчас)." },
+            { en: "Where did you use to work?", az: "Əvvəllər harada işləyirdin?", ru: "Где ты раньше работал?" },
+          ] },
       ],
     },
     {
       id: "mistakes",
       title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        {
-          kind: "mistakes",
-          items: [
-            { wrong: "I am boring at work.", right: "I am bored at work.", why: { az: "Hiss üçün -ed: bored. \"Boring\" — darıxdırıcı adam deməkdir.", ru: "Для чувства — -ed: bored. «Boring» значит «скучный человек»." } },
-            { wrong: "I feel myself bad.", right: "I feel bad.", why: { az: "Rus dilindəki «чувствую себя» birbaşa köçürülüb; ingilis dilində \"myself\" lazım deyil.", ru: "Калька с «чувствую себя»; в английском «myself» не нужно." } },
-            { wrong: "I feel badly.", right: "I feel bad.", why: { az: "Feel-dən sonra sifət, zərf yox.", ru: "После feel — прилагательное, а не наречие." } },
-            { wrong: "I don't feel like to go out.", right: "I don't feel like going out.", why: { az: "Feel like + -ing.", ru: "Feel like + -ing." } },
-            { wrong: "I'm interesting in music.", right: "I'm interested in music.", why: { az: "Hiss: interested; ön söz: in.", ru: "Чувство: interested; предлог: in." } },
-            { wrong: "She is angry on me.", right: "She is angry with me.", why: { az: "Angry WITH someone.", ru: "Angry WITH someone." } },
-            { wrong: "How does it feel like?", right: "What does it feel like? / How does it feel?", why: { az: "\"Like\" ilə \"what\", \"like\" olmadan \"how\".", ru: "С «like» — «what», без «like» — «how»." } },
-          ],
-        },
+        { kind: "mistakes", items: [{ wrong: "I use to play tennis (keçmiş).", right: "I used to play tennis.", why: { az: "Təsdiqdə used (d ilə).", ru: "В утверждении — used (с d)." } }, { wrong: "Did you used to work here?", right: "Did you use to work here?", why: { az: "Did-dən sonra use (d-siz).", ru: "После did — use (без d)." } }, { wrong: "I use to get up at 7 every day (indi).", right: "I usually get up at 7 every day.", why: { az: "İndi üçün usually.", ru: "Для настоящего — usually." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Feel + sifət (I feel tired); \"myself\" yox.", ru: "Feel + прилагательное (I feel tired); без «myself»." },
-    { az: "It feels + sifət + to… / What does it feel like? / feel like + -ing.", ru: "It feels + прилагательное + to… / What does it feel like? / feel like + -ing." },
-    { az: "-ed = mənim hissim (bored), -ing = hissin səbəbi (boring).", ru: "-ed = моё чувство (bored), -ing = его причина (boring)." },
-    { az: "Dəqiq sözlər: relieved, disappointed, frustrated, anxious, grateful.", ru: "Точные слова: relieved, disappointed, frustrated, anxious, grateful." },
+    { az: "Əvvəllər …-ırdım → I used to + feil.", ru: "Раньше делал → I used to + глагол." },
+    { az: "Sual / inkar: Did you use to…? I didn't use to…", ru: "Вопрос / отрицание: Did you use to…? I didn't use to…" },
+    { az: "İndiki adət → usually + Present Simple.", ru: "Привычка сейчас → usually + Present Simple." },
   ],
 };
