@@ -6,7 +6,7 @@ const day21: Lesson = {
   frame: "states",
   title: "I'm used to it, I'm getting used to it",
   objective: "Say that something feels normal (be used to) or is becoming normal (get used to), with a noun or verb-ing.",
-  builds_on: "Topic 21 of the syllabus: to be used to (state) vs to get used to (process).",
+  builds_on: "Looks like yesterday, means something else: be used to = a habit now, get used to = becoming one.",
   outcome: "Explain how you are adapting to a new job, city or habit.",
   minutes: 20,
   explanation: [

@@ -55,7 +55,7 @@ export default function JourneyPage() {
         <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:p-8">
           <h2 className="text-xl font-bold">Free and premium</h2>
           <p className="mt-2 max-w-2xl text-ink-2">
-            Days 1–{FREE_DAYS} — the first three frames — are free, along with the Sentence Lab, review and your word collection. Premium unlocks
+            Days 1–{FREE_DAYS} — the five core frames and the first linking structures — are free, along with the Sentence Lab, review and your word collection. Premium unlocks
             Days {FREE_DAYS + 1}–33 and extra real-life scenarios.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">

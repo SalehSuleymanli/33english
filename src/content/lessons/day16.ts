@@ -5,7 +5,7 @@ const day16: Lesson = {
   stage: "combination",
   title: "What is the difference? What makes it different?",
   objective: "Ask about and explain differences between people, things and ideas.",
-  builds_on: "Topic 16 of the syllabus. You can already compare (Days 7 and 9); now you ask what the difference is and what makes something different.",
+  builds_on: "You can compare (Days 7 and 9). Now ask and explain what makes things different.",
   outcome: "Ask and answer 'What's the difference?' and give your opinion.",
   minutes: 20,
   explanation: [

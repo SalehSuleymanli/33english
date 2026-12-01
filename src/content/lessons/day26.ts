@@ -5,7 +5,7 @@ const day26: Lesson = {
   stage: "communication",
   title: "Not only … but also · the thing is · the main question is",
   objective: "Add a stronger second point, and lead into the real problem or question in a discussion.",
-  builds_on: "Topic 26 of the syllabus. Phrases that make your speaking sound natural and organised — very useful for IELTS Speaking (Day 33).",
+  builds_on: "Phrases that make your opinions sound natural: not only… but also, the thing is.",
   outcome: "Give opinions and disagree politely in a discussion.",
   minutes: 20,
   explanation: [

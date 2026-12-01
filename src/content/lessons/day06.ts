@@ -6,7 +6,7 @@ const day06: Lesson = {
   frame: "actions",
   title: "I want you to come",
   objective: "Use verb + person + to + verb: want, ask, tell, would like someone to.",
-  builds_on: "Topic 6 of the syllabus: subject + verb + person + to + verb. It joins Day 3 (actions) with a second verb.",
+  builds_on: "Day 3 gave you one action. Today a second action follows a person: I want him to come.",
   outcome: "Make requests and give instructions politely.",
   minutes: 20,
   explanation: [

@@ -5,7 +5,7 @@ const day32: Lesson = {
   stage: "application",
   title: "Linking words: telling a story",
   objective: "Sequence events with first, then, after that, meanwhile, eventually and narrative tenses.",
-  builds_on: "Topic 32 of the syllabus: the main linking words that join sentences into a story or an answer.",
+  builds_on: "Linking words turn separate sentences into a story or an answer.",
   outcome: "Tell a clear, engaging story about something that happened.",
   minutes: 25,
   explanation: [

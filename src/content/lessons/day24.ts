@@ -5,7 +5,7 @@ const day24: Lesson = {
   stage: "communication",
   title: "Whether, if · although, even though",
   objective: "Talk about two possibilities with whether / if, and contrast two sentences with although and even though.",
-  builds_on: "Topic 24 of the syllabus. Yesterday despite took a noun; today although and even though take a whole sentence.",
+  builds_on: "Contrast with a whole sentence (although it rained), and talk about two possibilities (whether).",
   outcome: "Say what you don't know yet, and what happened even though something else was true.",
   minutes: 20,
   explanation: [

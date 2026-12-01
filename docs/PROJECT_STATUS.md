@@ -65,3 +65,15 @@ All six phases are implemented. The product runs end to end without any external
 - A pronunciation-assessment service behind the existing speaking interface
 - Analytics (privacy-friendly) and error monitoring
 - More scenarios and an "after 33 days" advanced path
+
+## Launch batch (December 2026)
+
+- **Free launch:** everything is open until 15 December 2026 (Asia/Baku). `src/lib/launch.ts`; the server decides in `getViewer` (`LAUNCH_FREE=off` disables it, used by e2e).
+- **Prices:** 49 AZN / month or 120 AZN once (lifetime; internal key `annual` — its Paddle price must be one-time). Until Paddle is configured, pricing and billing show a waitlist form (`/api/waitlist` → `waitlist` table).
+- **Orion points:** no cash value; 1 Orion = 1 AZN off, max 50% of a price. Earned server-side only (`src/lib/rewards/orion.ts`, `grant_orion`): +1 lesson today, +1 for 120 XP today (cap 2/day), +3 per 7-day streak, +5 per stage. Redemption comes with payments.
+- **Funnel:** anonymous device id, events visit / signup / day_start / day_complete / waitlist → `funnel_events`; read `select * from funnel_summary` in Supabase.
+- **Languages:** landing page, site header, Today, pricing and waitlist in AZ / RU / EN (`src/content/home.ts`). First visit follows the browser language.
+- **Lessons:** 30+ minute lessons have a save point after practice. Today is reduced to the lesson card and placement check for brand-new learners.
+- **Word Empires:** questions get harder by round (`tierOfStep`): basic → intermediate → advanced, with a new "Natural English" type (`src/content/conquest-bank.ts`).
+- **Emails:** branded AZ/RU/EN auth templates in `supabase/templates/` (built by `scripts/email_templates.py`); language comes from sign-up metadata `lang`. Sending from noreply@33english.com needs Resend SMTP (see setup steps).
+- **SQL:** `supabase/migrations/20261201000000_launch_orion.sql`.

@@ -6,7 +6,7 @@ const day12: Lesson = {
   frame: "actions",
   title: "Question words: who, what, where, why",
   objective: "Ask object questions (What did you do?) and subject questions (Who called?).",
-  builds_on: "Topic 12 of the syllabus: questions to the subject (Who came?) and to everything else (What did you do?).",
+  builds_on: "You've been asking questions since Day 1. Today you learn the two kinds: Who came? and What did you do?",
   outcome: "Get the information you need in any conversation.",
   minutes: 25,
   explanation: [

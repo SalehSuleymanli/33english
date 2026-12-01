@@ -16,6 +16,7 @@ import { SpeakButton } from "@/components/ui/Speak";
 import { button } from "@/components/ui/styles";
 import { Rich } from "@/components/ui/Rich";
 import { TeachView } from "./TeachView";
+import { track } from "@/lib/analytics/client";
 
 type Step =
   | { kind: "intro" }
@@ -26,6 +27,7 @@ type Step =
   | { kind: "mistakes" }
   | { kind: "build" }
   | { kind: "practice"; ex: Exercise; n: number; of: number }
+  | { kind: "pause" }
   | { kind: "words" }
   | { kind: "dialogue" }
   | { kind: "review"; ex: Exercise; n: number; of: number }
@@ -40,6 +42,7 @@ const STEP_TITLE: Record<Step["kind"], string> = {
   mistakes: "Common mistakes",
   build: "Build it",
   practice: "Practice",
+  pause: "Save point",
   words: "Words and phrases",
   dialogue: "In real life",
   review: "Review",
@@ -64,6 +67,8 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       { kind: "mistakes" },
       { kind: "build" },
       ...practice.map((ex, i) => ({ kind: "practice", ex, n: i + 1, of: practice.length }) as Step),
+      // long lessons get a save point halfway, so they can be split over two sittings
+      ...(lesson.minutes >= 30 ? [{ kind: "pause" } as Step] : []),
       { kind: "words" },
       { kind: "dialogue" },
       ...review.map((ex, i) => ({ kind: "review", ex, n: i + 1, of: review.length }) as Step),
@@ -128,12 +133,14 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     const score = r.length ? Math.round((r.filter(Boolean).length / r.length) * 100) : 100;
     setFinalScore(score);
     dispatch((s) => completeLesson(s, lesson.day, score));
+    track("day_complete", lesson.day);
     // the server re-grades these answers before giving XP
     void claim({ type: "lesson", day: lesson.day, answers: reviewAnswers });
     go(steps.length - 1);
   };
 
   const next = () => {
+    if (i === 0) track("day_start", lesson.day);
     if (i === steps.length - 2) finish();
     else go(i + 1);
   };
@@ -340,6 +347,22 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                 onDone={next}
                 continueLabel={i === steps.length - 2 ? "Finish lesson" : "Continue"}
               />
+            </section>
+          )}
+
+          {step.kind === "pause" && (
+            <section aria-labelledby="step-heading" className="flex flex-col items-start gap-4 py-6">
+              <p className="text-sm font-bold text-muted">Halfway</p>
+              <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
+                Good place for a break
+              </h1>
+              <p className="max-w-prose text-lg text-ink-2">
+                You&apos;ve finished the explanation and the practice. Your place is saved: keep going now, or stop here and pick up the words, dialogue and
+                review tomorrow.
+              </p>
+              <Link href="/today" className={button("secondary")}>
+                Stop for today
+              </Link>
             </section>
           )}
 

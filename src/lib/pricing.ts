@@ -1,12 +1,16 @@
 /**
- * Displayed prices. These are proposals — confirm them before launch, and make
- * sure they match the prices configured in your payment provider.
+ * Displayed prices (AZN). "annual" is the internal key for the one-time lifetime plan —
+ * the Paddle price behind it must be a one-time price, not a subscription.
  */
 export const PRICES = {
-  currency: "USD",
-  monthly: 9.99,
-  annual: 59.99, // ≈ 5.00 / month
+  currency: "AZN",
+  monthly: 49,
+  annual: 120, // lifetime access, one payment
 };
+
+/** Orion loyalty points: 1 Orion = 1 AZN off, at most half of the price. */
+export const ORION_MAX_SHARE = 0.5;
+export const maxOrionDiscount = (price: number, balance: number) => Math.max(0, Math.min(Math.floor(balance), Math.floor(price * ORION_MAX_SHARE)));
 
 export const PREMIUM_FEATURES = [
   "All 33 days of the course",
@@ -17,7 +21,7 @@ export const PREMIUM_FEATURES = [
 ];
 
 export const FREE_FEATURES = [
-  "Days 1–7: the first three frames",
+  "Days 1–7: there is, to be, actions, modals, have, I want you to, comparisons",
   "The Sentence Lab — all six frames",
   "Placement check",
   "Spaced review and mistake practice",
@@ -25,4 +29,4 @@ export const FREE_FEATURES = [
   "Progress tracking",
 ];
 
-export const fmt = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: PRICES.currency }).format(n);
+export const fmt = (n: number) => `${Number.isInteger(n) ? n : n.toFixed(2)} ${PRICES.currency}`;

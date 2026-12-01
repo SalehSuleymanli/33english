@@ -6,7 +6,7 @@ const day01: Lesson = {
   frame: "existence",
   title: "There is / there are",
   objective: "Say that something exists — now, in the past and in the future — and ask and deny it.",
-  builds_on: "Topic 1 of the syllabus. This is where the journey starts: before you can describe what people do, you say what is there.",
+  builds_on: "This is where it starts. Before you can say what people do, you say what is there — in a room, a city, a plan.",
   outcome: "Describe a room, a street or an event in the present, past and future.",
   minutes: 30,
   explanation: [

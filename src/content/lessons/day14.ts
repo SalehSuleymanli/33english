@@ -6,7 +6,7 @@ const day14: Lesson = {
   frame: "passive",
   title: "Passive voice: it was built in 1990",
   objective: "Build passive sentences and know when the passive is the better choice.",
-  builds_on: "Topic 14 of the syllabus: the passive — what is done to something, when who does it doesn't matter.",
+  builds_on: "Be from Day 2 and the third verb form from Day 11 make the passive: it was built.",
   outcome: "Describe a city, a product or a process.",
   minutes: 25,
   explanation: [

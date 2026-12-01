@@ -5,7 +5,7 @@ const day10: Lesson = {
   stage: "expansion",
   title: "It's important to listen",
   objective: "Use it + adjective + to, enough and too, and know how / what to.",
-  builds_on: "Topic 10 of the syllabus: ready-made structures you'll use every day — it's important to, enough, know how to, what he says.",
+  builds_on: "Ready-made patterns you'll use every day, built from Days 3–8: it's important to, enough, know how to.",
   outcome: "Give instructions and tips naturally.",
   minutes: 20,
   explanation: [

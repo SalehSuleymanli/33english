@@ -6,7 +6,7 @@ const day13: Lesson = {
   frame: "actions",
   title: "Perfect Continuous: I've been waiting",
   objective: "Use the perfect continuous for activities that have lasted, and going to for plans.",
-  builds_on: "Topic 13 of the syllabus. Learn it through translation: etməkdəyəm (since / for) = have been doing. Plus gonna and wanna.",
+  builds_on: "Day 11's have + Day 3's -ing = have been doing. Plus gonna and wanna, the way people really talk.",
   outcome: "Explain what you've been doing and what you're going to do.",
   minutes: 25,
   explanation: [

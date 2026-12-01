@@ -6,7 +6,7 @@ const day20: Lesson = {
   frame: "actions",
   title: "I used to play tennis",
   objective: "Talk about past habits and states that are no longer true with used to, didn't use to, there used to be and would.",
-  builds_on: "Topic 20 of the syllabus: something that was a habit in the past but isn't now.",
+  builds_on: "A past habit that's over: I used to play tennis. Questions use did, like Day 3.",
   outcome: "Describe how your life, your city or your habits have changed.",
   minutes: 20,
   explanation: [

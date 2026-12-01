@@ -1,0 +1,4 @@
+confirm: {{ $l := or .Data.lang "en" }}{{ if eq $l "az" }}33English hesabınızı təsdiqləyin{{ else if eq $l "ru" }}Подтвердите аккаунт 33English{{ else }}Confirm your 33English account{{ end }}
+recovery: {{ $l := or .Data.lang "en" }}{{ if eq $l "az" }}33English şifrənizi yeniləyin{{ else if eq $l "ru" }}Сброс пароля 33English{{ else }}Reset your 33English password{{ end }}
+magic_link: {{ $l := or .Data.lang "en" }}{{ if eq $l "az" }}33English giriş linkiniz{{ else if eq $l "ru" }}Ссылка для входа в 33English{{ else }}Your 33English sign-in link{{ end }}
+email_change: {{ $l := or .Data.lang "en" }}{{ if eq $l "az" }}33English üçün yeni emaili təsdiqləyin{{ else if eq $l "ru" }}Подтвердите новый email для 33English{{ else }}Confirm your new email for 33English{{ end }}

@@ -6,7 +6,7 @@ const day02: Lesson = {
   frame: "states",
   title: "I am, I was, I will be",
   objective: "Say who, what, where and how someone or something is — now, before and later.",
-  builds_on: "Topic 2 of the syllabus: subject + to be. No action yet — just what someone or something is.",
+  builds_on: "Day 1 said what exists. Today you say who or what someone is, where and how — still without an action verb.",
   outcome: "Introduce yourself and describe people and places in any time.",
   minutes: 30,
   explanation: [

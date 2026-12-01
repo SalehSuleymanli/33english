@@ -6,7 +6,7 @@ const day04: Lesson = {
   frame: "modals",
   title: "Must, have to, should · can, be able to",
   objective: "Say what you must, have to or should do, and what you can, could or will be able to do.",
-  builds_on: "Topic 4 of the syllabus: subject + modal verb + verb. After every modal the verb stays in its base form.",
+  builds_on: "Modals sit in front of the actions from Day 3: must go, can swim, should rest. The verb after them never changes.",
   outcome: "Give advice, talk about rules, and say what you can and can't do.",
   minutes: 35,
   explanation: [

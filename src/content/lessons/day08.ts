@@ -5,7 +5,7 @@ const day08: Lesson = {
   stage: "expansion",
   title: "Who, whom, which, that",
   objective: "Join ideas with who, which, that and whose.",
-  builds_on: "Topic 8 of the syllabus: who, whom, which, that — joining a description to a person or thing.",
+  builds_on: "Join a description to a person or a thing: the boy who talks, the phone you told me about.",
   outcome: "Describe people and things precisely.",
   minutes: 25,
   explanation: [

@@ -11,13 +11,15 @@ export type Achievement = {
 
 const correctCount = (s: LearnerState) => s.attempts.filter((a) => a.correct).length;
 const reviewCount = (s: LearnerState) => s.attempts.filter((a) => a.source === "review").length;
-const foundationDone = (s: LearnerState) => completedDays(s).filter((d) => d <= 11).length;
+/** The days that teach the six frames: there is, be, actions, modals, have, passive. */
+const FRAME_DAYS = [1, 2, 3, 4, 5, 14];
+const framesDone = (s: LearnerState) => completedDays(s).filter((d) => FRAME_DAYS.includes(d)).length;
 
 export const ACHIEVEMENTS: Achievement[] = [
   { id: "first-sentence", title: "First sentence", description: "Answer your first exercise correctly.", progress: (s) => ({ value: Math.min(1, correctCount(s)), target: 1 }) },
   { id: "day-one", title: "Day one done", description: "Complete Day 1.", progress: (s) => ({ value: completedDays(s).includes(1) ? 1 : 0, target: 1 }) },
   { id: "first-week", title: "Free week complete", description: "Complete Days 1–7.", progress: (s) => ({ value: completedDays(s).filter((d) => d <= 7).length, target: 7 }) },
-  { id: "six-frames", title: "All six frames", description: "Complete the Foundation stage (Days 1–11).", progress: (s) => ({ value: foundationDone(s), target: 11 }) },
+  { id: "six-frames", title: "All six frames", description: "Complete the days that teach the six frames (Days 1–5 and 14).", progress: (s) => ({ value: framesDone(s), target: 6 }) },
   { id: "halfway", title: "Halfway", description: "Complete 17 days.", progress: (s) => ({ value: completedDays(s).length, target: 17 }) },
   { id: "graduate", title: "Graduate", description: "Complete all 33 days.", progress: (s) => ({ value: completedDays(s).length, target: 33 }) },
   { id: "hundred", title: "One hundred right", description: "Give 100 correct answers.", progress: (s) => ({ value: correctCount(s), target: 100 }) },

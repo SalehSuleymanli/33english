@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { isFreeDay } from "@/content/curriculum";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { DEV_UNLOCK_ALL } from "@/lib/server-env";
+import { isLaunchFree } from "@/lib/launch";
 
 export type Viewer = {
   userId: string | null;
@@ -13,6 +14,8 @@ export type Viewer = {
   periodEnd?: string | null;
   cancelAtPeriodEnd?: boolean;
   devUnlock: boolean;
+  /** Everything is open during the launch period (see lib/launch). */
+  launch: boolean;
 };
 
 /**
@@ -22,11 +25,13 @@ export type Viewer = {
 export async function getViewer(): Promise<Viewer> {
   // Access is always decided per request — never baked into a static page.
   await connection();
+  const launch = process.env.LAUNCH_FREE !== "off" && isLaunchFree(); // LAUNCH_FREE=off lets tests check the paywall
+  const open = DEV_UNLOCK_ALL || launch;
   const sb = await getServerSupabase();
-  if (!sb) return { userId: null, premium: DEV_UNLOCK_ALL, devUnlock: DEV_UNLOCK_ALL };
+  if (!sb) return { userId: null, premium: open, devUnlock: DEV_UNLOCK_ALL, launch };
   const { data } = await sb.auth.getUser();
   const user = data.user;
-  if (!user) return { userId: null, premium: DEV_UNLOCK_ALL, devUnlock: DEV_UNLOCK_ALL };
+  if (!user) return { userId: null, premium: open, devUnlock: DEV_UNLOCK_ALL, launch };
   const { data: sub, error } = await sb
     .from("subscriptions")
     .select("status, plan, current_period_end, cancel_at_period_end")
@@ -40,12 +45,13 @@ export async function getViewer(): Promise<Viewer> {
   return {
     userId: user.id,
     email: user.email ?? undefined,
-    premium: active || DEV_UNLOCK_ALL,
+    premium: active || open,
     plan: sub?.plan,
     status: sub?.status,
     periodEnd: sub?.current_period_end ?? null,
     cancelAtPeriodEnd: sub?.cancel_at_period_end ?? false,
     devUnlock: DEV_UNLOCK_ALL,
+    launch,
   };
 }
 

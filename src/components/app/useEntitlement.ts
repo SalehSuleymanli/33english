@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useLearner } from "@/lib/learner/store";
 
-export type Entitlement = { signedIn: boolean; premium: boolean; plan: string | null; status: string | null; periodEnd: string | null; cancelAtPeriodEnd: boolean; devUnlock: boolean };
+export type Entitlement = { signedIn: boolean; premium: boolean; plan: string | null; status: string | null; periodEnd: string | null; cancelAtPeriodEnd: boolean; devUnlock: boolean; launch?: boolean };
 
 /** Display-only view of the viewer's access. The server enforces access independently. */
 export function useEntitlement() {
