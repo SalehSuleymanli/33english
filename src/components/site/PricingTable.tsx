@@ -12,8 +12,8 @@ const PLANS = [
     id: "monthly" as const,
     price: PRICES.monthly,
     name: { en: "Monthly", az: "Aylıq", ru: "Помесячно" },
-    per: { en: "/ month", az: "/ ay", ru: "/ месяц" },
-    note: { en: "One month covers the whole 33-day course. Cancel anytime.", az: "Bir ay bütün 33 günlük kursu əhatə edir. İstənilən vaxt ləğv edin.", ru: "Одного месяца хватает на весь 33-дневный курс. Отмена в любой момент." },
+    per: { en: "/ 30 days", az: "/ 30 gün", ru: "/ 30 дней" },
+    note: { en: "30 days cover the whole 33-day course. No automatic renewal.", az: "30 gün bütün 33 günlük kursu əhatə edir. Avtomatik yenilənmir.", ru: "30 дней хватает на весь 33-дневный курс. Без автопродления." },
   },
   {
     id: "annual" as const,

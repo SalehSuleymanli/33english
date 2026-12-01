@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Script from "next/script";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { PADDLE_CLIENT_TOKEN, PADDLE_ENVIRONMENT, PADDLE_PRICES, isPaymentsConfigured } from "@/lib/env";
+import { isPaymentsConfigured } from "@/lib/env";
 import { PRICES, PREMIUM_FEATURES, fmt } from "@/lib/pricing";
+import { quote } from "@/lib/payments/plans";
+import { useRewards } from "@/lib/rewards/client";
+import { useLang } from "@/lib/i18n/useLang";
 import { button, card } from "@/components/ui/styles";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { LAUNCH_END } from "@/lib/launch";
@@ -13,58 +15,67 @@ import { OrionCard } from "@/components/app/OrionCard";
 
 type Viewer = { signedIn: boolean; email?: string; userId?: string; premium: boolean; plan?: string; status?: string; periodEnd?: string | null; cancelAtPeriodEnd?: boolean; devUnlock: boolean; launch?: boolean };
 
-type PaddleGlobal = {
-  Environment: { set: (e: string) => void };
-  Initialize: (o: { token: string; eventCallback?: (e: { name: string }) => void }) => void;
-  Checkout: { open: (o: unknown) => void };
-};
-
 export function BillingView({ viewer }: { viewer: Viewer }) {
   const params = useSearchParams();
   const [plan, setPlan] = useState<"annual" | "monthly">((params.get("plan") as "annual" | "monthly") === "monthly" ? "monthly" : "annual");
-  const [ready, setReady] = useState(false);
-  const [msg, setMsg] = useState<string | null>(params.get("checkout") === "success" ? "Thanks! Your payment is being confirmed. Premium appears here within a minute — refresh if it doesn't." : null);
+  const [msg, setMsg] = useState<string | null>(
+    params.get("failed") ? "The payment didn't go through. No money was taken — you can try again." : null,
+  );
   const [busy, setBusy] = useState(false);
+  const [useOrion, setUseOrion] = useState(true);
   const configured = isPaymentsConfigured();
+  const { snapshot, refresh } = useRewards();
+  const lang = useLang();
+  const balance = snapshot?.orion?.balance ?? 0;
+  const q = quote(plan, balance, useOrion);
+  const paidOrder = params.get("paid");
+  const [confirmed, setConfirmed] = useState(false);
 
-  const initPaddle = () => {
-    const P = (window as unknown as { Paddle?: PaddleGlobal }).Paddle;
-    if (!P) return;
-    if (PADDLE_ENVIRONMENT === "sandbox") P.Environment.set("sandbox");
-    P.Initialize({ token: PADDLE_CLIENT_TOKEN });
-    setReady(true);
-  };
+  // after returning from Epoint, wait for the server to confirm the payment
+  useEffect(() => {
+    if (!paidOrder || confirmed) return;
+    let n = 0;
+    const t = setInterval(async () => {
+      n++;
+      const r = await fetch("/api/entitlement", { cache: "no-store" }).then((x) => x.json()).catch(() => null);
+      if (r?.plan && r?.status === "active") {
+        clearInterval(t);
+        setConfirmed(true);
+        refresh();
+        window.location.replace("/billing?welcome=1");
+      }
+      if (n > 30) clearInterval(t);
+    }, 2000);
+    return () => clearInterval(t);
+  }, [paidOrder, confirmed, refresh]);
 
-  const checkout = () => {
-    const P = (window as unknown as { Paddle?: PaddleGlobal }).Paddle;
-    if (!P || !viewer.userId) return;
-    P.Checkout.open({
-      items: [{ priceId: plan === "annual" ? PADDLE_PRICES.annual : PADDLE_PRICES.monthly, quantity: 1 }],
-      customer: viewer.email ? { email: viewer.email } : undefined,
-      // The webhook uses this to attach the subscription to the right account.
-      customData: { user_id: viewer.userId },
-      settings: { successUrl: `${window.location.origin}/billing?checkout=success`, displayMode: "overlay" },
-    });
-  };
-
-  const portal = async () => {
+  const pay = async () => {
     setBusy(true);
     setMsg(null);
     try {
-      const r = await fetch("/api/billing/portal", { method: "POST" });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error ?? "Couldn't open billing.");
+      const r = await fetch("/api/pay/create", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan, useOrion, lang }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.url) throw new Error(j.error ?? "Couldn't open the payment page.");
       window.location.href = j.url;
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : "Couldn't open billing.");
+      setMsg(e instanceof Error ? e.message : "Couldn't open the payment page.");
       setBusy(false);
     }
   };
 
   return (
     <div className="max-w-2xl">
-      {configured && <Script src="https://cdn.paddle.com/paddle/v2/paddle.js" onLoad={initPaddle} />}
       <h1 className="text-[2rem] font-bold tracking-[-0.02em]">Subscription</h1>
+      {paidOrder && !confirmed && (
+        <p role="status" className="mt-4 rounded-xl bg-accent/10 p-3 font-semibold text-accent">
+          Payment received — confirming with the bank. This usually takes a few seconds…
+        </p>
+      )}
+      {params.get("welcome") && (
+        <p role="status" className="mt-4 rounded-xl bg-good/10 p-3 font-semibold text-good">
+          Welcome to Premium! Everything is unlocked.
+        </p>
+      )}
       {msg && (
         <p role="status" className="mt-4 rounded-xl bg-surface-2 p-3">
           {msg}
@@ -99,14 +110,18 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
           <p className="text-sm font-bold text-good">Premium is active</p>
           <h2 className="mt-1 text-xl font-bold">{viewer.plan === "annual" ? "Lifetime access" : "Monthly plan"}</h2>
           {viewer.plan !== "annual" && (
-            <p className="mt-1 text-ink-2">
-              {viewer.cancelAtPeriodEnd ? "Cancelled — access continues until " : "Renews on "}
-              {viewer.periodEnd ? new Date(viewer.periodEnd).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "—"}.
-            </p>
+            <>
+              <p className="mt-1 text-ink-2">
+                Access until {viewer.periodEnd ? new Date(viewer.periodEnd).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "—"}. It doesn&apos;t renew by
+                itself — nothing is charged automatically.
+              </p>
+              {configured && (
+                <button type="button" onClick={pay} disabled={busy} className={`${button("secondary")} mt-5`}>
+                  {busy ? "Opening…" : `Add 30 days — ${fmt(q.amount)}`}
+                </button>
+              )}
+            </>
           )}
-          <button type="button" onClick={portal} disabled={busy} className={`${button("secondary")} mt-5`}>
-            {busy ? "Opening…" : "Update payment method or cancel"}
-          </button>
         </section>
       ) : (
         <section className={`${card} mt-6 p-6`}>
@@ -133,20 +148,38 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
               >
                 <span className="block font-bold">{p === "annual" ? "Lifetime" : "Monthly"}</span>
                 <span className="block text-2xl font-bold">{fmt(p === "annual" ? PRICES.annual : PRICES.monthly)}</span>
-                <span className="text-sm text-muted">{p === "annual" ? "one payment, forever" : "per month"}</span>
+                <span className="text-sm text-muted">{p === "annual" ? "one payment, forever" : "30 days of access"}</span>
               </button>
             ))}
           </div>
           {configured ? (
-            <button type="button" onClick={checkout} disabled={!ready} className={`${button("primary", "lg")} mt-6 w-full sm:w-auto`}>
-              {ready ? "Continue to secure checkout" : "Loading checkout…"}
-            </button>
+            <>
+              {balance > 0 && (
+                <label className="mt-5 flex items-center gap-3 rounded-2xl bg-surface-2 p-4">
+                  <input type="checkbox" checked={useOrion} onChange={(e) => setUseOrion(e.target.checked)} className="size-5 accent-[var(--accent)]" />
+                  <span>
+                    Use my Orion points: <b>−{fmt(quote(plan, balance, true).orion)}</b>
+                    <span className="block text-sm text-muted">You have {balance} Orion. Up to half of the price can be paid with Orion.</span>
+                  </span>
+                </label>
+              )}
+              <p className="mt-5 text-lg">
+                To pay: <b className="text-2xl">{fmt(q.amount)}</b>
+                {q.orion > 0 && <span className="ml-2 text-muted line-through">{fmt(q.price)}</span>}
+              </p>
+              <button type="button" onClick={pay} disabled={busy} className={`${button("primary", "lg")} mt-4 w-full sm:w-auto`}>
+                {busy ? "Opening secure payment…" : "Pay securely"}
+              </button>
+            </>
           ) : (
             <div className="mt-6">
               <WaitlistForm plan={plan} defaultEmail={viewer.email ?? ""} />
             </div>
           )}
-          <p className="mt-4 text-xs text-muted">Payments are processed by Paddle, our reseller, who handles taxes and invoices. Cancel anytime from this page.</p>
+          <p className="mt-4 text-xs text-muted">
+            Card payments are processed securely by Epoint (epoint.az). Visa, Mastercard, Apple Pay and Google Pay. The monthly plan gives 30 days of access and never
+            renews by itself.
+          </p>
         </section>
       )}
     </div>

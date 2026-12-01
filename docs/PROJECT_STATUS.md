@@ -77,3 +77,10 @@ All six phases are implemented. The product runs end to end without any external
 - **Word Empires:** questions get harder by round (`tierOfStep`): basic → intermediate → advanced, with a new "Natural English" type (`src/content/conquest-bank.ts`).
 - **Emails:** branded AZ/RU/EN auth templates in `supabase/templates/` (built by `scripts/email_templates.py`); language comes from sign-up metadata `lang`. Sending from noreply@33english.com needs Resend SMTP (see setup steps).
 - **SQL:** `supabase/migrations/20261201000000_launch_orion.sql`.
+
+## Epoint payments (December 2026)
+
+- Provider: Epoint (epoint.az), AZN. Monthly = 30 days of access, no auto-renewal (buying again extends). Lifetime = one payment.
+- Flow: `/api/pay/create` (server prices the order, applies Orion up to 50%) → Epoint page → Epoint POSTs `/api/pay/epoint/result` (signature checked, amount must match) → `fulfilOrder` sets `subscriptions` and records the Orion spend. The browser redirect never grants access.
+- Switch on: Vercel env `EPOINT_PUBLIC_KEY`, `EPOINT_PRIVATE_KEY` (server only) and `NEXT_PUBLIC_PAYMENTS=epoint`; result URL in the Epoint cabinet: `https://33english.com/api/pay/epoint/result`.
+- SQL: `supabase/migrations/20261202000000_epoint_payments.sql`.
