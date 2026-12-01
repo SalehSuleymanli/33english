@@ -349,7 +349,11 @@ export function mergeStates(a: LearnerState, b: LearnerState): LearnerState {
   }
   return {
     version: STATE_VERSION,
-    profile: a.profile.updatedAt >= b.profile.updatedAt ? a.profile : b.profile,
+    profile: (() => {
+      const [newer, older] = a.profile.updatedAt >= b.profile.updatedAt ? [a.profile, b.profile] : [b.profile, a.profile];
+      // never lose a language choice because the other copy was saved later without one
+      return newer.nativeLanguage || !older.nativeLanguage ? newer : { ...newer, nativeLanguage: older.nativeLanguage };
+    })(),
     lessons,
     attempts,
     review,

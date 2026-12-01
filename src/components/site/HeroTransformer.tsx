@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import { useState } from "react";
 import { build, DEFAULT_OPTIONS, type Options } from "@/engine/build";
 import { seedById } from "@/engine/seeds";
@@ -43,7 +44,7 @@ export function HeroTransformer() {
               i === k ? "border-f bg-f-tint text-f" : "border-line-strong text-ink-2 hover:border-ink"
             }`}
           >
-            {m.label}
+            <Tr>{m.label}</Tr>
           </button>
         ))}
       </div>

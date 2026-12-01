@@ -1,5 +1,6 @@
 "use client";
 
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Exercise, Lesson } from "@/content/types";
@@ -156,15 +157,24 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </Link>
-        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-label="Lesson progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+        <div
+          className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2"
+          role="progressbar"
+          aria-label="Lesson progress"
+          aria-valuenow={progress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div className="bg-f h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.max(3, progress)}%` }} />
         </div>
-        <span className="w-14 text-right text-sm font-bold tabular-nums text-muted">Day {lesson.day}</span>
+        <span className="w-14 text-right text-sm font-bold tabular-nums text-muted">
+          <Tr>{"Day"}</Tr> {lesson.day}
+        </span>
       </header>
 
       <main id="main" className="flex flex-1 flex-col pb-32 pt-6">
         <p className="text-f text-sm font-bold">
-          {STEP_TITLE[step.kind]}
+          <Tr>{STEP_TITLE[step.kind]}</Tr>
           {isExercise ? ` · ${(step as { n: number }).n} of ${(step as { of: number }).of}` : ""}
         </p>
 
@@ -172,40 +182,56 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "intro" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[2.2rem] font-bold leading-[1.1] tracking-[-0.02em] outline-none sm:text-[2.6rem]">
-                {lesson.title}
+                <Tr>{lesson.title}</Tr>
               </h1>
               {lesson.frame && (
                 <p className="text-f mt-3 font-bold">
-                  Frame {frameById(lesson.frame).number} · {frameById(lesson.frame).name}
+                  <Tr>{"Frame"}</Tr> {frameById(lesson.frame).number} · <Tr>{frameById(lesson.frame).name}</Tr>
                 </p>
               )}
               <dl className="mt-8 flex flex-col gap-5">
                 <div>
-                  <dt className="text-sm font-bold text-muted">Goal</dt>
-                  <dd className="text-lg">{lesson.objective}</dd>
+                  <dt className="text-sm font-bold text-muted">
+                    <Tr>{"Goal"}</Tr>
+                  </dt>
+                  <dd className="text-lg">
+                    <Tr>{lesson.objective}</Tr>
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-bold text-muted">Builds on</dt>
-                  <dd className="text-ink-2">{lesson.builds_on}</dd>
+                  <dt className="text-sm font-bold text-muted">
+                    <Tr>{"Builds on"}</Tr>
+                  </dt>
+                  <dd className="text-ink-2"><Tr>{lesson.builds_on}</Tr></dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-bold text-muted">By the end</dt>
-                  <dd className="text-ink-2">{lesson.outcome}</dd>
+                  <dt className="text-sm font-bold text-muted">
+                    <Tr>{"By the end"}</Tr>
+                  </dt>
+                  <dd className="text-ink-2">
+                    <Tr>{lesson.outcome}</Tr>
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-sm font-bold text-muted">Time</dt>
-                  <dd className="text-ink-2">About {lesson.minutes} minutes</dd>
+                  <dt className="text-sm font-bold text-muted">
+                    <Tr>{"Time"}</Tr>
+                  </dt>
+                  <dd className="text-ink-2">
+                    <Tr>{"About"}</Tr> {lesson.minutes} <Tr>{"minutes"}</Tr>
+                  </dd>
                 </div>
               </dl>
               {resumeOffer !== null && (
                 <div className="mt-8 rounded-2xl border border-line bg-surface p-4">
-                  <p className="font-bold">You were part-way through this lesson.</p>
+                  <p className="font-bold">
+                    <Tr>{"You were part-way through this lesson."}</Tr>
+                  </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className={button("frame")} onClick={() => go(resumeOffer)}>
-                      Resume where I left off
+                      <Tr>{"Resume where I left off"}</Tr>
                     </button>
                     <button type="button" className={button("ghost")} onClick={() => setResumeOffer(null)}>
-                      Start from the beginning
+                      <Tr>{"Start from the beginning"}</Tr>
                     </button>
                   </div>
                 </div>
@@ -222,7 +248,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "learn" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                How it works
+                <Tr>{"How it works"}</Tr>
               </h1>
               <div className="mt-4 flex flex-col gap-3 text-lg text-ink-2">
                 {lesson.explanation.map((p, k) => (
@@ -243,7 +269,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "examples" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                See it in sentences
+                <Tr>{"See it in sentences"}</Tr>
               </h1>
               <ul className="mt-5 flex flex-col divide-y divide-line border-y border-line">
                 {lesson.examples.map((e, k) => (
@@ -251,7 +277,9 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                     <div className="min-w-0 flex-1">
                       <p className="specimen text-xl">
                         {e.en}
-                        {e.register && e.register !== "neutral" && <span className="ml-2 rounded-full bg-surface-2 px-2 py-0.5 align-middle font-sans text-xs font-bold text-muted">{e.register}</span>}
+                        {e.register && e.register !== "neutral" && (
+                          <span className="ml-2 rounded-full bg-surface-2 px-2 py-0.5 align-middle font-sans text-xs font-bold text-muted">{e.register}</span>
+                        )}
                       </p>
                       {e.note && (
                         <p className="mt-1 text-ink-2">
@@ -270,12 +298,14 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "forms" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                Three forms of every sentence
+                <Tr>{"Three forms of every sentence"}</Tr>
               </h1>
               <div className="mt-5 flex flex-col gap-5">
                 {lesson.forms.map((f, k) => (
                   <div key={k} className="rounded-2xl border border-line bg-surface p-5">
-                    <p className="text-sm font-bold text-muted">{f.label}</p>
+                    <p className="text-sm font-bold text-muted">
+                      <Tr>{f.label}</Tr>
+                    </p>
                     <dl className="mt-3 grid gap-3 sm:grid-cols-[6.5rem_1fr]">
                       {(
                         [
@@ -293,7 +323,11 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                         </div>
                       ))}
                     </dl>
-                    {f.shortAnswers && <p className="mt-3 border-t border-line pt-3 text-sm text-ink-2">Short answers: {f.shortAnswers}</p>}
+                    {f.shortAnswers && (
+                      <p className="mt-3 border-t border-line pt-3 text-sm text-ink-2">
+                        <Tr>{"Short answers:"}</Tr> {f.shortAnswers}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
@@ -303,7 +337,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "mistakes" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                Mistakes learners often make
+                <Tr>{"Mistakes learners often make"}</Tr>
               </h1>
               <ul className="mt-5 flex flex-col gap-4">
                 {lesson.mistakes.map((m, k) => (
@@ -328,7 +362,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "build" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                Build it step by step
+                <Tr>{"Build it step by step"}</Tr>
               </h1>
               <GuidedBuilder build={lesson.guided} rate={rate} />
             </section>
@@ -337,7 +371,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {isExercise && (
             <section aria-labelledby="step-heading">
               <span id="step-heading" tabIndex={-1} className="sr-only">
-                {STEP_TITLE[step.kind]} question {(step as { n: number }).n}
+                <Tr>{STEP_TITLE[step.kind]}</Tr> <Tr>{"question"}</Tr> {(step as { n: number }).n}
               </span>
               <ExercisePlayer
                 key={(step as { ex: Exercise }).ex.id}
@@ -352,16 +386,21 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
           {step.kind === "pause" && (
             <section aria-labelledby="step-heading" className="flex flex-col items-start gap-4 py-6">
-              <p className="text-sm font-bold text-muted">Halfway</p>
+              <p className="text-sm font-bold text-muted">
+                <Tr>{"Halfway"}</Tr>
+              </p>
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                Good place for a break
+                <Tr>{"Good place for a break"}</Tr>
               </h1>
               <p className="max-w-prose text-lg text-ink-2">
-                You&apos;ve finished the explanation and the practice. Your place is saved: keep going now, or stop here and pick up the words, dialogue and
-                review tomorrow.
+                <Tr>
+                  {
+                    "You've finished the explanation and the practice. Your place is saved: keep going now, or stop here and pick up the words, dialogue and review tomorrow."
+                  }
+                </Tr>
               </p>
               <Link href="/today" className={button("secondary")}>
-                Stop for today
+                <Tr>{"Stop for today"}</Tr>
               </Link>
             </section>
           )}
@@ -369,9 +408,11 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "words" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                Words and phrases for today
+                <Tr>{"Words and phrases for today"}</Tr>
               </h1>
-              <p className="mt-2 text-ink-2">Save the ones you want to remember. They&apos;ll join your review.</p>
+              <p className="mt-2 text-ink-2">
+                <Tr>{"Save the ones you want to remember. They'll join your review."}</Tr>
+              </p>
               <ul className="mt-5 flex flex-col divide-y divide-line border-y border-line">
                 {lesson.vocabulary.map((v) => {
                   const saved = !!state.vocab[v.term.toLowerCase()];
@@ -387,13 +428,20 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                         type="button"
                         disabled={saved}
                         onClick={() => {
-                          dispatch((s) => saveVocab(s, { term: v.term, meaning: v.meaning, example: v.example, day: lesson.day }));
+                          dispatch((s) =>
+                            saveVocab(s, {
+                              term: v.term,
+                              meaning: v.meaning,
+                              example: v.example,
+                              day: lesson.day,
+                            }),
+                          );
                           void claim({ type: "word", term: v.term }, undefined, { quiet: true });
                         }}
                         className={`h-9 shrink-0 rounded-full px-3 text-sm font-bold ${saved ? "text-good" : "border border-line-strong hover:border-ink"}`}
                         aria-label={saved ? `${v.term} saved` : `Save ${v.term}`}
                       >
-                        {saved ? "Saved ✓" : "Save"}
+                        {saved ? <Tr>{"Saved ✓"}</Tr> : <Tr>{"Save"}</Tr>}
                       </button>
                     </li>
                   );
@@ -405,7 +453,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           {step.kind === "dialogue" && (
             <section aria-labelledby="step-heading">
               <h1 id="step-heading" tabIndex={-1} className="text-[1.75rem] font-bold leading-tight outline-none">
-                {lesson.dialogue.title}
+                <Tr>{lesson.dialogue.title}</Tr>
               </h1>
               <Dialogue dialogue={lesson.dialogue} rate={rate} />
             </section>
@@ -421,11 +469,11 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
           <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3 sm:px-6">
             {i > 0 && (
               <button type="button" onClick={() => go(i - 1)} className={button("ghost")}>
-                Back
+                <Tr>{"Back"}</Tr>
               </button>
             )}
             <button type="button" onClick={next} className={`${button("frame", "lg")} ml-auto min-w-40`}>
-              {step.kind === "intro" ? "Start lesson" : "Continue"}
+              {step.kind === "intro" ? <Tr>{"Start lesson"}</Tr> : <Tr>{"Continue"}</Tr>}
             </button>
           </div>
         </footer>
@@ -440,21 +488,41 @@ function BookmarkButton({ day, refId, label, compact }: { day: number; refId: st
   const toggle = () => dispatch((s) => toggleBookmark(s, { ref: refId, label, day }));
   if (compact)
     return (
-      <button type="button" onClick={toggle} aria-pressed={on} aria-label={on ? "Remove bookmark" : "Bookmark this sentence"} className={`grid size-9 shrink-0 place-items-center rounded-full hover:bg-surface-2 ${on ? "text-f" : "text-muted"}`}>
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={on}
+        aria-label={on ? "Remove bookmark" : "Bookmark this sentence"}
+        className={`grid size-9 shrink-0 place-items-center rounded-full hover:bg-surface-2 ${on ? "text-f" : "text-muted"}`}
+      >
         <BookmarkIcon filled={on} />
       </button>
     );
   return (
-    <button type="button" onClick={toggle} aria-pressed={on} className={`mt-4 inline-flex items-center gap-2 self-start rounded-full px-3 py-2 text-sm font-bold hover:bg-surface-2 ${on ? "text-f" : "text-muted"}`}>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={on}
+      className={`mt-4 inline-flex items-center gap-2 self-start rounded-full px-3 py-2 text-sm font-bold hover:bg-surface-2 ${on ? "text-f" : "text-muted"}`}
+    >
       <BookmarkIcon filled={on} />
-      {on ? "Bookmarked" : "Bookmark this structure"}
+      {on ? <Tr>{"Bookmarked"}</Tr> : <Tr>{"Bookmark this structure"}</Tr>}
     </button>
   );
 }
 
 function BookmarkIcon({ filled }: { filled: boolean }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      aria-hidden
+    >
       <path d="M6 3h12v18l-6-4-6 4V3Z" />
     </svg>
   );
@@ -473,15 +541,21 @@ function Done({ lesson, score, practice }: { lesson: Lesson; score: number; prac
         </svg>
       </div>
       <h1 id="step-heading" tabIndex={-1} className="mt-6 text-[2rem] font-bold leading-tight outline-none">
-        Day {lesson.day} complete
+        <Tr>{"Day"}</Tr> {lesson.day} <Tr>{"complete"}</Tr>
       </h1>
-      <p className="mt-2 text-lg text-ink-2">{lesson.outcome}</p>
+      <p className="mt-2 text-lg text-ink-2">
+        <Tr>{lesson.outcome}</Tr>
+      </p>
       <dl className="mt-8 grid w-full grid-cols-3 gap-3">
         <Stat label="Review score" value={`${score}%`} />
         <Stat label="Practice" value={practice.length ? `${pRight}/${practice.length}` : "—"} />
         <Stat label="Days done" value={`${Object.values(state.lessons).filter((l) => l.status === "completed").length}/${TOTAL_DAYS}`} />
       </dl>
-      {mistakes > 0 && <p className="mt-5 text-ink-2">{mistakes === 1 ? "One question" : `${mistakes} questions`} you missed will come back in today&apos;s review.</p>}
+      {mistakes > 0 && (
+        <p className="mt-5 text-ink-2">
+          {mistakes === 1 ? <Tr>{"One question"}</Tr> : `${mistakes} questions`} <Tr>{"you missed will come back in today's review."}</Tr>
+        </p>
+      )}
       <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
         {next <= TOTAL_DAYS && (
           <Link href={`/learn/${next}`} className={button("frame", "lg")}>
@@ -489,12 +563,12 @@ function Done({ lesson, score, practice }: { lesson: Lesson; score: number; prac
           </Link>
         )}
         <Link href="/today" className={button("secondary", "lg")}>
-          Back to Today
+          <Tr>{"Back to Today"}</Tr>
         </Link>
       </div>
       {lesson.labSeeds?.length ? (
         <Link href={`/lab?seed=${lesson.labSeeds[0]}`} className="mt-6 text-sm font-bold text-muted underline underline-offset-4 hover:text-ink">
-          Explore today&apos;s sentences in the Sentence Lab
+          <Tr>{"Explore today's sentences in the Sentence Lab"}</Tr>
         </Link>
       ) : null}
     </section>
@@ -504,7 +578,9 @@ function Done({ lesson, score, practice }: { lesson: Lesson; score: number; prac
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-4">
-      <dt className="text-xs font-bold text-muted">{label}</dt>
+      <dt className="text-xs font-bold text-muted">
+        <Tr>{label}</Tr>
+      </dt>
       <dd className="mt-1 text-2xl font-bold tabular-nums">{value}</dd>
     </div>
   );

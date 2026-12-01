@@ -8,7 +8,11 @@ import { card } from "@/components/ui/styles";
 const TX = {
   title: { en: "Orion", az: "Orion", ru: "Orion" },
   unit: { en: "points", az: "xal", ru: "баллов" },
-  today: { en: (n: number, c: number) => `Today: ${n} of ${c}`, az: (n: number, c: number) => `Bu gün: ${n} / ${c}`, ru: (n: number, c: number) => `Сегодня: ${n} из ${c}` },
+  today: {
+    en: (n: number, c: number) => `Today: ${n} of ${c}`,
+    az: (n: number, c: number) => `Bu gün: ${n} / ${c}`,
+    ru: (n: number, c: number) => `Сегодня: ${n} из ${c}`,
+  },
   worth: {
     en: (a: number, p: number) => `Worth ${a} AZN off Lifetime (up to ${p} AZN — half the price).`,
     az: (a: number, p: number) => `Ömürlük plana ${a} AZN endirim (maksimum ${p} AZN — qiymətin yarısı).`,
@@ -19,7 +23,11 @@ const TX = {
     az: "Hər gün dərs üçün 1, 120 XP üçün 1 (maks. 2), hər 7 günlük seriya üçün +3, hər bitən mərhələ üçün +5. 1 Orion = 1 AZN endirim.",
     ru: "Каждый день: 1 за урок и 1 за 120 XP (макс. 2), +3 за каждую серию в 7 дней, +5 за каждый пройденный этап. 1 Orion = скидка 1 AZN.",
   },
-  signIn: { en: "Sign in to collect Orion points — 1 Orion = 1 AZN off Premium.", az: "Orion xalı toplamaq üçün daxil olun — 1 Orion = Premium-a 1 AZN endirim.", ru: "Войдите, чтобы копить Orion — 1 Orion = скидка 1 AZN на Premium." },
+  signIn: {
+    en: "Sign in to collect Orion points — 1 Orion = 1 AZN off Premium.",
+    az: "Orion xalı toplamaq üçün daxil olun — 1 Orion = Premium-a 1 AZN endirim.",
+    ru: "Войдите, чтобы копить Orion — 1 Orion = скидка 1 AZN на Premium.",
+  },
 } as const;
 
 /** The learner's Orion balance, as the server counted it. */
@@ -34,7 +42,10 @@ export function OrionCard({ compact = false }: { compact?: boolean }) {
   const off = maxOrionDiscount(PRICES.annual, o.balance);
   return (
     <section aria-labelledby="orion" className={`${card} flex items-center gap-4 p-5`}>
-      <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#4f7bff] to-[#b57bff] text-lg font-extrabold text-white">
+      <span
+        aria-hidden
+        className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#4f7bff] to-[#b57bff] text-lg font-extrabold text-white"
+      >
         O
       </span>
       <div className="min-w-0">

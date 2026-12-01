@@ -1,15 +1,19 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { button } from "@/components/ui/styles";
 
-const field = "mt-1 h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base outline-none focus:border-focus focus:ring-2 focus:ring-focus/30";
+const field =
+  "mt-1 h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base outline-none focus:border-focus focus:ring-2 focus:ring-focus/30";
 
 function NotConfigured() {
   return (
-    <p className="rounded-xl bg-surface-2 p-4 text-ink-2">Accounts aren&apos;t switched on for this site yet.</p>
+    <p className="rounded-xl bg-surface-2 p-4 text-ink-2">
+      <Tr>{"Accounts aren't switched on for this site yet."}</Tr>
+    </p>
   );
 }
 
@@ -26,7 +30,9 @@ export function PasswordResetForm() {
     if (!sb) return;
     setBusy(true);
     setError(null);
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/auth/callback?next=/reset-password` });
+    const { error } = await sb.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+    });
     setBusy(false);
     if (error) setError(/rate limit/i.test(error.message) ? "Too many requests. Wait a minute and try again." : error.message);
     else setSent(true);
@@ -35,15 +41,22 @@ export function PasswordResetForm() {
   if (sent)
     return (
       <div role="status" className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
-        <h2 className="font-bold">Check your email</h2>
-        <p className="mt-2 text-ink-2">If an account exists for {email}, a reset link is on its way. It works once and expires after an hour.</p>
+        <h2 className="font-bold">
+          <Tr>{"Check your email"}</Tr>
+        </h2>
+        <p className="mt-2 text-ink-2">
+          <Tr>{"If an account exists for"}</Tr> {email}
+          <Tr>{", a reset link is on its way. It works once and expires after an hour."}</Tr>
+        </p>
       </div>
     );
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
       <label className="block">
-        <span className="text-sm font-bold">Email</span>
+        <span className="text-sm font-bold">
+          <Tr>{"Email"}</Tr>
+        </span>
         <input className={field} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
       </label>
       {error && (
@@ -52,7 +65,7 @@ export function PasswordResetForm() {
         </p>
       )}
       <button type="submit" disabled={busy} className={button("primary", "lg")}>
-        {busy ? "Sending…" : "Send reset link"}
+        {busy ? <Tr>{"Sending…"}</Tr> : <Tr>{"Send reset link"}</Tr>}
       </button>
     </form>
   );
@@ -77,10 +90,14 @@ export function NewPasswordForm() {
   if (ready === "missing")
     return (
       <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
-        <h2 className="font-bold">This link has expired</h2>
-        <p className="mt-2 text-ink-2">Reset links work once and expire after an hour. Request a new one.</p>
+        <h2 className="font-bold">
+          <Tr>{"This link has expired"}</Tr>
+        </h2>
+        <p className="mt-2 text-ink-2">
+          <Tr>{"Reset links work once and expire after an hour. Request a new one."}</Tr>
+        </p>
         <Link href="/forgot-password" className={`${button("primary")} mt-5`}>
-          Send a new link
+          <Tr>{"Send a new link"}</Tr>
         </Link>
       </div>
     );
@@ -101,12 +118,32 @@ export function NewPasswordForm() {
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
       <label className="block">
-        <span className="text-sm font-bold">New password</span>
-        <input className={field} type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+        <span className="text-sm font-bold">
+          <Tr>{"New password"}</Tr>
+        </span>
+        <input
+          className={field}
+          type="password"
+          required
+          minLength={8}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          autoComplete="new-password"
+        />
       </label>
       <label className="block">
-        <span className="text-sm font-bold">Repeat new password</span>
-        <input className={field} type="password" required minLength={8} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
+        <span className="text-sm font-bold">
+          <Tr>{"Repeat new password"}</Tr>
+        </span>
+        <input
+          className={field}
+          type="password"
+          required
+          minLength={8}
+          value={confirm}
+          onChange={(e) => setConfirm(e.target.value)}
+          autoComplete="new-password"
+        />
       </label>
       {error && (
         <p role="alert" className="text-sm text-bad">
@@ -114,7 +151,7 @@ export function NewPasswordForm() {
         </p>
       )}
       <button type="submit" disabled={busy} className={button("primary", "lg")}>
-        {busy ? "Saving…" : "Save new password"}
+        {busy ? <Tr>{"Saving…"}</Tr> : <Tr>{"Save new password"}</Tr>}
       </button>
     </form>
   );
@@ -126,7 +163,7 @@ export function LinkError() {
   if (params.get("error") !== "link") return null;
   return (
     <p role="alert" className="mb-6 rounded-xl bg-surface-2 p-3 text-sm text-ink-2">
-      That email link has expired or was already used. Sign in below, or request a new link.
+      <Tr>{"That email link has expired or was already used. Sign in below, or request a new link."}</Tr>
     </p>
   );
 }

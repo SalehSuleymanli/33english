@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -35,9 +36,9 @@ export function SiteHeader() {
     try {
       localStorage.setItem(PICKED, "1");
     } catch {}
-    dispatch((s) => setProfile(s, { nativeLanguage: code === "en" ? undefined : code }));
+    dispatch((s) => setProfile(s, { nativeLanguage: code }));
   };
-  // First visit: follow the browser language (Azerbaijani or Russian) until the visitor picks one.
+  // First visit: Azerbaijani by default; a Russian-language browser starts in Russian until the visitor picks.
   useEffect(() => {
     if (!hydrated || state.profile.nativeLanguage) return;
     try {
@@ -47,7 +48,7 @@ export function SiteHeader() {
       return;
     }
     const nav = (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase();
-    const code = nav.startsWith("az") ? "az" : nav.startsWith("ru") ? "ru" : null;
+    const code = nav.startsWith("ru") ? "ru" : null;
     if (code) dispatch((s) => setProfile(s, { nativeLanguage: code }));
   }, [hydrated, state.profile.nativeLanguage, dispatch]);
   return (
@@ -64,7 +65,7 @@ export function SiteHeader() {
               aria-current={path === n.href ? "page" : undefined}
               className={`rounded-full px-3 py-2 text-[0.95rem] ${path === n.href ? "bg-surface-2 text-ink font-bold" : "text-muted hover:text-ink"}`}
             >
-              {n.label}
+              <Tr>{n.label}</Tr>
             </Link>
           ))}
         </nav>
@@ -80,7 +81,7 @@ export function SiteHeader() {
                 onClick={() => choose(o.code)}
                 className={`rounded-full px-2 py-1 transition ${lang === o.code ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
               >
-                {o.short}
+                <Tr>{o.short}</Tr>
               </button>
             ))}
           </div>
@@ -123,7 +124,7 @@ export function SiteHeader() {
                   onClick={() => choose(o.code)}
                   className={`rounded-full px-2 py-1 transition ${lang === o.code ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
                 >
-                  {o.short}
+                  <Tr>{o.short}</Tr>
                 </button>
               ))}
             </div>
@@ -132,7 +133,7 @@ export function SiteHeader() {
             {NAV.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-lg hover:bg-surface-2">
-                  {n.label}
+                  <Tr>{n.label}</Tr>
                 </Link>
               </li>
             ))}

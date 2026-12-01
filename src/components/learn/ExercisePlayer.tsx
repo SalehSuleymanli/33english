@@ -1,5 +1,6 @@
 "use client";
 
+import { Tr } from "@/components/i18n/Tr";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Exercise } from "@/content/types";
 import { checkOrder, checkText, transcriptMatch, type CheckResult } from "@/engine/check";
@@ -7,7 +8,11 @@ import { SpeakButton, speak, useTtsSupported } from "@/components/ui/Speak";
 import { button } from "@/components/ui/styles";
 import { Rich } from "@/components/ui/Rich";
 
-export type ExerciseOutcome = { correct: boolean; answer: string; graded: boolean };
+export type ExerciseOutcome = {
+  correct: boolean;
+  answer: string;
+  graded: boolean;
+};
 
 const TYPE_LABEL: Record<Exercise["type"], string> = {
   choice: "Choose the answer",
@@ -38,7 +43,11 @@ export function ExercisePlayer({
   speechRate?: number;
   continueLabel?: string;
 }) {
-  const [result, setResult] = useState<{ check: CheckResult | null; outcome: ExerciseOutcome; extra?: ReactNode } | null>(null);
+  const [result, setResult] = useState<{
+    check: CheckResult | null;
+    outcome: ExerciseOutcome;
+    extra?: ReactNode;
+  } | null>(null);
   const contRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -101,7 +110,11 @@ function Choice({ ex, locked, onResult }: BodyProps & { ex: Extract<Exercise, { 
     setPicked(i);
     const correct = i === ex.answer;
     onResult(
-      { status: correct ? "correct" : "incorrect", model: ex.options[ex.answer], note: correct ? undefined : ex.optionFeedback?.[i] },
+      {
+        status: correct ? "correct" : "incorrect",
+        model: ex.options[ex.answer],
+        note: correct ? undefined : ex.optionFeedback?.[i],
+      },
       { correct, answer: ex.options[i], graded: true },
     );
   };
@@ -152,14 +165,34 @@ function TextInput({ exercise, locked, onResult, speechRate }: BodyProps) {
     e.preventDefault();
     if (locked || !value.trim()) return;
     const answer = ex.type === "fill" ? ex.sentence.replace("___", value.trim()) : value.trim();
-    const target = ex.type === "fill" ? { ...ex, accept: ex.accept.map((a) => ex.sentence.replace("___", a)), alternatives: ex.alternatives?.map((a) => ({ ...a, text: ex.sentence.replace("___", a.text) })), traps: ex.traps?.map((t) => ({ ...t, text: ex.sentence.replace("___", t.text) })) } : ex;
+    const target =
+      ex.type === "fill"
+        ? {
+            ...ex,
+            accept: ex.accept.map((a) => ex.sentence.replace("___", a)),
+            alternatives: ex.alternatives?.map((a) => ({
+              ...a,
+              text: ex.sentence.replace("___", a.text),
+            })),
+            traps: ex.traps?.map((t) => ({
+              ...t,
+              text: ex.sentence.replace("___", t.text),
+            })),
+          }
+        : ex;
     const c = checkText(answer, target);
     const shownModel = ex.type === "fill" ? ex.accept[0] : c.model;
-    onResult({ ...c, model: shownModel }, { correct: c.status === "correct" || c.status === "alternative", answer, graded: true });
+    onResult(
+      { ...c, model: shownModel },
+      {
+        correct: c.status === "correct" || c.status === "alternative",
+        answer,
+        graded: true,
+      },
+    );
   };
 
-  const inputCls =
-    "w-full rounded-2xl border-2 border-line-strong bg-surface px-4 text-lg outline-none focus:border-focus disabled:opacity-80";
+  const inputCls = "w-full rounded-2xl border-2 border-line-strong bg-surface px-4 text-lg outline-none focus:border-focus disabled:opacity-80";
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
@@ -196,7 +229,9 @@ function TextInput({ exercise, locked, onResult, speechRate }: BodyProps) {
       {ex.type === "correct" && (
         <div className="rounded-2xl bg-surface-2 p-4">
           <p className="specimen text-xl text-bad line-through decoration-bad/40">{ex.wrong}</p>
-          <p className="mt-1 text-sm text-muted">Write the corrected sentence.</p>
+          <p className="mt-1 text-sm text-muted">
+            <Tr>{"Write the corrected sentence."}</Tr>
+          </p>
         </div>
       )}
       {ex.type === "translate" && (
@@ -211,14 +246,16 @@ function TextInput({ exercise, locked, onResult, speechRate }: BodyProps) {
           {tts ? (
             <>
               <button type="button" onClick={() => speak(ex.audioText, speechRate)} className={button("secondary")}>
-                Play again
+                <Tr>{"Play again"}</Tr>
               </button>
               <button type="button" onClick={() => speak(ex.audioText, 0.65)} className={button("ghost")}>
-                Slower
+                <Tr>{"Slower"}</Tr>
               </button>
             </>
           ) : (
-            <p className="text-sm text-ink-2">Your browser can&apos;t play speech. Here is the sentence to read instead: <span className="specimen">{ex.audioText}</span></p>
+            <p className="text-sm text-ink-2">
+              <Tr>{"Your browser can't play speech. Here is the sentence to read instead:"}</Tr> <span className="specimen">{ex.audioText}</span>
+            </p>
           )}
         </div>
       )}
@@ -242,7 +279,7 @@ function TextInput({ exercise, locked, onResult, speechRate }: BodyProps) {
       )}
       {!locked && (
         <button type="submit" disabled={!value.trim()} className={`${button("primary", "lg")} w-full sm:w-auto sm:self-start`}>
-          Check
+          <Tr>{"Check"}</Tr>
         </button>
       )}
     </form>
@@ -273,14 +310,33 @@ function Order({ ex, locked, onResult }: BodyProps & { ex: Extract<Exercise, { t
   const check = () => {
     const words = picked.map((k) => bank[k].t);
     const c = checkOrder(ex.tiles, words, ex.alsoValid);
-    onResult(c, { correct: c.status === "correct" || c.status === "alternative", answer: words.join(" "), graded: true });
+    onResult(c, {
+      correct: c.status === "correct" || c.status === "alternative",
+      answer: words.join(" "),
+      graded: true,
+    });
   };
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-surface p-3" aria-label="Your sentence" aria-live="polite">
-        {picked.length === 0 && <span className="px-1 text-muted">Tap the words below in order</span>}
+      <div
+        className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-surface p-3"
+        aria-label="Your sentence"
+        aria-live="polite"
+      >
+        {picked.length === 0 && (
+          <span className="px-1 text-muted">
+            <Tr>{"Tap the words below in order"}</Tr>
+          </span>
+        )}
         {picked.map((k, pos) => (
-          <button key={pos} type="button" onClick={() => remove(pos)} disabled={locked} className="specimen anim-pop h-10 rounded-xl bg-ink px-3 text-lg text-paper" aria-label={`Remove ${bank[k].t}`}>
+          <button
+            key={pos}
+            type="button"
+            onClick={() => remove(pos)}
+            disabled={locked}
+            className="specimen anim-pop h-10 rounded-xl bg-ink px-3 text-lg text-paper"
+            aria-label={`Remove ${bank[k].t}`}
+          >
             {bank[k].t}
           </button>
         ))}
@@ -292,7 +348,13 @@ function Order({ ex, locked, onResult }: BodyProps & { ex: Extract<Exercise, { t
               {b.t}
             </span>
           ) : (
-            <button key={k} type="button" onClick={() => add(k)} disabled={locked} className="specimen h-10 rounded-xl border border-line-strong bg-surface px-3 text-lg hover:border-ink">
+            <button
+              key={k}
+              type="button"
+              onClick={() => add(k)}
+              disabled={locked}
+              className="specimen h-10 rounded-xl border border-line-strong bg-surface px-3 text-lg hover:border-ink"
+            >
               {b.t}
             </button>
           ),
@@ -300,7 +362,7 @@ function Order({ ex, locked, onResult }: BodyProps & { ex: Extract<Exercise, { t
       </div>
       {!locked && (
         <button type="button" onClick={check} disabled={picked.length !== bank.length} className={`${button("primary", "lg")} w-full sm:w-auto sm:self-start`}>
-          Check
+          <Tr>{"Check"}</Tr>
         </button>
       )}
     </div>
@@ -316,12 +378,16 @@ function Reading({ ex, locked, onResult }: BodyProps & { ex: Extract<Exercise, {
     const right = ex.questions.filter((q, i) => answers[i] === q.answer).length;
     const all = right === ex.questions.length;
     onResult(
-      { status: all ? "correct" : "incorrect", model: `${right} of ${ex.questions.length} correct` },
+      {
+        status: all ? "correct" : "incorrect",
+        model: `${right} of ${ex.questions.length} correct`,
+      },
       { correct: all, answer: answers.join(","), graded: true },
       <ul className="mt-3 flex flex-col gap-2 text-sm">
         {ex.questions.map((q, i) => (
           <li key={i}>
-            <span className={answers[i] === q.answer ? "text-good font-bold" : "text-bad font-bold"}>{answers[i] === q.answer ? "✓" : "✗"}</span> {q.q} — <strong>{q.options[q.answer]}</strong>. {q.why}
+            <span className={answers[i] === q.answer ? "text-good font-bold" : "text-bad font-bold"}>{answers[i] === q.answer ? "✓" : "✗"}</span> {q.q} —{" "}
+            <strong>{q.options[q.answer]}</strong>. {q.why}
           </li>
         ))}
       </ul>,
@@ -339,8 +405,18 @@ function Reading({ ex, locked, onResult }: BodyProps & { ex: Extract<Exercise, {
             {i + 1}. {q.q}
           </legend>
           {q.options.map((o, k) => (
-            <label key={k} className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 ${answers[i] === k ? "border-ink bg-surface" : "border-line-strong bg-surface"}`}>
-              <input type="radio" name={`${ex.id}-q${i}`} checked={answers[i] === k} disabled={locked} onChange={() => setAnswers((a) => a.map((v, j) => (j === i ? k : v)))} className="accent-[var(--ink)]" />
+            <label
+              key={k}
+              className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 ${answers[i] === k ? "border-ink bg-surface" : "border-line-strong bg-surface"}`}
+            >
+              <input
+                type="radio"
+                name={`${ex.id}-q${i}`}
+                checked={answers[i] === k}
+                disabled={locked}
+                onChange={() => setAnswers((a) => a.map((v, j) => (j === i ? k : v)))}
+                className="accent-[var(--ink)]"
+              />
               {o}
             </label>
           ))}
@@ -348,7 +424,7 @@ function Reading({ ex, locked, onResult }: BodyProps & { ex: Extract<Exercise, {
       ))}
       {!locked && (
         <button type="button" onClick={check} disabled={!done} className={`${button("primary", "lg")} w-full sm:w-auto sm:self-start`}>
-          Check answers
+          <Tr>{"Check answers"}</Tr>
         </button>
       )}
     </div>
@@ -370,7 +446,10 @@ type Rec = {
 
 function getRecognition(): Rec | null {
   if (typeof window === "undefined") return null;
-  const W = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
+  const W = window as unknown as {
+    SpeechRecognition?: new () => Rec;
+    webkitSpeechRecognition?: new () => Rec;
+  };
   const C = W.SpeechRecognition ?? W.webkitSpeechRecognition;
   return C ? new C() : null;
 }
@@ -403,7 +482,11 @@ function Speak({ ex, locked, onResult, speechRate }: BodyProps & { ex: Extract<E
       const m = transcriptMatch(transcript, ex.target);
       const ok = m.ratio >= 0.8;
       onResult(
-        { status: ok ? "correct" : "close", model: ex.target, note: `We heard: “${transcript}”` },
+        {
+          status: ok ? "correct" : "close",
+          model: ex.target,
+          note: `We heard: “${transcript}”`,
+        },
         { correct: ok, answer: transcript, graded: false },
         <p className="mt-3 text-lg">
           {m.matched.map((w, i) => (
@@ -414,7 +497,12 @@ function Speak({ ex, locked, onResult, speechRate }: BodyProps & { ex: Extract<E
         </p>,
       );
     };
-    rec.onerror = (e) => setError(e.error === "not-allowed" ? "Microphone access was blocked. Allow it in your browser settings, or skip this one." : "We couldn't hear that. Try again closer to the microphone.");
+    rec.onerror = (e) =>
+      setError(
+        e.error === "not-allowed"
+          ? "Microphone access was blocked. Allow it in your browser settings, or skip this one."
+          : "We couldn't hear that. Try again closer to the microphone.",
+      );
     rec.onend = () => setListening(false);
     setListening(true);
     rec.start();
@@ -429,22 +517,36 @@ function Speak({ ex, locked, onResult, speechRate }: BodyProps & { ex: Extract<E
       {!locked &&
         (supported ? (
           <div className="flex flex-col gap-2">
-            <button type="button" onClick={listening ? () => recRef.current?.stop() : start} className={`${button(listening ? "secondary" : "primary", "lg")} w-full sm:w-auto sm:self-start`}>
-              {listening ? "Listening… tap to stop" : "Tap and say the sentence"}
+            <button
+              type="button"
+              onClick={listening ? () => recRef.current?.stop() : start}
+              className={`${button(listening ? "secondary" : "primary", "lg")} w-full sm:w-auto sm:self-start`}
+            >
+              {listening ? <Tr>{"Listening… tap to stop"}</Tr> : <Tr>{"Tap and say the sentence"}</Tr>}
             </button>
-            <p className="text-xs text-muted">This checks which words were recognized. It is not a pronunciation score.</p>
-            {error && <p role="alert" className="text-sm text-bad">{error}</p>}
-            <button type="button" onClick={() => onResult(null, { correct: true, answer: "", graded: false })} className="self-start text-sm text-muted underline">
-              Skip speaking for now
+            <p className="text-xs text-muted">
+              <Tr>{"This checks which words were recognized. It is not a pronunciation score."}</Tr>
+            </p>
+            {error && (
+              <p role="alert" className="text-sm text-bad">
+                {error}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => onResult(null, { correct: true, answer: "", graded: false })}
+              className="self-start text-sm text-muted underline"
+            >
+              <Tr>{"Skip speaking for now"}</Tr>
             </button>
           </div>
         ) : (
           <div className="flex flex-col gap-2">
             <p className="text-sm text-ink-2">
-              Your browser doesn&apos;t support speech recognition. Listen, then say the sentence aloud two or three times.
+              <Tr>{"Your browser doesn't support speech recognition. Listen, then say the sentence aloud two or three times."}</Tr>
             </p>
             <button type="button" onClick={() => onResult(null, { correct: true, answer: "", graded: false })} className={`${button("secondary")} self-start`}>
-              I said it aloud
+              <Tr>{"I said it aloud"}</Tr>
             </button>
           </div>
         ))}
@@ -454,12 +556,38 @@ function Speak({ ex, locked, onResult, speechRate }: BodyProps & { ex: Extract<E
 
 /* ---------------- feedback ---------------- */
 
-function Feedback({ exercise, check, outcome, extra, children }: { exercise: Exercise; check: CheckResult | null; outcome: ExerciseOutcome; extra?: ReactNode; children: ReactNode }) {
+function Feedback({
+  exercise,
+  check,
+  outcome,
+  extra,
+  children,
+}: {
+  exercise: Exercise;
+  check: CheckResult | null;
+  outcome: ExerciseOutcome;
+  extra?: ReactNode;
+  children: ReactNode;
+}) {
   const status = check?.status ?? (outcome.graded ? (outcome.correct ? "correct" : "incorrect") : "practice");
   const tone =
-    status === "correct" || status === "alternative" ? "border-good bg-good/8" : status === "close" ? "border-warn bg-warn/8" : status === "practice" ? "border-line-strong bg-surface" : "border-bad bg-bad/8";
+    status === "correct" || status === "alternative"
+      ? "border-good bg-good/8"
+      : status === "close"
+        ? "border-warn bg-warn/8"
+        : status === "practice"
+          ? "border-line-strong bg-surface"
+          : "border-bad bg-bad/8";
   const title =
-    status === "correct" ? "Correct" : status === "alternative" ? "Also correct" : status === "close" ? "Almost" : status === "practice" ? "Good practice" : "Not quite";
+    status === "correct"
+      ? "Correct"
+      : status === "alternative"
+        ? "Also correct"
+        : status === "close"
+          ? "Almost"
+          : status === "practice"
+            ? "Good practice"
+            : "Not quite";
   const hasDiff = !!check?.diff?.some((d) => d.kind !== "same");
   const showModel = check && status !== "correct" && exercise.type !== "reading" && !(hasDiff && exercise.type === "fill");
   return (
@@ -472,12 +600,16 @@ function Feedback({ exercise, check, outcome, extra, children }: { exercise: Exe
       )}
       {check?.diff && check.diff.some((d) => d.kind !== "same") && (
         <div className="text-sm">
-          <p className="font-bold text-muted">Compared with the answer</p>
+          <p className="font-bold text-muted">
+            <Tr>{"Compared with the answer"}</Tr>
+          </p>
           <p className="specimen mt-1 text-lg">
             {check.diff.map((d, i) => (
               <span
                 key={i}
-                className={d.kind === "missing" ? "rounded bg-good/15 px-1 text-good font-semibold" : d.kind === "extra" ? "rounded px-1 text-bad line-through" : ""}
+                className={
+                  d.kind === "missing" ? "rounded bg-good/15 px-1 text-good font-semibold" : d.kind === "extra" ? "rounded px-1 text-bad line-through" : ""
+                }
                 title={d.kind === "missing" ? "needed" : d.kind === "extra" ? "not needed" : undefined}
               >
                 {d.text}{" "}
@@ -488,7 +620,7 @@ function Feedback({ exercise, check, outcome, extra, children }: { exercise: Exe
       )}
       {showModel && (
         <p>
-          <span className="text-sm font-bold text-muted">{exercise.type === "fill" ? "Answer: " : "Model answer: "}</span>
+          <span className="text-sm font-bold text-muted">{exercise.type === "fill" ? <Tr>{"Answer:"}</Tr> : <Tr>{"Model answer:"}</Tr>}</span>
           <span className="specimen text-lg">{check.model}</span>
         </p>
       )}

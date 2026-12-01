@@ -1,5 +1,6 @@
 "use client";
 
+import { Tr } from "@/components/i18n/Tr";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { FrameId } from "@/content/types";
@@ -44,7 +45,9 @@ function Segmented<T extends string>({
 }) {
   return (
     <fieldset className={`flex flex-col gap-1.5 ${disabled ? "opacity-45" : ""}`} disabled={disabled}>
-      <legend className="mb-1.5 text-sm font-bold text-muted">{label}</legend>
+      <legend className="mb-1.5 text-sm font-bold text-muted">
+        <Tr>{label}</Tr>
+      </legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map((o) => (
           <button
@@ -55,7 +58,7 @@ function Segmented<T extends string>({
             onClick={() => onChange(o.v)}
             className={`h-9 rounded-full border px-3 text-sm font-bold transition-colors disabled:opacity-40 ${value === o.v ? "border-f bg-f-tint text-f" : "border-line-strong bg-surface hover:border-ink"}`}
           >
-            {o.label}
+            <Tr>{o.label}</Tr>
           </button>
         ))}
       </div>
@@ -78,7 +81,11 @@ export function LabView() {
     setFrame(f);
     const first = seedsForFrame(f)[0];
     setSeed(first);
-    setO({ ...DEFAULT_OPTIONS, modal: f === "modals" ? "can" : "none", voice: f === "passive" ? "passive" : "active" });
+    setO({
+      ...DEFAULT_OPTIONS,
+      modal: f === "modals" ? "can" : "none",
+      voice: f === "passive" ? "passive" : "active",
+    });
   };
 
   const result = build(seed, o);
@@ -100,13 +107,27 @@ export function LabView() {
 
   return (
     <div className={fc}>
-      <h1 className="text-[2rem] font-bold tracking-[-0.02em]">Sentence Lab</h1>
-      <p className="mt-1 max-w-2xl text-ink-2">Choose a frame and a sentence, then change it. Every result is built by rules and checked — and when a change isn&apos;t natural English, the Lab tells you why.</p>
+      <h1 className="text-[2rem] font-bold tracking-[-0.02em]">
+        <Tr>{"Sentence Lab"}</Tr>
+      </h1>
+      <p className="mt-1 max-w-2xl text-ink-2">
+        <Tr>
+          {
+            "Choose a frame and a sentence, then change it. Every result is built by rules and checked — and when a change isn't natural English, the Lab tells you why."
+          }
+        </Tr>
+      </p>
 
       <div role="tablist" aria-label="Mode" className="mt-6 inline-flex rounded-full border border-line-strong bg-surface p-1">
         {(["explore", "challenge"] as const).map((m) => (
-          <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`h-9 rounded-full px-4 text-sm font-bold ${mode === m ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}>
-            {m === "explore" ? "Explore" : "Challenge"}
+          <button
+            key={m}
+            role="tab"
+            aria-selected={mode === m}
+            onClick={() => setMode(m)}
+            className={`h-9 rounded-full px-4 text-sm font-bold ${mode === m ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
+          >
+            {m === "explore" ? <Tr>{"Explore"}</Tr> : <Tr>{"Challenge"}</Tr>}
           </button>
         ))}
       </div>
@@ -123,20 +144,38 @@ export function LabView() {
               className={`${f.className} flex h-12 items-center gap-2 rounded-2xl border px-4 text-left ${frame === f.id ? "border-f bg-f-tint" : "border-line bg-surface hover:border-line-strong"}`}
             >
               <span className="text-f text-sm font-bold">{f.number}</span>
-              <span className={`text-sm font-bold ${frame === f.id ? "text-f" : ""}`}>{f.name}</span>
+              <span className={`text-sm font-bold ${frame === f.id ? "text-f" : ""}`}>
+                <Tr>{f.name}</Tr>
+              </span>
             </button>
           ))}
         </div>
       </div>
 
       {mode === "challenge" ? (
-        <Challenge frame={frame} onAnswer={(correct, answer, id) => dispatch((s) => recordAnswer(s, { exerciseId: id, day: 0, correct, answer, source: "lab", frame, skill: "tense" }))} rate={state.profile.speechRate} />
+        <Challenge
+          frame={frame}
+          onAnswer={(correct, answer, id) =>
+            dispatch((s) =>
+              recordAnswer(s, {
+                exerciseId: id,
+                day: 0,
+                correct,
+                answer,
+                source: "lab",
+                frame,
+                skill: "tense",
+              }),
+            )
+          }
+          rate={state.profile.speechRate}
+        />
       ) : (
         <>
           {/* sentence picker */}
           <div className="mt-6">
             <label htmlFor="seed" className="text-sm font-bold text-muted">
-              Sentence
+              <Tr>{"Sentence"}</Tr>
             </label>
             <select
               id="seed"
@@ -162,7 +201,9 @@ export function LabView() {
                 </div>
                 <SlotBreakdown tokens={result.tokens} />
                 <div className="mt-5 border-t border-line pt-4">
-                  <p className="text-sm font-bold text-muted">Why it looks like this</p>
+                  <p className="text-sm font-bold text-muted">
+                    <Tr>{"Why it looks like this"}</Tr>
+                  </p>
                   <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-ink-2">
                     {result.notes.map((n) => (
                       <li key={n}>{n}</li>
@@ -170,14 +211,16 @@ export function LabView() {
                   </ul>
                   {result.timeHint && o.voice === "active" && (
                     <p className="mt-3 text-sm text-muted">
-                      Often used with: <span className="text-ink-2">{result.timeHint}</span>
+                      <Tr>{"Often used with:"}</Tr> <span className="text-ink-2">{result.timeHint}</span>
                     </p>
                   )}
                 </div>
               </>
             ) : (
               <div>
-                <p className="text-lg font-bold">Not used in natural English</p>
+                <p className="text-lg font-bold">
+                  <Tr>{"Not used in natural English"}</Tr>
+                </p>
                 <p className="mt-2 text-ink-2">{result.reason}</p>
               </div>
             )}
@@ -185,14 +228,34 @@ export function LabView() {
 
           {/* controls */}
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <Segmented label="Form" value={o.polarity} onChange={(v) => set({ polarity: v })} options={[{ v: "positive", label: "Positive" }, { v: "negative", label: "Negative" }]} />
-            <Segmented label="Type" value={o.mood} onChange={(v) => set({ mood: v })} options={[{ v: "statement", label: "Statement" }, { v: "question", label: "Question" }]} />
+            <Segmented
+              label="Form"
+              value={o.polarity}
+              onChange={(v) => set({ polarity: v })}
+              options={[
+                { v: "positive", label: "Positive" },
+                { v: "negative", label: "Negative" },
+              ]}
+            />
+            <Segmented
+              label="Type"
+              value={o.mood}
+              onChange={(v) => set({ mood: v })}
+              options={[
+                { v: "statement", label: "Statement" },
+                { v: "question", label: "Question" },
+              ]}
+            />
             <Segmented<Time>
               label={pureModal ? "Time (modals don't change for time)" : "Time"}
               value={o.time}
               disabled={pureModal}
               onChange={(v) => set({ time: v })}
-              options={[{ v: "past", label: "Past" }, { v: "present", label: "Present" }, { v: "future", label: "Future" }]}
+              options={[
+                { v: "past", label: "Past" },
+                { v: "present", label: "Present" },
+                { v: "future", label: "Future" },
+              ]}
             />
             <Segmented<Aspect>
               label="Aspect"
@@ -228,21 +291,43 @@ export function LabView() {
                   onChange={(v) => set({ voice: v })}
                   options={[
                     { v: "active", label: "Active" },
-                    { v: "passive", label: "Passive", disabled: !passiveAllowed },
+                    {
+                      v: "passive",
+                      label: "Passive",
+                      disabled: !passiveAllowed,
+                    },
                   ]}
                 />
               )}
               <label className="flex items-center gap-3">
                 <input type="checkbox" checked={o.contract} onChange={(e) => set({ contract: e.target.checked })} className="size-5 accent-[var(--ink)]" />
-                <span className="font-bold">Use contractions</span>
-                <span className="text-sm text-muted">(don&apos;t, I&apos;m, she&apos;s)</span>
+                <span className="font-bold">
+                  <Tr>{"Use contractions"}</Tr>
+                </span>
+                <span className="text-sm text-muted">
+                  <Tr>{"(don't, I'm, she's)"}</Tr>
+                </span>
               </label>
-              <button type="button" onClick={() => setO({ ...DEFAULT_OPTIONS, modal: frame === "modals" ? "can" : "none", voice: frame === "passive" ? "passive" : "active" })} className={`${button("ghost", "sm")} self-start`}>
-                Reset
+              <button
+                type="button"
+                onClick={() =>
+                  setO({
+                    ...DEFAULT_OPTIONS,
+                    modal: frame === "modals" ? "can" : "none",
+                    voice: frame === "passive" ? "passive" : "active",
+                  })
+                }
+                className={`${button("ghost", "sm")} self-start`}
+              >
+                <Tr>{"Reset"}</Tr>
               </button>
             </div>
           </div>
-          {seed.frame === "actions" && !passiveAllowed && seed.noPassiveReason && <p className="mt-4 text-sm text-muted">Passive isn&apos;t offered here: {seed.noPassiveReason}</p>}
+          {seed.frame === "actions" && !passiveAllowed && seed.noPassiveReason && (
+            <p className="mt-4 text-sm text-muted">
+              <Tr>{"Passive isn't offered here:"}</Tr> {seed.noPassiveReason}
+            </p>
+          )}
         </>
       )}
     </div>
@@ -301,9 +386,11 @@ function Challenge({ frame, onAnswer, rate }: { frame: FrameId; onAnswer: (corre
   return (
     <section className="mt-6 rounded-[1.5rem] border border-line bg-surface p-5 sm:p-7">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-bold text-muted">Transform the sentence</p>
+        <p className="text-sm font-bold text-muted">
+          <Tr>{"Transform the sentence"}</Tr>
+        </p>
         <p className="text-sm text-muted tabular-nums">
-          {score.right}/{score.total} correct
+          {score.right}/{score.total} <Tr>{"correct"}</Tr>
         </p>
       </div>
       <div className="mt-3 flex items-center gap-2">
@@ -324,16 +411,29 @@ function Challenge({ frame, onAnswer, rate }: { frame: FrameId; onAnswer: (corre
         />
         {!res && (
           <button type="submit" disabled={!value.trim()} className={`${button("primary")} self-start`}>
-            Check
+            <Tr>{"Check"}</Tr>
           </button>
         )}
       </form>
       {res && (
-        <div role="status" className={`anim-rise mt-4 rounded-2xl border-2 p-4 ${res.status === "correct" || res.status === "alternative" ? "border-good bg-good/8" : res.status === "close" ? "border-warn bg-warn/8" : "border-bad bg-bad/8"}`}>
-          <p className="font-bold">{res.status === "correct" ? "Correct" : res.status === "close" ? "Almost" : res.status === "alternative" ? "Also correct" : "Not quite"}</p>
+        <div
+          role="status"
+          className={`anim-rise mt-4 rounded-2xl border-2 p-4 ${res.status === "correct" || res.status === "alternative" ? "border-good bg-good/8" : res.status === "close" ? "border-warn bg-warn/8" : "border-bad bg-bad/8"}`}
+        >
+          <p className="font-bold">
+            {res.status === "correct" ? (
+              <Tr>{"Correct"}</Tr>
+            ) : res.status === "close" ? (
+              <Tr>{"Almost"}</Tr>
+            ) : res.status === "alternative" ? (
+              <Tr>{"Also correct"}</Tr>
+            ) : (
+              <Tr>{"Not quite"}</Tr>
+            )}
+          </p>
           {res.status !== "correct" && (
             <p className="mt-1">
-              Answer: <span className="specimen text-lg">{task.target}</span>
+              <Tr>{"Answer:"}</Tr> <span className="specimen text-lg">{task.target}</span>
             </p>
           )}
           {res.diff && res.status !== "correct" && (
@@ -346,7 +446,7 @@ function Challenge({ frame, onAnswer, rate }: { frame: FrameId; onAnswer: (corre
             </p>
           )}
           <button type="button" onClick={next} className={`${button("primary")} mt-4`} autoFocus>
-            Next sentence
+            <Tr>{"Next sentence"}</Tr>
           </button>
         </div>
       )}

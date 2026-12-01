@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useLearner } from "@/lib/learner/store";
 import { useRewards } from "@/lib/rewards/client";
@@ -29,29 +30,51 @@ export function StatusCard({ compact = false }: { compact?: boolean }) {
           <span className="grid size-20 place-items-center rounded-full bg-surface-2 sm:size-24">
             <HeroArt id={avatar} size={compact ? 72 : 84} className="anim-bob" />
           </span>
-          <span className="level-burst absolute -bottom-1 -right-1 grid size-9 place-items-center rounded-full text-sm font-black text-white" aria-label={`Level ${p.level}`}>
+          <span
+            className="level-burst absolute -bottom-1 -right-1 grid size-9 place-items-center rounded-full text-sm font-black text-white"
+            aria-label={`Level ${p.level}`}
+          >
             {p.level}
           </span>
         </Link>
         <div className="min-w-0 flex-1">
           {guest ? (
             <>
-              <p className="text-sm font-bold text-muted">Playing as a guest</p>
-              <p className="text-lg font-bold leading-tight">Earn XP, level up and unlock heroes</p>
+              <p className="text-sm font-bold text-muted">
+                <Tr>{"Playing as a guest"}</Tr>
+              </p>
+              <p className="text-lg font-bold leading-tight">
+                <Tr>{"Earn XP, level up and unlock heroes"}</Tr>
+              </p>
               <Link href="/signup" className={`${button("primary", "sm")} mt-3`}>
-                Create free account
+                <Tr>{"Create free account"}</Tr>
               </Link>
             </>
           ) : (
             <>
               <p className="text-sm font-bold text-muted">
-                Level {p.level} · {levelTitle(p.level)}
+                <Tr>{"Level"}</Tr> {p.level} · <Tr>{levelTitle(p.level)}</Tr>
               </p>
               <p className="text-[1.6rem] font-black leading-tight tabular-nums">{loading && !snapshot ? "…" : `${xp.toLocaleString()} XP`}</p>
-              <div className="mt-2 h-3 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-label="Progress to next level" aria-valuenow={p.into} aria-valuemin={0} aria-valuemax={p.span}>
-                <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.max(3, p.ratio * 100)}%`, background: "linear-gradient(90deg, var(--f-existence), var(--f-states), var(--f-modals))" }} />
+              <div
+                className="mt-2 h-3 overflow-hidden rounded-full bg-surface-2"
+                role="progressbar"
+                aria-label="Progress to next level"
+                aria-valuenow={p.into}
+                aria-valuemin={0}
+                aria-valuemax={p.span}
+              >
+                <div
+                  className="h-full rounded-full transition-[width] duration-700"
+                  style={{
+                    width: `${Math.max(3, p.ratio * 100)}%`,
+                    background: "linear-gradient(90deg, var(--f-existence), var(--f-states), var(--f-modals))",
+                  }}
+                />
               </div>
-              <p className="mt-1 text-xs text-muted tabular-nums">{p.toNext.toLocaleString()} XP to level {p.level + 1}</p>
+              <p className="mt-1 text-xs text-muted tabular-nums">
+                {p.toNext.toLocaleString()} <Tr>{"XP to level"}</Tr> {p.level + 1}
+              </p>
             </>
           )}
         </div>
@@ -77,7 +100,9 @@ function Stat({ label, value, flame }: { label: string; value: number; flame?: b
         </span>
       )}
       <span className="text-lg font-black tabular-nums leading-none">{value}</span>
-      <span className="text-xs text-muted">{label}</span>
+      <span className="text-xs text-muted">
+        <Tr>{label}</Tr>
+      </span>
     </div>
   );
 }

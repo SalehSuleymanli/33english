@@ -11,7 +11,12 @@ const TEXT = {
 };
 
 /** True while the free launch period lasts (always false during server rendering). */
-export const useLaunchOpen = () => useSyncExternalStore(noop, () => isLaunchFree(), () => false);
+export const useLaunchOpen = () =>
+  useSyncExternalStore(
+    noop,
+    () => isLaunchFree(),
+    () => false,
+  );
 
 /** Shows the launch offer while it lasts; afterwards shows `fallback` (or nothing). Decided on the device, never baked into a page. */
 export function LaunchBanner({ className = "", fallback = null }: { className?: string; fallback?: ReactNode }) {

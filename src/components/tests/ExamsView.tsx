@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { EXAMS, READINGS, testById } from "@/content/tests";
 import { TEST_UI } from "@/content/l10n/tests";
@@ -9,21 +10,57 @@ import { useLearner } from "@/lib/learner/store";
 import { card } from "@/components/ui/styles";
 
 const TXT = {
-  title: { en: "Exams & Tests", az: "İmtahanlar və testlər", ru: "Экзамены и тесты" },
+  title: {
+    en: "Exams & Tests",
+    az: "İmtahanlar və testlər",
+    ru: "Экзамены и тесты",
+  },
   lead: {
     en: "Check what you really understand. Questions use new sentences, every answer is explained, and your results are saved.",
     az: "Həqiqətən nəyi başa düşdüyünüzü yoxlayın. Suallarda yeni cümlələr var, hər cavab izah olunur və nəticələriniz saxlanılır.",
     ru: "Проверьте, что вы действительно понимаете. В вопросах новые предложения, каждый ответ объясняется, результаты сохраняются.",
   },
-  placement: { en: "Placement test", az: "Səviyyə testi", ru: "Тест на определение уровня" },
-  placementBody: { en: "18 questions to find your starting day. Not an official CEFR test.", az: "Başlanğıc gününüzü tapmaq üçün 18 sual. Rəsmi CEFR testi deyil.", ru: "18 вопросов, чтобы найти день, с которого начать. Не официальный тест CEFR." },
-  lastPlacement: { en: "Last result: Day {d} suggested", az: "Son nəticə: {d}-ci gün tövsiyə olunub", ru: "Последний результат: рекомендован день {d}" },
-  grammar: { en: "Grammar exams (timed)", az: "Qrammatika imtahanları (vaxtlı)", ru: "Грамматические экзамены (на время)" },
-  comprehension: { en: "Text-based comprehension tests", az: "Mətn üzrə anlama testləri", ru: "Тесты на понимание текста" },
-  comprehensionBody: { en: "Read a text at your level and answer multiple-choice, True/False/Not Given and short-answer questions.", az: "Səviyyənizə uyğun mətn oxuyun və test, Doğru/Yanlış/Verilməyib və qısa cavablı suallara cavab verin.", ru: "Прочитайте текст своего уровня и ответьте на вопросы с выбором ответа, True/False/Not Given и с кратким ответом." },
-  openReading: { en: "Open Reading", az: "Oxu bölməsinə keç", ru: "Открыть «Чтение»" },
+  placement: {
+    en: "Placement test",
+    az: "Səviyyə testi",
+    ru: "Тест на определение уровня",
+  },
+  placementBody: {
+    en: "18 questions to find your starting day. Not an official CEFR test.",
+    az: "Başlanğıc gününüzü tapmaq üçün 18 sual. Rəsmi CEFR testi deyil.",
+    ru: "18 вопросов, чтобы найти день, с которого начать. Не официальный тест CEFR.",
+  },
+  lastPlacement: {
+    en: "Last result: Day {d} suggested",
+    az: "Son nəticə: {d}-ci gün tövsiyə olunub",
+    ru: "Последний результат: рекомендован день {d}",
+  },
+  grammar: {
+    en: "Grammar exams (timed)",
+    az: "Qrammatika imtahanları (vaxtlı)",
+    ru: "Грамматические экзамены (на время)",
+  },
+  comprehension: {
+    en: "Text-based comprehension tests",
+    az: "Mətn üzrə anlama testləri",
+    ru: "Тесты на понимание текста",
+  },
+  comprehensionBody: {
+    en: "Read a text at your level and answer multiple-choice, True/False/Not Given and short-answer questions.",
+    az: "Səviyyənizə uyğun mətn oxuyun və test, Doğru/Yanlış/Verilməyib və qısa cavablı suallara cavab verin.",
+    ru: "Прочитайте текст своего уровня и ответьте на вопросы с выбором ответа, True/False/Not Given и с кратким ответом.",
+  },
+  openReading: {
+    en: "Open Reading",
+    az: "Oxu bölməsinə keç",
+    ru: "Открыть «Чтение»",
+  },
   ielts: { en: "Pre-IELTS", az: "Pre-IELTS", ru: "Pre-IELTS" },
-  ieltsBody: { en: "IELTS-style speaking and reading practice.", az: "IELTS formatında danışıq və oxu məşqi.", ru: "Практика говорения и чтения в формате IELTS." },
+  ieltsBody: {
+    en: "IELTS-style speaking and reading practice.",
+    az: "IELTS formatında danışıq və oxu məşqi.",
+    ru: "Практика говорения и чтения в формате IELTS.",
+  },
   open: { en: "Open", az: "Aç", ru: "Открыть" },
 };
 
@@ -99,7 +136,9 @@ export function ExamsView() {
             })}
           </ol>
         )}
-        <p className="mt-2 text-xs text-muted">{READINGS.length} reading texts · {EXAMS.length} exams</p>
+        <p className="mt-2 text-xs text-muted">
+          {READINGS.length} <Tr>{"reading texts ·"}</Tr> {EXAMS.length} <Tr>{"exams"}</Tr>
+        </p>
       </section>
     </div>
   );

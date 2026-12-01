@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import type { Teach, TeachBlock } from "@/content/teach/types";
 import { pick, type Lang } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n/useLang";
@@ -19,7 +20,9 @@ export function TeachView({ teach }: { teach: Teach }) {
       </h1>
       {chosen === "en" && (
         <div className="mt-3 rounded-2xl bg-surface-2 p-3 text-sm">
-          <p className="mb-2 font-bold">This explanation is written in Azerbaijani and Russian. Choose one:</p>
+          <p className="mb-2 font-bold">
+            <Tr>{"This explanation is written in Azerbaijani and Russian. Choose one:"}</Tr>
+          </p>
           <LangSwitch size="sm" />
         </div>
       )}
@@ -49,7 +52,7 @@ export function TeachView({ teach }: { teach: Teach }) {
           </section>
         ))}
         <section className="rounded-2xl bg-f-wash p-5">
-          <h2 className="font-bold">{lang === "az" ? "Xülasə" : "Итоги"}</h2>
+          <h2 className="font-bold">{lang === "az" ? <Tr>{"Xülasə"}</Tr> : "Итоги"}</h2>
           <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-ink-2">
             {teach.recap.map((r, i) => (
               <li key={i}>{pick(r, lang)}</li>

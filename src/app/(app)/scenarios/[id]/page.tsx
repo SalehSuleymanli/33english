@@ -1,3 +1,4 @@
+import { Tr } from "@/components/i18n/Tr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,13 +34,15 @@ async function Gate({ params }: { params: PageProps<"/scenarios/[id]">["params"]
     return (
       <div className="max-w-xl">
         <Link href="/scenarios" className="text-sm font-bold text-muted">
-          ← Conversations
+          <Tr>{"← Conversations"}</Tr>
         </Link>
         <h1 className="mt-6 text-[2rem] font-bold">{s.title}</h1>
         <p className="mt-2 text-ink-2">{s.summary}</p>
-        <p className="mt-6 rounded-2xl border border-line bg-surface p-5">This conversation is part of Premium.</p>
+        <p className="mt-6 rounded-2xl border border-line bg-surface p-5">
+          <Tr>{"This conversation is part of Premium."}</Tr>
+        </p>
         <Link href={viewer.userId ? "/billing" : "/signup"} className={`${button("primary")} mt-4`}>
-          {viewer.userId ? "See Premium plans" : "Create an account to upgrade"}
+          {viewer.userId ? <Tr>{"See Premium plans"}</Tr> : <Tr>{"Create an account to upgrade"}</Tr>}
         </Link>
       </div>
     );

@@ -13,7 +13,7 @@ export const STAGES: { id: Stage; name: string; days: [number, number]; summary:
 ];
 
 export const CURRICULUM: LessonSummary[] = [
-  { day: 1, stage: "foundation", frame: "existence", title: "There is / there are", objective: "Say that something exists — now, in the past and in the future — and ask and deny it.", outcome: "Describe a room, a street or an event in the present, past and future.", minutes: 30, scenario: "Describing a caf\\u00e9" },
+  { day: 1, stage: "foundation", frame: "existence", title: "There is / there are", objective: "Say that something exists — now, in the past and in the future — and ask and deny it.", outcome: "Describe a room, a street or an event in the present, past and future.", minutes: 30, scenario: "Describing a café" },
   { day: 2, stage: "foundation", frame: "states", title: "I am, I was, I will be", objective: "Say who, what, where and how someone or something is — now, before and later.", outcome: "Introduce yourself and describe people and places in any time.", minutes: 30, scenario: "Meeting someone new" },
   { day: 3, stage: "foundation", frame: "actions", title: "I do, I am doing, I did, I was doing, I will do", objective: "Talk about actions: usually (simple) or right now (continuous) — in the present, past and future.", outcome: "Talk about your routine, what's happening now, what you did and what you will do.", minutes: 40, scenario: "Daily routines" },
   { day: 4, stage: "foundation", frame: "modals", title: "Must, have to, should · can, be able to", objective: "Say what you must, have to or should do, and what you can, could or will be able to do.", outcome: "Give advice, talk about rules, and say what you can and can't do.", minutes: 35, scenario: "Giving advice" },

@@ -26,7 +26,10 @@ export function BadgeMedal({ group, unlocked, size = 56 }: { group: Badge["group
           <stop offset="1" stopColor={b} />
         </linearGradient>
       </defs>
-      <path d="M24 2l5.2 3.6 6.3-.2 2.2 5.9 5 3.9-1.8 6 1.8 6-5 3.9-2.2 5.9-6.3-.2L24 46l-5.2-3.6-6.3.2-2.2-5.9-5-3.9 1.8-6-1.8-6 5-3.9 2.2-5.9 6.3.2L24 2Z" fill={`url(#${id})`} />
+      <path
+        d="M24 2l5.2 3.6 6.3-.2 2.2 5.9 5 3.9-1.8 6 1.8 6-5 3.9-2.2 5.9-6.3-.2L24 46l-5.2-3.6-6.3.2-2.2-5.9-5-3.9 1.8-6-1.8-6 5-3.9 2.2-5.9 6.3.2L24 2Z"
+        fill={`url(#${id})`}
+      />
       <circle cx="24" cy="24" r="13.5" fill="var(--surface)" opacity="0.92" />
       <g transform="translate(12 12)" fill="none" stroke={a} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d={GLYPH[group]} fill={group === "Games" || group === "Habits" ? a : "none"} />

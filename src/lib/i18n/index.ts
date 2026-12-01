@@ -17,7 +17,8 @@ export const LANG_OPTIONS: { code: Lang; label: string; short: string }[] = [
   { code: "en", label: "English", short: "EN" },
 ];
 
-export const langOf = (nativeLanguage?: string | null): Lang => (nativeLanguage === "az" || nativeLanguage === "ru" ? nativeLanguage : "en");
+/** Azerbaijani is the default; English and Russian only when the learner picks them. */
+export const langOf = (nativeLanguage?: string | null): Lang => (nativeLanguage === "en" || nativeLanguage === "ru" ? nativeLanguage : "az");
 
 export function pick(l: Loc, lang: Lang): string {
   if (lang === "en") return l.en ?? l.az;

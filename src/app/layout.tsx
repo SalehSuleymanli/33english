@@ -23,7 +23,7 @@ const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('structa:theme'
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="az" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

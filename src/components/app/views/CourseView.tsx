@@ -1,5 +1,6 @@
 "use client";
 
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useLearner } from "@/lib/learner/store";
 import { nextDay } from "@/lib/learner/state";
@@ -17,20 +18,27 @@ export function CourseView() {
 
   return (
     <div>
-      <h1 className="text-[2rem] font-bold tracking-[-0.02em]">Your 33 days</h1>
+      <h1 className="text-[2rem] font-bold tracking-[-0.02em]">
+        <Tr>{"Your 33 days"}</Tr>
+      </h1>
       <p className="mt-1 text-ink-2">
-        {hydrated ? `${doneCount} complete.` : " "} You can open any day you have access to — the order is a recommendation, not a rule.
+        {hydrated ? <>{doneCount} <Tr>{"complete."}</Tr></> : " "} <Tr>{"You can open any day you have access to — the order is a recommendation, not a rule."}</Tr>
       </p>
       {ent && !ent.premium && (
         <p className="mt-3 text-sm text-muted">
-          Days 1–{FREE_DAYS} are free.{" "}
+          <Tr>{"Days 1–"}</Tr>
+          <Tr>{FREE_DAYS}</Tr> <Tr>{"are free."}</Tr>{" "}
           <Link href="/pricing" className="font-bold text-ink underline underline-offset-4">
-            Premium
+            <Tr>{"Premium"}</Tr>
           </Link>{" "}
-          unlocks Days {FREE_DAYS + 1}–33.
+          <Tr>{"unlocks Days"}</Tr> {FREE_DAYS + 1}–33.
         </p>
       )}
-      {ent?.devUnlock && <p className="mt-3 rounded-lg bg-warn/10 p-2 text-sm text-warn">Development mode: all days unlocked (DEV_UNLOCK_ALL). This never applies in production.</p>}
+      {ent?.devUnlock && (
+        <p className="mt-3 rounded-lg bg-warn/10 p-2 text-sm text-warn">
+          <Tr>{"Development mode: all days unlocked (DEV_UNLOCK_ALL). This never applies in production."}</Tr>
+        </p>
+      )}
 
       <Link href="/intro" className="mt-6 flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-line-strong">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-sm font-bold" aria-hidden>
@@ -48,9 +56,11 @@ export function CourseView() {
           <section key={st.id} aria-labelledby={`s-${st.id}`}>
             <div className="flex items-baseline justify-between gap-3">
               <h2 id={`s-${st.id}`} className="text-lg font-bold">
-                {st.name}
+                <Tr>{st.name}</Tr>
               </h2>
-              <span className="text-sm text-muted">{st.days[0] === st.days[1] ? `Day ${st.days[0]}` : `Days ${st.days[0]}–${st.days[1]}`}</span>
+              <span className="text-sm text-muted">
+                <Tr>{st.days[0] === st.days[1] ? `Day ${st.days[0]}` : `Days ${st.days[0]}–${st.days[1]}`}</Tr>
+              </span>
             </div>
             <ol className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {CURRICULUM.filter((c) => c.day >= st.days[0] && c.day <= st.days[1]).map((c) => {
@@ -71,14 +81,16 @@ export function CourseView() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-bold leading-snug">
-                          <span className="sr-only">Day {c.day}: </span>
-                          {c.title}
+                          <span className="sr-only">
+                            <Tr>{"Day"}</Tr> <Tr>{c.day}</Tr>:{" "}
+                          </span>
+                          <Tr>{c.title}</Tr>
                         </span>
                         <span className="mt-0.5 block text-sm text-muted">
-                          {c.frame ? frameById(c.frame).name : "Mixed"} · {c.minutes} min
+                          {c.frame ? frameById(c.frame).name : <Tr>{"Mixed"}</Tr>} · <Tr>{c.minutes}</Tr> <Tr>{"min"}</Tr>
                           {status === "done" && rec?.bestScore !== undefined ? ` · best ${rec.bestScore}%` : ""}
-                          {status === "started" ? " · in progress" : ""}
-                          {status === "next" ? " · up next" : ""}
+                          {status === "started" ? <Tr>{"· in progress"}</Tr> : ""}
+                          {status === "next" ? <Tr>{"· up next"}</Tr> : ""}
                         </span>
                       </span>
                       {locked && (

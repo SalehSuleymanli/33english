@@ -1,3 +1,4 @@
+import { Tr } from "@/components/i18n/Tr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/site/PageIntro";
@@ -5,7 +6,10 @@ import { StructureDiagram } from "@/components/ui/StructureDiagram";
 import { FRAMES } from "@/content/frames";
 import { button } from "@/components/ui/styles";
 
-export const metadata: Metadata = { title: "The method", description: "How six sentence frames let you build and change almost any English sentence." };
+export const metadata: Metadata = {
+  title: "The method",
+  description: "How six sentence frames let you build and change almost any English sentence.",
+};
 
 const CHANGES = [
   ["Polarity", "Positive, negative or question", "I work → I don't work → Do I work?"],
@@ -20,21 +24,28 @@ export default function MethodPage() {
     <>
       <PageIntro title="Learn the frame, then change it">
         <p>
-          Most courses teach English as a long list of tenses and rules. 33English starts from a different idea: almost every English sentence is
-          built on one of six frames. Once you can build a frame, you can change it in a small number of predictable ways.
+          <Tr>
+            {
+              "Most courses teach English as a long list of tenses and rules. 33English starts from a different idea: almost every English sentence is built on one of six frames. Once you can build a frame, you can change it in a small number of predictable ways."
+            }
+          </Tr>
         </p>
       </PageIntro>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">The six frames</h2>
+        <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">
+          <Tr>{"The six frames"}</Tr>
+        </h2>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {FRAMES.map((f) => (
             <article key={f.id} className={`${f.className} rounded-[var(--radius-card)] border border-line bg-surface p-6`}>
               <p className="text-f font-bold">
-                Frame {f.number} · {f.name}
+                <Tr>{"Frame"}</Tr> {f.number} · <Tr>{f.name}</Tr>
               </p>
               <h3 className="mt-1 text-xl font-bold">{f.pattern}</h3>
-              <p className="mt-1 text-muted">{f.question}</p>
+              <p className="mt-1 text-muted">
+                <Tr>{f.question}</Tr>
+              </p>
               <div className="mt-5">
                 <StructureDiagram pattern={{ name: "Structure", slots: f.slots }} compact />
               </div>
@@ -46,16 +57,23 @@ export default function MethodPage() {
       <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">Five ways every frame changes</h2>
+            <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">
+              <Tr>{"Five ways every frame changes"}</Tr>
+            </h2>
             <p className="mt-3 text-ink-2">
-              Instead of learning twelve tenses as separate topics, you learn five kinds of change and apply them to any frame. The helper words —
-              do, be, have, will, can — move and change; the frame stays the same.
+              <Tr>
+                {
+                  "Instead of learning twelve tenses as separate topics, you learn five kinds of change and apply them to any frame. The helper words — do, be, have, will, can — move and change; the frame stays the same."
+                }
+              </Tr>
             </p>
           </div>
           <dl className="divide-y divide-line border-y border-line">
             {CHANGES.map(([name, what, ex]) => (
               <div key={name} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
-                <dt className="font-bold">{name}</dt>
+                <dt className="font-bold">
+                  <Tr>{name}</Tr>
+                </dt>
                 <dd>
                   <p className="text-ink-2">{what}</p>
                   <p className="specimen mt-1 text-lg">{ex}</p>
@@ -67,31 +85,49 @@ export default function MethodPage() {
       </section>
 
       <section className="mx-auto mt-20 max-w-3xl px-4 sm:px-6">
-        <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">Why it works</h2>
+        <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">
+          <Tr>{"Why it works"}</Tr>
+        </h2>
         <div className="mt-4 flex flex-col gap-4 text-ink-2">
           <p>
-            <strong className="text-ink">You build before you memorize.</strong> Each lesson has you assemble sentences slot by slot. Understanding
-            why the words go where they go is what lets you make new sentences you have never seen.
+            <strong className="text-ink">
+              <Tr>{"You build before you memorize."}</Tr>
+            </strong>{" "}
+            <Tr>
+              {
+                "Each lesson has you assemble sentences slot by slot. Understanding why the words go where they go is what lets you make new sentences you have never seen."
+              }
+            </Tr>
           </p>
           <p>
-            <strong className="text-ink">Everything connects.</strong> The perfect tense is not a new topic; it is Frame 3 with a helper. The
-            passive is a frame of its own, but it reuses the be you learned on Day 3. Every day names the frames it builds on.
+            <strong className="text-ink">
+              <Tr>{"Everything connects."}</Tr>
+            </strong>{" "}
+            <Tr>
+              {
+                "The perfect tense is not a new topic; it is Frame 3 with a helper. The passive is a frame of its own, but it reuses the be you learned on Day 3. Every day names the frames it builds on."
+              }
+            </Tr>
           </p>
           <p>
-            <strong className="text-ink">Grammar serves conversation.</strong> Every lesson ends in a real situation — ordering food, asking for
-            directions, a job interview — using the structure you just learned.
+            <strong className="text-ink">
+              <Tr>{"Grammar serves conversation."}</Tr>
+            </strong>{" "}
+            <Tr>{"Every lesson ends in a real situation — ordering food, asking for directions, a job interview — using the structure you just learned."}</Tr>
           </p>
           <p>
-            <strong className="text-ink">Mistakes are information.</strong> When you get something wrong, you see exactly what was different and
-            why. That item comes back for review until it sticks.
+            <strong className="text-ink">
+              <Tr>{"Mistakes are information."}</Tr>
+            </strong>{" "}
+            <Tr>{"When you get something wrong, you see exactly what was different and why. That item comes back for review until it sticks."}</Tr>
           </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/lab" className={button("primary")}>
-            Try the Sentence Lab
+            <Tr>{"Try the Sentence Lab"}</Tr>
           </Link>
           <Link href="/curriculum" className={button("secondary")}>
-            See all 33 days
+            <Tr>{"See all 33 days"}</Tr>
           </Link>
         </div>
       </section>
