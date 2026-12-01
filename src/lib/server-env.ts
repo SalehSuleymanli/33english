@@ -8,6 +8,10 @@ export const PADDLE_ENV = (process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT ?? "sandbo
 export const PADDLE_PRICE_MONTHLY = process.env.NEXT_PUBLIC_PADDLE_PRICE_MONTHLY ?? "";
 export const PADDLE_PRICE_ANNUAL = process.env.NEXT_PUBLIC_PADDLE_PRICE_ANNUAL ?? "";
 
+/** Epoint (epoint.az) merchant keys. The private key signs requests and verifies callbacks. */
+export const EPOINT_PUBLIC_KEY = process.env.EPOINT_PUBLIC_KEY ?? "";
+export const EPOINT_PRIVATE_KEY = process.env.EPOINT_PRIVATE_KEY ?? "";
+
 /**
  * Development only: unlock premium lessons without a subscription so the full
  * course can be tested locally. Ignored in production builds.

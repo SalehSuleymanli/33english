@@ -18,4 +18,6 @@ export const PADDLE_PRICES = {
   monthly: process.env.NEXT_PUBLIC_PADDLE_PRICE_MONTHLY ?? "",
   annual: process.env.NEXT_PUBLIC_PADDLE_PRICE_ANNUAL ?? "",
 };
-export const isPaymentsConfigured = () => Boolean(PADDLE_CLIENT_TOKEN && PADDLE_PRICES.monthly && PADDLE_PRICES.annual && isSupabaseConfigured());
+/** Which payment provider is switched on. Set NEXT_PUBLIC_PAYMENTS=epoint once the Epoint keys are in place. */
+export const PAYMENTS_PROVIDER = process.env.NEXT_PUBLIC_PAYMENTS ?? "";
+export const isPaymentsConfigured = () => PAYMENTS_PROVIDER === "epoint" && isSupabaseConfigured();
