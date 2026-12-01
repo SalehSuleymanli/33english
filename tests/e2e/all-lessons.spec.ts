@@ -26,6 +26,10 @@ test.describe("every lesson can be completed with the authored answers", () => {
         if (ex.type !== "speak") await expect(status, `${ex.id} should be correct`).toContainText(/Correct|Also correct/);
         await page.getByRole("button", { name: "Continue" }).last().click();
       }
+      if (lesson.minutes >= 30) {
+        await expect(page.getByRole("heading", { name: "Good place for a break" })).toBeVisible();
+        await page.getByRole("button", { name: "Continue" }).click(); // save point
+      }
       await page.getByRole("button", { name: "Continue" }).click(); // words
       await page.getByRole("button", { name: "Continue" }).click(); // dialogue
       for (const [k, ex] of lesson.review.entries()) {

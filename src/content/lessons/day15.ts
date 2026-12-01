@@ -6,7 +6,7 @@ const day15: Lesson = {
   frame: "states",
   title: "How does it feel?",
   objective: "Describe feelings with feel, it feels … to, and precise emotion words.",
-  builds_on: "Topic 15 of the syllabus: What does it feel like? It feels …",
+  builds_on: "Feel works like the verbs from Day 3 and the it-patterns from Day 10: What does it feel like? It feels great.",
   outcome: "Share how you feel and respond to others' feelings.",
   minutes: 20,
   explanation: [

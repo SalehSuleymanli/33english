@@ -5,7 +5,7 @@ const day22: Lesson = {
   stage: "communication",
   title: "Each other · either … or · neither … nor",
   objective: "Say that people do something to each other, and choose between two options with either … or and neither … nor.",
-  builds_on: "Topic 22 of the syllabus. Small words that join two people or two options inside any frame you know.",
+  builds_on: "Small words that join two people or two choices inside any sentence you can already build.",
   outcome: "Talk about relationships and choices between two things.",
   minutes: 20,
   explanation: [

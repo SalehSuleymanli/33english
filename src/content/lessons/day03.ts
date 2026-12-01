@@ -6,7 +6,7 @@ const day03: Lesson = {
   frame: "actions",
   title: "I do, I am doing, I did, I was doing, I will do",
   objective: "Talk about actions: usually (simple) or right now (continuous) — in the present, past and future.",
-  builds_on: "Topic 3 of the syllabus: subject + verb. Two kinds are taught: simple (usually, in general) and continuous (in progress right now).",
+  builds_on: "Now the actions begin. Everything from Day 2 (am / is / are) comes back as the helper of the continuous form.",
   outcome: "Talk about your routine, what's happening now, what you did and what you will do.",
   minutes: 40,
   explanation: [

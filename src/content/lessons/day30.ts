@@ -5,7 +5,7 @@ const day30: Lesson = {
   stage: "application",
   title: "As, like · so, such · -ing or to",
   objective: "Tell as from like and so from such, and know which verbs take -ing or to.",
-  builds_on: "Topic 30 of the syllabus. Small choices that make your English sound right.",
+  builds_on: "Small choices that make your English sound right: as or like, so or such, -ing or to.",
   outcome: "Describe things strongly and use verb + verb correctly.",
   minutes: 20,
   explanation: [

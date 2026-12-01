@@ -18,6 +18,7 @@
  */
 import { FIXES, GRAMMAR, HEROES, type HeroId } from "@/content/quest";
 import { WORDS, type GameWord } from "@/content/words";
+import { HARD_FIXES, HARD_GRAMMAR, NATURAL, type Tier } from "@/content/conquest-bank";
 import { hashString, rng, shuffle } from "./rng";
 
 export const SEATS = 4;
@@ -127,8 +128,8 @@ export const MATCH_MS = STEPS.length * STEP_MS; // the longest a match can last 
 
 /* ------------------------------------------------------------------ questions */
 
-export type QKind = "grammar" | "fix" | "meaning" | "gap";
-export const Q_LABEL: Record<QKind, string> = { grammar: "Grammar", fix: "Spot the correct one", meaning: "What's the word?", gap: "Fill the gap" };
+export type QKind = "grammar" | "fix" | "meaning" | "gap" | "natural";
+export const Q_LABEL: Record<QKind, string> = { grammar: "Grammar", fix: "Spot the correct one", meaning: "What's the word?", gap: "Fill the gap", natural: "Natural English" };
 export type Question = { kind: QKind; prompt: string; options: string[]; answer: number; tip: string };
 
 function wordOptions(r: () => number, target: GameWord): string[] {
@@ -139,28 +140,57 @@ function wordOptions(r: () => number, target: GameWord): string[] {
   return shuffle(r, [target.word, ...pool.slice(0, 3).map((w) => w.word)]);
 }
 
+/**
+ * How hard the question at a step is. Expansion and battle round 1 use the basic
+ * six-frame bank; rounds 2–4 move to intermediate grammar, phrasal verbs and
+ * level-2 words; round 5 onwards (and the final invasion) is advanced.
+ */
+export function tierOfStep(step: number): 1 | Tier {
+  const s = STEPS[step];
+  if (!s || s.kind === "expand") return 1;
+  if (s.kind === "final") return 3;
+  return s.round <= 1 ? 1 : s.round <= 4 ? 2 : 3;
+}
+
 export function matchQuestions(seed: number, n = STEPS.length): Question[] {
   const r = rng(hashString(`conquest:${seed}`));
-  const base: QKind[] = ["grammar", "fix", "meaning", "gap"];
-  const kinds = Array.from({ length: Math.ceil(n / 4) }, () => shuffle(r, base)).flat().slice(0, n);
   const grammar = shuffle(r, GRAMMAR);
   const fixes = shuffle(r, FIXES);
-  const words = shuffle(r, WORDS);
-  let g = 0;
-  let f = 0;
-  let w = 0;
-  return kinds.map((kind): Question => {
+  const hard = { 2: shuffle(r, HARD_GRAMMAR.filter((x) => x.tier === 2)), 3: shuffle(r, HARD_GRAMMAR.filter((x) => x.tier === 3)) };
+  const hardFix = { 2: shuffle(r, HARD_FIXES.filter((x) => x.tier === 2)), 3: shuffle(r, HARD_FIXES.filter((x) => x.tier === 3)) };
+  const natural = { 2: shuffle(r, NATURAL.filter((x) => x.tier === 2)), 3: shuffle(r, NATURAL.filter((x) => x.tier === 3)) };
+  const words = { 1: shuffle(r, WORDS.filter((x) => x.level === 1)), 2: shuffle(r, WORDS.filter((x) => x.level === 2)), 3: shuffle(r, WORDS.filter((x) => x.level === 3)) };
+  const used: Record<string, number> = {};
+  const next = <T,>(key: string, list: T[]): T => {
+    const k = used[key] ?? 0;
+    used[key] = k + 1;
+    return list[k % list.length];
+  };
+  // kinds come in shuffled blocks per tier, so no type repeats back-to-back for long
+  const queue: Record<number, QKind[]> = { 1: [], 2: [], 3: [] };
+  const kindFor = (tier: number): QKind => {
+    if (!queue[tier].length) queue[tier] = shuffle(r, tier === 1 ? ["grammar", "fix", "meaning", "gap"] : ["grammar", "fix", "natural", "meaning", "gap", "grammar"]);
+    return queue[tier].shift()!;
+  };
+  return Array.from({ length: n }, (_, step): Question => {
+    const tier = tierOfStep(step);
+    const kind = kindFor(tier);
     if (kind === "grammar") {
-      const it = grammar[g++ % grammar.length];
+      const it = tier === 1 ? next("g1", grammar) : next(`g${tier}`, hard[tier]);
       const options = shuffle(r, it.options);
       return { kind, prompt: it.sentence, options, answer: options.indexOf(it.answer), tip: it.tip };
     }
     if (kind === "fix") {
-      const it = fixes[f++ % fixes.length];
+      const it = tier === 1 ? next("f1", fixes) : next(`f${tier}`, hardFix[tier]);
       const options = shuffle(r, [it.right, it.wrong, it.decoy]);
       return { kind, prompt: "Which sentence is correct?", options, answer: options.indexOf(it.right), tip: it.tip };
     }
-    const word = words[w++ % words.length];
+    if (kind === "natural") {
+      const it = next(`n${tier}`, natural[tier as Tier]);
+      const options = shuffle(r, it.options);
+      return { kind, prompt: it.sentence, options, answer: options.indexOf(it.answer), tip: it.tip };
+    }
+    const word = next(`w${tier}`, words[tier]);
     const options = wordOptions(r, word);
     const answer = options.indexOf(word.word);
     if (kind === "meaning") return { kind, prompt: word.def, options, answer, tip: word.example.replace("___", word.word) };

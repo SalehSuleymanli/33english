@@ -5,7 +5,7 @@ const day25: Lesson = {
   stage: "communication",
   title: "Prefer, would rather",
   objective: "Say what you like more with prefer, and what you'd choose with would rather.",
-  builds_on: "Topic 25 of the syllabus. Would comes from Day 18 (if I came, I would go); here it makes polite choices.",
+  builds_on: "Would from Day 18 makes polite choices: I'd rather walk than drive.",
   outcome: "Choose between options politely and say what you like more.",
   minutes: 20,
   explanation: [

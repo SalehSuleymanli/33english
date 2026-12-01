@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLearner } from "@/lib/learner/store";
 import { setProfile, streak, completedDays } from "@/lib/learner/state";
 import { useGameProgress, useRewards } from "@/lib/rewards/client";
+import { OrionCard } from "@/components/app/OrionCard";
 import { BADGES, EMPTY_FACTS, type Badge, type Facts } from "@/lib/game/rewards";
 import { levelTitle } from "@/lib/game/levels";
 import { HEROES, type HeroId } from "@/content/quest";
@@ -74,6 +75,8 @@ export function ProfileView() {
       <StatusCard />
 
       {/* stats */}
+      <OrionCard />
+
       <section aria-labelledby="stats">
         <h2 id="stats" className="mb-3 font-bold">
           Your statistics

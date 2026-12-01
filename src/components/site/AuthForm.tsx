@@ -5,6 +5,8 @@ import { useState, type FormEvent } from "react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { button } from "@/components/ui/styles";
 import { useLearner } from "@/lib/learner/store";
+import { track } from "@/lib/analytics/client";
+import { langOf } from "@/lib/i18n";
 
 type Mode = "login" | "signup";
 
@@ -43,12 +45,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
     const redirect = `${window.location.origin}/auth/callback?next=/today`;
     try {
       if (useLink) {
-        const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect, shouldCreateUser: mode === "signup", data: name ? { display_name: name } : undefined } });
+        const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect, shouldCreateUser: mode === "signup", data: { ...(name ? { display_name: name } : {}), lang: langOf(state.profile.nativeLanguage) } } });
         if (error) throw error;
         setSent(`We sent a sign-in link to ${email}. Open it on this device to continue.`);
       } else if (mode === "signup") {
-        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirect, data: { display_name: name } } });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirect, data: { display_name: name, lang: langOf(state.profile.nativeLanguage) } } });
         if (error) throw error;
+        track("signup");
         if (data.session) router.push("/today");
         else setSent(`Check ${email} to confirm your account. Then sign in.`);
       } else {

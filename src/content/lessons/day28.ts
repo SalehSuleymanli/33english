@@ -6,7 +6,7 @@ const day28: Lesson = {
   frame: "modals",
   title: "Perfect with modals: I should have called",
   objective: "Use modal + have + past participle for regret, criticism and deduction.",
-  builds_on: "Topic 28 of the syllabus: modal + have + V3 — should have, could have, must have. Learn it through translation.",
+  builds_on: "Modals from Day 4 + the perfect from Day 11: I should have called you.",
   outcome: "Reflect on past decisions, e.g. after an interview.",
   minutes: 25,
   explanation: [

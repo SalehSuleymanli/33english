@@ -44,6 +44,9 @@ test.describe("learning flow", () => {
       await answer(page, ex);
       await page.getByRole("button", { name: "Continue" }).last().click();
     }
+    // Day 1 is a long lesson: a save point comes before the words
+    await expect(page.getByRole("heading", { name: "Good place for a break" })).toBeVisible();
+    await page.getByRole("button", { name: "Continue" }).click();
     // words: save one, then dialogue
     await page.getByRole("button", { name: `Save ${day01.vocabulary[0].term}` }).click();
     await expect(page.getByRole("button", { name: `${day01.vocabulary[0].term} saved` })).toBeVisible();

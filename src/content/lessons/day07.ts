@@ -6,7 +6,7 @@ const day07: Lesson = {
   frame: "states",
   title: "Comparatives: bigger, better, the best",
   objective: "Compare with -er / more … than and the -est / the most.",
-  builds_on: "Topic 7 of the syllabus: comparing with -er / more and the -est / the most.",
+  builds_on: "With to be from Day 2 you can now compare: smarter than, the most beautiful.",
   outcome: "Compare options and explain your choice.",
   minutes: 25,
   explanation: [

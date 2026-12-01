@@ -6,7 +6,7 @@ const day05: Lesson = {
   frame: "possession",
   title: "Have and has",
   objective: "Talk about what people have, and tell possession 'have' from helper 'have'.",
-  builds_on: "Topic 5 of the syllabus: have / has. You'll meet have again on Day 11 — as a helper in 'have done'.",
+  builds_on: "Have joins the frames you know: I have a car, she has time. On Day 11 it comes back as a helper (have done).",
   outcome: "Order food and ask what a place has.",
   minutes: 20,
   explanation: [

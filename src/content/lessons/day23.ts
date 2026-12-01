@@ -5,7 +5,7 @@ const day23: Lesson = {
   stage: "communication",
   title: "Despite, in spite of, according to",
   objective: "Show contrast with despite / in spite of + noun or -ing, and quote a source with according to.",
-  builds_on: "Topic 23 of the syllabus. Tomorrow (Day 24) you'll meet although and even though, which take a whole sentence.",
+  builds_on: "Contrast with a noun (despite the rain), and quote a source (according to Tofig).",
   outcome: "Say what happened in spite of a problem, and report what others say.",
   minutes: 20,
   explanation: [

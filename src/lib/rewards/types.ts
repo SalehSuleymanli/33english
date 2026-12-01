@@ -33,6 +33,8 @@ export type RewardsSnapshot = {
   crosswordSolved: string[];
   speakingDone: Record<string, number>;
   recent: { kind: EventKind; ref: string; xp: number; created_at: string }[];
+  /** Orion loyalty points (absent until the Orion table exists). */
+  orion?: { balance: number; today: number; granted: number };
 };
 
 export type Grant = { kind: EventKind; ref: string; xp: number; label: string };

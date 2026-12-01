@@ -5,7 +5,7 @@ const day27: Lesson = {
   stage: "communication",
   title: "Prepositions: at, on, in and more",
   objective: "Choose the right preposition for time and place, and use to, from, with, about, for.",
-  builds_on: "Topic 27 of the syllabus. Small words that sit inside every sentence you build.",
+  builds_on: "The small words that sit inside every sentence: at six, on Monday, in Baku.",
   outcome: "Say when and where things happen precisely.",
   minutes: 20,
   explanation: [

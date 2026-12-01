@@ -6,7 +6,7 @@ const day29: Lesson = {
   frame: "passive",
   title: "Perfect passive: it has been done",
   objective: "Combine passive with perfect, continuous and modal forms.",
-  builds_on: "Topic 29 of the syllabus: Day 11 (have done) + Day 14 (is done) = has been done.",
+  builds_on: "The perfect (Day 11) and the passive (Day 14) together: it has been done.",
   outcome: "Give clear updates at work.",
   minutes: 25,
   explanation: [

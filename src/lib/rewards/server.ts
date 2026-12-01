@@ -1,4 +1,5 @@
 import "server-only";
+import { syncOrion } from "./orion";
 import { testById } from "@/content/tests";
 import { gradeTest } from "@/lib/tests/grade";
 import { DRILL_IDS, drillStars, drillXp, gradeRound } from "@/lib/game/drills";
@@ -428,11 +429,20 @@ export async function processClaim(admin: SupabaseClient, uid: string, premium: 
   const after = await autoRewards(g, admin, uid, date);
   const newBadges = await awardBadges(admin, uid, after);
   const snapshot = snapshotFrom(after, date);
+  const orion = await syncOrion(admin, uid, date, orionFacts(snapshot, after));
+  if (orion) snapshot.orion = orion;
   const levelUp = snapshot.level > beforeLevel ? snapshot.level : null;
   return { ok: true, verified, message, granted: g.grants, newBadges, levelUp, snapshot, detail };
 }
 
 export async function loadSnapshot(admin: SupabaseClient, uid: string, date: string): Promise<RewardsSnapshot> {
   const f = await loadFacts(admin, uid, date);
-  return snapshotFrom(f, date);
+  const snapshot = snapshotFrom(f, date);
+  const orion = await syncOrion(admin, uid, date, orionFacts(snapshot, f));
+  if (orion) snapshot.orion = { ...orion, granted: 0 };
+  return snapshot;
+}
+
+function orionFacts(s: RewardsSnapshot, f: RawFacts) {
+  return { today: f.today ?? {}, todayXp: s.todayXp, streak: s.currentStreak, stages: s.facts.stages };
 }

@@ -1,26 +1,55 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { button } from "@/components/ui/styles";
 import { useLearner } from "@/lib/learner/store";
+import { setProfile } from "@/lib/learner/state";
+import { LANG_OPTIONS, langOf, type Lang } from "@/lib/i18n";
 
-const NAV = [
-  { href: "/method", label: "Method" },
-  { href: "/journey", label: "The 33 days" },
-  { href: "/curriculum", label: "Curriculum" },
-  { href: "/lab", label: "Sentence Lab" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/faq", label: "FAQ" },
+const NAV_ITEMS: { href: string; label: Record<Lang, string> }[] = [
+  { href: "/method", label: { en: "Method", az: "Metod", ru: "Метод" } },
+  { href: "/journey", label: { en: "The 33 days", az: "33 gün", ru: "33 дня" } },
+  { href: "/curriculum", label: { en: "Curriculum", az: "Proqram", ru: "Программа" } },
+  { href: "/lab", label: { en: "Sentence Lab", az: "Cümlə laboratoriyası", ru: "Лаборатория" } },
+  { href: "/pricing", label: { en: "Pricing", az: "Qiymətlər", ru: "Цены" } },
+  { href: "/faq", label: { en: "FAQ", az: "Suallar", ru: "Вопросы" } },
 ];
+const COPY = {
+  signIn: { en: "Sign in", az: "Daxil ol", ru: "Войти" },
+  cont: { en: "Continue learning", az: "Davam et", ru: "Продолжить" },
+  start: { en: "Start free", az: "Pulsuz başla", ru: "Начать бесплатно" },
+};
+const PICKED = "structa:lang-picked";
 
 export function SiteHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const { user, state, hydrated } = useLearner();
+  const { user, state, hydrated, dispatch } = useLearner();
   const started = hydrated && (Object.keys(state.lessons).length > 0 || state.profile.onboarded);
+  const lang = langOf(state.profile.nativeLanguage);
+  const NAV = NAV_ITEMS.map((n) => ({ href: n.href, label: n.label[lang] }));
+  const choose = (code: Lang) => {
+    try {
+      localStorage.setItem(PICKED, "1");
+    } catch {}
+    dispatch((s) => setProfile(s, { nativeLanguage: code === "en" ? undefined : code }));
+  };
+  // First visit: follow the browser language (Azerbaijani or Russian) until the visitor picks one.
+  useEffect(() => {
+    if (!hydrated || state.profile.nativeLanguage) return;
+    try {
+      if (localStorage.getItem(PICKED)) return;
+      localStorage.setItem(PICKED, "1");
+    } catch {
+      return;
+    }
+    const nav = (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase();
+    const code = nav.startsWith("az") ? "az" : nav.startsWith("ru") ? "ru" : null;
+    if (code) dispatch((s) => setProfile(s, { nativeLanguage: code }));
+  }, [hydrated, state.profile.nativeLanguage, dispatch]);
   return (
     <header className="glass sticky top-0 z-40 border-b border-line/70">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
@@ -40,16 +69,31 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <div role="radiogroup" aria-label="Language" className="mr-1 hidden sm:inline-flex rounded-full bg-surface-2 p-0.5 text-xs font-bold">
+            {LANG_OPTIONS.map((o) => (
+              <button
+                key={o.code}
+                type="button"
+                role="radio"
+                aria-checked={lang === o.code}
+                aria-label={o.label}
+                onClick={() => choose(o.code)}
+                className={`rounded-full px-2 py-1 transition ${lang === o.code ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
+              >
+                {o.short}
+              </button>
+            ))}
+          </div>
           <ThemeToggle />
           {!user && (
             <span className="hidden sm:block">
               <Link href="/login" className={button("ghost", "sm")}>
-                Sign in
+                {COPY.signIn[lang]}
               </Link>
             </span>
           )}
           <Link href={started || user ? "/today" : "/learn/1"} className={button("primary", "sm")}>
-            {started || user ? "Continue learning" : "Start free"}
+            {started || user ? COPY.cont[lang] : COPY.start[lang]}
           </Link>
           <button
             type="button"
@@ -67,6 +111,23 @@ export function SiteHeader() {
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-paper px-4 pb-4 lg:hidden">
+          <div className="pt-3 sm:hidden">
+            <div role="radiogroup" aria-label="Language (menu)" className="mr-1 inline-flex rounded-full bg-surface-2 p-0.5 text-xs font-bold">
+              {LANG_OPTIONS.map((o) => (
+                <button
+                  key={o.code}
+                  type="button"
+                  role="radio"
+                  aria-checked={lang === o.code}
+                  aria-label={o.label}
+                  onClick={() => choose(o.code)}
+                  className={`rounded-full px-2 py-1 transition ${lang === o.code ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
+                >
+                  {o.short}
+                </button>
+              ))}
+            </div>
+          </div>
           <ul className="flex flex-col py-2">
             {NAV.map((n) => (
               <li key={n.href}>
@@ -78,7 +139,7 @@ export function SiteHeader() {
             {!user && (
               <li>
                 <Link href="/login" onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-lg hover:bg-surface-2">
-                  Sign in
+                  {COPY.signIn[lang]}
                 </Link>
               </li>
             )}

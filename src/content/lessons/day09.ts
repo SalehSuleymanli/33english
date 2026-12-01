@@ -6,7 +6,7 @@ const day09: Lesson = {
   frame: "states",
   title: "As … as",
   objective: "Say that two people or things are equal — or not — with as … as.",
-  builds_on: "Topic 9 of the syllabus. Day 7 compared with -er and the most; today you show that two things are the same.",
+  builds_on: "Day 7 showed that something is more. Today you say it is the same: as smart as Tofig.",
   outcome: "Compare people, prices and places as equal or not equal.",
   minutes: 20,
   explanation: [

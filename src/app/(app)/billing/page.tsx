@@ -17,7 +17,7 @@ async function Billing() {
   const v = await getViewer();
   return (
     <BillingView
-      viewer={{ signedIn: !!v.userId, userId: v.userId ?? undefined, email: v.email, premium: v.premium, plan: v.plan, status: v.status, periodEnd: v.periodEnd, cancelAtPeriodEnd: v.cancelAtPeriodEnd, devUnlock: v.devUnlock }}
+      viewer={{ signedIn: !!v.userId, userId: v.userId ?? undefined, email: v.email, premium: v.premium, plan: v.plan, status: v.status, periodEnd: v.periodEnd, cancelAtPeriodEnd: v.cancelAtPeriodEnd, devUnlock: v.devUnlock, launch: v.launch }}
     />
   );
 }

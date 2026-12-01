@@ -7,8 +7,11 @@ import { useSearchParams } from "next/navigation";
 import { PADDLE_CLIENT_TOKEN, PADDLE_ENVIRONMENT, PADDLE_PRICES, isPaymentsConfigured } from "@/lib/env";
 import { PRICES, PREMIUM_FEATURES, fmt } from "@/lib/pricing";
 import { button, card } from "@/components/ui/styles";
+import { WaitlistForm } from "@/components/site/WaitlistForm";
+import { LAUNCH_END } from "@/lib/launch";
+import { OrionCard } from "@/components/app/OrionCard";
 
-type Viewer = { signedIn: boolean; email?: string; userId?: string; premium: boolean; plan?: string; status?: string; periodEnd?: string | null; cancelAtPeriodEnd?: boolean; devUnlock: boolean };
+type Viewer = { signedIn: boolean; email?: string; userId?: string; premium: boolean; plan?: string; status?: string; periodEnd?: string | null; cancelAtPeriodEnd?: boolean; devUnlock: boolean; launch?: boolean };
 
 type PaddleGlobal = {
   Environment: { set: (e: string) => void };
@@ -68,6 +71,14 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
         </p>
       )}
 
+      {viewer.launch && !viewer.plan && (
+        <p className="mt-4 rounded-2xl bg-accent/10 p-4 font-semibold text-accent">Everything is free until {LAUNCH_END.en} — enjoy all 33 days. Premium opens on 16 December.</p>
+      )}
+
+      <div className="mt-4">
+        <OrionCard />
+      </div>
+
       {viewer.devUnlock && <p className="mt-4 rounded-lg bg-warn/10 p-3 text-sm text-warn">Development mode is unlocking all lessons (DEV_UNLOCK_ALL). This is not a subscription and never applies in production.</p>}
 
       {!viewer.signedIn ? (
@@ -83,14 +94,16 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
             </Link>
           </div>
         </section>
-      ) : viewer.premium && !viewer.devUnlock ? (
+      ) : viewer.premium && !viewer.devUnlock && viewer.plan ? (
         <section className={`${card} mt-6 p-6`}>
           <p className="text-sm font-bold text-good">Premium is active</p>
-          <h2 className="mt-1 text-xl font-bold">{viewer.plan === "annual" ? "Yearly plan" : "Monthly plan"}</h2>
-          <p className="mt-1 text-ink-2">
-            {viewer.cancelAtPeriodEnd ? "Cancelled — access continues until " : "Renews on "}
-            {viewer.periodEnd ? new Date(viewer.periodEnd).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "—"}.
-          </p>
+          <h2 className="mt-1 text-xl font-bold">{viewer.plan === "annual" ? "Lifetime access" : "Monthly plan"}</h2>
+          {viewer.plan !== "annual" && (
+            <p className="mt-1 text-ink-2">
+              {viewer.cancelAtPeriodEnd ? "Cancelled — access continues until " : "Renews on "}
+              {viewer.periodEnd ? new Date(viewer.periodEnd).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "—"}.
+            </p>
+          )}
           <button type="button" onClick={portal} disabled={busy} className={`${button("secondary")} mt-5`}>
             {busy ? "Opening…" : "Update payment method or cancel"}
           </button>
@@ -118,9 +131,9 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
                 onClick={() => setPlan(p)}
                 className={`rounded-2xl border-2 p-4 text-left ${plan === p ? "border-ink" : "border-line-strong"}`}
               >
-                <span className="block font-bold">{p === "annual" ? "Yearly" : "Monthly"}</span>
+                <span className="block font-bold">{p === "annual" ? "Lifetime" : "Monthly"}</span>
                 <span className="block text-2xl font-bold">{fmt(p === "annual" ? PRICES.annual : PRICES.monthly)}</span>
-                <span className="text-sm text-muted">{p === "annual" ? `${fmt(PRICES.annual / 12)} a month` : "per month"}</span>
+                <span className="text-sm text-muted">{p === "annual" ? "one payment, forever" : "per month"}</span>
               </button>
             ))}
           </div>
@@ -129,9 +142,8 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
               {ready ? "Continue to secure checkout" : "Loading checkout…"}
             </button>
           ) : (
-            <div className="mt-6 rounded-xl border border-dashed border-line-strong p-4">
-              <p className="font-bold">Checkout isn&apos;t open yet</p>
-              <p className="mt-1 text-sm text-ink-2">Payments haven&apos;t been connected on this site. Nothing will be charged, and Premium can&apos;t be bought until they are.</p>
+            <div className="mt-6">
+              <WaitlistForm plan={plan} defaultEmail={viewer.email ?? ""} />
             </div>
           )}
           <p className="mt-4 text-xs text-muted">Payments are processed by Paddle, our reseller, who handles taxes and invoices. Cancel anytime from this page.</p>

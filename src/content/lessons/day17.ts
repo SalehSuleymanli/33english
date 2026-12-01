@@ -5,7 +5,7 @@ const day17: Lesson = {
   stage: "communication",
   title: "I'm about to leave · out of, off",
   objective: "Say what is going to happen in a moment with be about to, and move things with out of, off, into, onto, get in / get on.",
-  builds_on: "Topic 17 of the syllabus: to be about to, and out of vs off.",
+  builds_on: "Be about to is Day 2 + to + verb: something happens in a moment. Plus out of and off.",
   outcome: "Handle travel moments: boarding, getting off, taking things out of your bag.",
   minutes: 20,
   explanation: [

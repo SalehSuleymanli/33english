@@ -5,7 +5,7 @@ const day19: Lesson = {
   stage: "communication",
   title: "What if…? My dream is to…",
   objective: "Ask imaginary and worried what-if questions, and talk about dreams with my dream is to, I'd love to and I dream of.",
-  builds_on: "Topic 19 of the syllabus. It uses yesterday's imaginary form (if + past, would) as a question.",
+  builds_on: "Yesterday's imaginary form becomes a question (What if…?) and a dream (My dream is to…).",
   outcome: "Talk about your dreams and imagine 'what would happen if…' in a conversation.",
   minutes: 20,
   explanation: [

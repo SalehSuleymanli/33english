@@ -5,7 +5,7 @@ const day18: Lesson = {
   stage: "communication",
   title: "Conditionals: if you come, I'll go",
   objective: "Use real (first) and imaginary (second) conditionals, unless, and If I were you for advice.",
-  builds_on: "Topic 18 of the syllabus: if you come, I will go · if you came, I would go.",
+  builds_on: "Two frames joined by if. Real: if you come, I will go. Imaginary: if you came, I would go.",
   outcome: "Talk about plans, possibilities and imaginary situations, and give advice.",
   minutes: 25,
   explanation: [

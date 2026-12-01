@@ -5,7 +5,7 @@ const day33: Lesson = {
   stage: "application",
   title: "IELTS: exam-ready English",
   objective: "Use the six frames to structure IELTS-style speaking answers and short essays.",
-  builds_on: "Topic 33 of the syllabus: IELTS. No new grammar — everything from Days 1–32 becomes an exam toolkit.",
+  builds_on: "No new grammar. Everything from Days 1–32 becomes your exam toolkit.",
   outcome: "Answer exam-style speaking questions with confidence.",
   minutes: 30,
   explanation: [

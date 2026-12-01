@@ -6,7 +6,7 @@ const day11: Lesson = {
   frame: "actions",
   title: "Present Perfect: have you ever…?",
   objective: "Use the present perfect for experiences and recent results with ever, never, already, yet, since and for.",
-  builds_on: "Topic 11 of the syllabus. Learn it through translation: etmişəm = have done, etmişdim = had done.",
+  builds_on: "Have from Day 5 becomes a helper. Learn it by translation: etmişəm = have done, etmişdim = had done.",
   outcome: "Talk about your life experiences.",
   minutes: 25,
   explanation: [
