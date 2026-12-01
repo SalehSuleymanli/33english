@@ -53,7 +53,7 @@ def page(k):
 {{{{ $l := or .Data.lang "en" }}}}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7"><tr><td align="center" style="padding:40px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:24px">
-<tr><td style="padding:36px 40px 28px"><span style="font-size:20px;font-weight:800;letter-spacing:-0.03em;color:#1d1d1f">33<span style="color:#2f5bea">English</span></span></td></tr>
+<tr><td style="padding:36px 40px 28px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-right:8px"><img src="https://33english.com/icon-192.png" width="40" height="40" alt="33" style="display:block;border:0"></td><td style="font-size:22px;font-weight:800;letter-spacing:-0.03em;color:#2f5bea">English</td></tr></table></td></tr>
 {{{{ if eq $l "az" }}}}{block(k,'az')}
 {{{{ else if eq $l "ru" }}}}{block(k,'ru')}
 {{{{ else }}}}{block(k,'en')}
