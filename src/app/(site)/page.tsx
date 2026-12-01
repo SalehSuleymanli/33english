@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { HOME } from "@/content/home";
 import { useLang } from "@/lib/i18n/useLang";
@@ -25,9 +26,11 @@ export default function Home() {
         <div className="aurora top-[38%]" aria-hidden />
         <div className="anim-rise relative mx-auto max-w-5xl">
           <p className="text-lg font-semibold text-muted sm:text-xl">{t.kicker}</p>
-          <h1 lang={lang} className="mx-auto mt-3 max-w-4xl text-[3rem] leading-[0.98] sm:text-[4.75rem] lg:text-[6rem]">{t.h1}</h1>
+          <h1 lang={lang} className="mx-auto mt-3 max-w-4xl text-[3rem] leading-[0.98] sm:text-[4.75rem] lg:text-[6rem]">
+            {t.h1}
+          </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-2 sm:text-xl">
-            {t.lead}
+            <Tr>{t.lead}</Tr>
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link href="/learn/1" className={button("primary", "lg")}>
@@ -51,14 +54,14 @@ export default function Home() {
             <h2 id="frames" className="text-[2.5rem] font-extrabold leading-[1.02] sm:text-[3.5rem]">
               {t.framesH}
             </h2>
-            <p className="mt-3 text-ink-2">
-              {t.framesLead}
-            </p>
+            <p className="mt-3 text-ink-2">{t.framesLead}</p>
           </div>
           <ol className="mt-10 divide-y divide-line border-y border-line">
             {FRAMES.map((f) => (
               <li key={f.id} className={`${f.className} grid gap-2 py-5 sm:grid-cols-[4rem_13rem_1fr] sm:items-baseline sm:gap-6`}>
-                <span className="text-f text-sm font-bold tabular-nums">{t.day} {FRAME_DAY[f.id]}</span>
+                <span className="text-f text-sm font-bold tabular-nums">
+                  {t.day} {FRAME_DAY[f.id]}
+                </span>
                 <div>
                   <p className="font-bold">{t.frameNames[f.id] ?? f.name}</p>
                   <p className="text-sm text-muted">{f.pattern}</p>
@@ -87,9 +90,7 @@ export default function Home() {
             <h2 id="day" className="text-[2.5rem] font-extrabold leading-[1.02] sm:text-[3.5rem]">
               {t.dayH}
             </h2>
-            <p className="mt-3 text-ink-2">
-              {t.dayLead}
-            </p>
+            <p className="mt-3 text-ink-2">{t.dayLead}</p>
           </div>
           <ol className="flex flex-col gap-0">
             {t.flow.map(([t, d], i) => (
@@ -120,9 +121,7 @@ export default function Home() {
           </div>
           <div className="md:border-l md:border-white/15 md:pl-8">
             <h3 className="text-lg font-bold">{t.notH}</h3>
-            <p className="mt-3 text-white/70">
-              {t.notP}
-            </p>
+            <p className="mt-3 text-white/70">{t.notP}</p>
           </div>
         </div>
       </section>
@@ -149,7 +148,10 @@ export default function Home() {
             <h2 className="text-[2.25rem] font-extrabold leading-[1.05] sm:text-[3rem]">{t.ctaH}</h2>
             <p className="mt-2 text-white/90">{t.ctaP}</p>
           </div>
-          <Link href="/learn/1" className="inline-flex h-14 items-center rounded-full bg-white px-8 text-lg font-semibold text-[#1d1d1f] transition hover:bg-white/90">
+          <Link
+            href="/learn/1"
+            className="inline-flex h-14 items-center rounded-full bg-white px-8 text-lg font-semibold text-[#1d1d1f] transition hover:bg-white/90"
+          >
             {t.ctaB}
           </Link>
         </div>

@@ -13,7 +13,15 @@ export function Confetti({ count = 36 }: { count?: number }) {
           <span
             key={i}
             className="confetti-bit absolute top-[-20px] block rounded-[2px]"
-            style={{ left: `${left}%`, width: size, height: size * 1.6, background: COLORS[i % COLORS.length], animationDelay: `${delay}s`, animationDuration: `${dur}s`, transform: `rotate(${i * 29}deg)` }}
+            style={{
+              left: `${left}%`,
+              width: size,
+              height: size * 1.6,
+              background: COLORS[i % COLORS.length],
+              animationDelay: `${delay}s`,
+              animationDuration: `${dur}s`,
+              transform: `rotate(${i * 29}deg)`,
+            }}
           />
         );
       })}

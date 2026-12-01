@@ -1,18 +1,13 @@
 "use client";
 
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { OrionCard } from "@/components/app/OrionCard";
 import { LaunchBanner, useLaunchOpen } from "@/components/site/LaunchBanner";
 import { useLang } from "@/lib/i18n/useLang";
 import type { Lang } from "@/lib/i18n";
 import { useLearner } from "@/lib/learner/store";
-import {
-  completedDays,
-  dayKey,
-  inProgressLesson,
-  nextDay,
-  streak,
-} from "@/lib/learner/state";
+import { completedDays, dayKey, inProgressLesson, nextDay, streak } from "@/lib/learner/state";
 import { buildQueue, nextDue } from "@/engine/srs";
 import { summaryByDay, TOTAL_DAYS, isFreeDay } from "@/content/curriculum";
 import { button, card } from "@/components/ui/styles";
@@ -27,12 +22,7 @@ import { FRAMES } from "@/content/frames";
 import { STAGES } from "@/content/curriculum";
 import { hashString } from "@/lib/game/rng";
 import { Rings } from "@/components/ui/Rings";
-import {
-  IconGrid,
-  IconMic,
-  IconPractice,
-  IconSword,
-} from "@/components/app/icons";
+import { IconGrid, IconMic, IconPractice, IconSword } from "@/components/app/icons";
 
 const TX = {
   morning: { en: "Good morning", az: "Sabahınız xeyir", ru: "Доброе утро" },
@@ -70,7 +60,11 @@ const TX = {
   of: { en: "of", az: "/", ru: "из" },
   min: { en: "min", az: "dəq", ru: "мин" },
   resume: { en: "Resume lesson", az: "Dərsə davam et", ru: "Продолжить урок" },
-  start: { en: (d: number) => `Start Day ${d}`, az: (d: number) => `Gün ${d}: başla`, ru: (d: number) => `Начать день ${d}` },
+  start: {
+    en: (d: number) => `Start Day ${d}`,
+    az: (d: number) => `Gün ${d}: başla`,
+    ru: (d: number) => `Начать день ${d}`,
+  },
   allDone: {
     en: "You've completed all 33 days.",
     az: "33 günün hamısını bitirdiniz.",
@@ -133,11 +127,8 @@ export function TodayView() {
   const st = streak(state);
   const fresh = done.length === 0 && !resume && state.attempts.length === 0;
   const doneSet = new Set(done);
-  const stage =
-    STAGES.find((x) => day >= x.days[0] && day <= x.days[1]) ?? STAGES[0];
-  const framesLearned = FRAMES.filter((f) =>
-    FRAME_DAYS[f.id].every((d) => doneSet.has(d)),
-  );
+  const stage = STAGES.find((x) => day >= x.days[0] && day <= x.days[1]) ?? STAGES[0];
+  const framesLearned = FRAMES.filter((f) => FRAME_DAYS[f.id].every((d) => doneSet.has(d)));
   const spokenIds = new Set(Object.keys(snapshot?.speakingDone ?? {}));
   const openTopics = SPEAKING.filter((t) => !spokenIds.has(t.id));
   const topicPool = openTopics.length ? openTopics : SPEAKING;
@@ -177,16 +168,10 @@ export function TodayView() {
           {greeting(lang)}
           {state.profile.displayName ? `, ${state.profile.displayName}` : ""}
         </h1>
-        <p className="mt-2 text-lg text-muted">
-          {fresh
-            ? TX.welcome[lang]
-            : TX.daysDone[lang](done.length, TOTAL_DAYS)}
-        </p>
+        <p className="mt-2 text-lg text-muted">{fresh ? TX.welcome[lang] : TX.daysDone[lang](done.length, TOTAL_DAYS)}</p>
       </div>
 
-      <div
-        className={`grid gap-4 ${fresh ? "" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"}`}
-      >
+      <div className={`grid gap-4 ${fresh ? "" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"}`}>
         {!fresh && (
           <section
             aria-labelledby="rings"
@@ -227,27 +212,23 @@ export function TodayView() {
                 {TX.rings[lang]}
               </h2>
               <p>
-                <span className="block text-sm font-semibold text-[#ff6b8a]">
-                  {TX.goal[lang]}
-                </span>
+                <span className="block text-sm font-semibold text-[#ff6b8a]">{TX.goal[lang]}</span>
                 <span className="text-xl font-bold tabular-nums sm:text-2xl">
                   {Math.min(today.items, goal)}
-                  <span className="text-[#86868b]">/{goal}</span>
+                  <span className="text-[#86868b]">
+                    /<Tr>{goal}</Tr>
+                  </span>
                 </span>
               </p>
               <p>
-                <span className="block text-sm font-semibold text-[#8da6ff]">
-                  {TX.course[lang]}
-                </span>
+                <span className="block text-sm font-semibold text-[#8da6ff]">{TX.course[lang]}</span>
                 <span className="text-xl font-bold tabular-nums sm:text-2xl">
                   {done.length}
                   <span className="text-[#86868b]">/{TOTAL_DAYS}</span>
                 </span>
               </p>
               <p>
-                <span className="block text-sm font-semibold text-[#3ee0c2]">
-                  {TX.week[lang]}
-                </span>
+                <span className="block text-sm font-semibold text-[#3ee0c2]">{TX.week[lang]}</span>
                 <span className="text-xl font-bold tabular-nums sm:text-2xl">
                   {st.daysThisWeek}
                   <span className="text-[#86868b]">/7</span>
@@ -269,19 +250,16 @@ export function TodayView() {
               {String(s.day).padStart(2, "0")}
             </span>
             <span className="relative text-sm font-semibold text-white/90">
-              {resume ? TX.resumeKick[lang] : TX.nextKick[lang]} ·{" "}
-              {TX.day[lang]} {s.day} {TX.of[lang]} {TOTAL_DAYS} · {s.minutes}{" "}
-              {TX.min[lang]}
-              {!isFreeDay(s.day) && !launchOpen ? " · Premium" : ""}
+              {resume ? TX.resumeKick[lang] : TX.nextKick[lang]} · {TX.day[lang]} {s.day} {TX.of[lang]} {TOTAL_DAYS} · {s.minutes} {TX.min[lang]}
+              {!isFreeDay(s.day) && !launchOpen ? <Tr>{"· Premium"}</Tr> : ""}
             </span>
             <div className="relative flex flex-col gap-4">
-              <h2
-                id="continue"
-                className="text-[2.25rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[2.75rem]"
-              >
-                {s.title}
+              <h2 id="continue" className="text-[2.25rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[2.75rem]">
+                <Tr>{s.title}</Tr>
               </h2>
-              <span className="max-w-md text-white/90">{s.objective}</span>
+              <span className="max-w-md text-white/90">
+                <Tr>{s.objective}</Tr>
+              </span>
               <span className="self-start rounded-full border border-white/40 bg-white/20 px-6 py-3 font-semibold backdrop-blur-xl">
                 {resume ? TX.resume[lang] : TX.start[lang](s.day)}
               </span>
@@ -323,33 +301,12 @@ export function TodayView() {
           {/* play & practise */}
           <section aria-labelledby="play">
             <h2 id="play" className="mb-3 text-2xl font-bold">
-              Play and practise
+              <Tr>{"Play and practise"}</Tr>
             </h2>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <Tile
-                href="/play/quest"
-                title="Word Quest"
-                sub="Battle the Muddles"
-                Icon={IconSword}
-                tone="frame-actions"
-                pick={recommended === "quest"}
-              />
-              <Tile
-                href="/play/crossword"
-                title="Crossword"
-                sub="Find the words"
-                Icon={IconGrid}
-                tone="frame-existence"
-                pick={recommended === "crossword"}
-              />
-              <Tile
-                href={`/speaking/${topic.id}`}
-                title="Speaking"
-                sub={topic.title}
-                Icon={IconMic}
-                tone="frame-modals"
-                pick={recommended === "speaking"}
-              />
+              <Tile href="/play/quest" title="Word Quest" sub="Battle the Muddles" Icon={IconSword} tone="frame-actions" pick={recommended === "quest"} />
+              <Tile href="/play/crossword" title="Crossword" sub="Find the words" Icon={IconGrid} tone="frame-existence" pick={recommended === "crossword"} />
+              <Tile href={`/speaking/${topic.id}`} title="Speaking" sub={topic.title} Icon={IconMic} tone="frame-modals" pick={recommended === "speaking"} />
               <Tile
                 href="/practice"
                 title="Review"
@@ -365,23 +322,14 @@ export function TodayView() {
           <section aria-labelledby="eng-level" className={`${card} p-5`}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="eng-level" className="font-bold">
-                Your English level
+                <Tr>{"Your English level"}</Tr>
               </h2>
-              <Link
-                href="/course"
-                className="text-sm font-bold text-muted hover:text-ink"
-              >
-                Course map →
+              <Link href="/course" className="text-sm font-bold text-muted hover:text-ink">
+                <Tr>{"Course map →"}</Tr>
               </Link>
             </div>
-            <p className="mt-1 text-[1.4rem] font-bold leading-tight">
-              {finished ? "Course complete" : `${stage.name} stage`}
-            </p>
-            <p className="text-sm text-muted">
-              {finished
-                ? "You've built all six frames and combined them."
-                : stage.summary}
-            </p>
+            <p className="mt-1 text-[1.4rem] font-bold leading-tight">{finished ? <Tr>{"Course complete"}</Tr> : `${stage.name} stage`}</p>
+            <p className="text-sm text-muted">{finished ? <Tr>{"You've built all six frames and combined them."}</Tr> : stage.summary}</p>
             <div
               className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface-2"
               role="progressbar"
@@ -390,19 +338,12 @@ export function TodayView() {
               aria-valuemin={0}
               aria-valuemax={TOTAL_DAYS}
             >
-              <div
-                className="h-full rounded-full bg-accent transition-[width]"
-                style={{ width: `${(done.length / TOTAL_DAYS) * 100}%` }}
-              />
+              <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${(done.length / TOTAL_DAYS) * 100}%` }} />
             </div>
             <p className="mt-1 text-xs text-muted">
-              {done.length} of {TOTAL_DAYS} lessons · {framesLearned.length} of
-              6 frames learned
+              {done.length} <Tr>{"of"}</Tr> {TOTAL_DAYS} <Tr>{"lessons ·"}</Tr> {framesLearned.length} <Tr>{"of 6 frames learned"}</Tr>
             </p>
-            <ul
-              className="mt-3 flex flex-wrap gap-1.5"
-              aria-label="The six frames"
-            >
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="The six frames">
               {FRAMES.map((f) => {
                 const got = framesLearned.includes(f);
                 return (
@@ -411,7 +352,7 @@ export function TodayView() {
                     className={`${f.className} rounded-full px-2.5 py-1 text-xs font-bold ${got ? "bg-f text-white dark:text-paper" : "bg-f-wash text-f border-f-soft border"}`}
                   >
                     {got ? "✓ " : ""}
-                    {f.name}
+                    <Tr>{f.name}</Tr>
                   </li>
                 );
               })}
@@ -422,29 +363,25 @@ export function TodayView() {
             {/* review */}
             <section aria-labelledby="review" className={`${card} p-5`}>
               <h2 id="review" className="font-bold">
-                Review
+                <Tr>{"Review"}</Tr>
               </h2>
               {queue.length > 0 ? (
                 <>
-                  <p className="mt-1 text-[2rem] font-bold leading-none tabular-nums">
-                    {queue.length}
-                  </p>
+                  <p className="mt-1 text-[2rem] font-bold leading-none tabular-nums">{queue.length}</p>
                   <p className="mt-1 text-sm text-muted">
-                    {queue.length === 1 ? "item is" : "items are"} ready —
-                    mistakes first
+                    {queue.length === 1 ? <Tr>{"item is"}</Tr> : <Tr>{"items are"}</Tr>} <Tr>{"ready — mistakes first"}</Tr>
                   </p>
-                  <Link
-                    href="/practice"
-                    className={`${button("primary")} mt-4`}
-                  >
-                    Start review
+                  <Link href="/practice" className={`${button("primary")} mt-4`}>
+                    <Tr>{"Start review"}</Tr>
                   </Link>
                 </>
               ) : (
                 <p className="mt-2 text-ink-2">
-                  {Object.keys(state.review).length === 0
-                    ? "Nothing to review yet. Items appear here after your first lesson."
-                    : `All caught up. Next review: ${upcoming ? upcoming.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }) : "soon"}.`}
+                  {Object.keys(state.review).length === 0 ? (
+                    <Tr>{"Nothing to review yet. Items appear here after your first lesson."}</Tr>
+                  ) : (
+                    `All caught up. Next review: ${upcoming ? upcoming.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }) : "soon"}.`
+                  )}
                 </p>
               )}
             </section>
@@ -452,10 +389,10 @@ export function TodayView() {
             {/* goal + week */}
             <section aria-labelledby="goal" className={`${card} p-5`}>
               <h2 id="goal" className="font-bold">
-                Today&apos;s goal
+                <Tr>{"Today's goal"}</Tr>
               </h2>
               <p className="mt-1 text-sm text-muted">
-                {Math.min(today.items, goal)} of {goal} answers
+                {Math.min(today.items, goal)} <Tr>{"of"}</Tr> <Tr>{goal}</Tr> <Tr>{"answers"}</Tr>
               </p>
               <div
                 className="mt-2 h-2.5 overflow-hidden rounded-full bg-surface-2"
@@ -473,10 +410,7 @@ export function TodayView() {
                 />
               </div>
               <div className="mt-5 flex items-end justify-between">
-                <ol
-                  className="flex gap-1.5"
-                  aria-label="Practice in the last 7 days"
-                >
+                <ol className="flex gap-1.5" aria-label="Practice in the last 7 days">
                   {week.map((w, k) => (
                     <li key={k} className="flex flex-col items-center gap-1">
                       <span
@@ -484,7 +418,7 @@ export function TodayView() {
                         aria-label={w.active ? "practiced" : "no practice"}
                       />
                       <span className="text-[0.7rem] text-muted" aria-hidden>
-                        {w.label}
+                        <Tr>{w.label}</Tr>
                       </span>
                     </li>
                   ))}
@@ -493,16 +427,14 @@ export function TodayView() {
                   {state.profile.streaksEnabled && st.current > 1 ? (
                     <>
                       <span className="block text-lg font-bold text-ink">
-                        {st.current} days
+                        {st.current} <Tr>{"days"}</Tr>
                       </span>
-                      in a row
+                      <Tr>{"in a row"}</Tr>
                     </>
                   ) : (
                     <>
-                      <span className="block text-lg font-bold text-ink">
-                        {st.daysThisWeek}/7
-                      </span>
-                      days this week
+                      <span className="block text-lg font-bold text-ink">{st.daysThisWeek}/7</span>
+                      <Tr>{"days this week"}</Tr>
                     </>
                   )}
                 </p>
@@ -515,57 +447,46 @@ export function TodayView() {
             <section aria-labelledby="badges" className={`${card} p-5`}>
               <div className="flex items-baseline justify-between">
                 <h2 id="badges" className="font-bold">
-                  Badges
+                  <Tr>{"Badges"}</Tr>
                 </h2>
-                <Link
-                  href="/profile"
-                  className="text-sm font-bold text-muted hover:text-ink"
-                >
-                  All {BADGES.length} →
+                <Link href="/profile" className="text-sm font-bold text-muted hover:text-ink">
+                  <Tr>{"All"}</Tr> {BADGES.length} →
                 </Link>
               </div>
               {recentBadges.length ? (
                 <ul className="mt-3 grid grid-cols-4 gap-2">
                   {recentBadges.map((b) => (
-                    <li
-                      key={b.id}
-                      className="flex flex-col items-center text-center"
-                    >
+                    <li key={b.id} className="flex flex-col items-center text-center">
                       <BadgeMedal group={b.group} unlocked size={52} />
                       <span className="mt-1 text-xs font-bold leading-tight">
-                        {b.title}
+                        <Tr>{b.title}</Tr>
                       </span>
                     </li>
                   ))}
                 </ul>
               ) : (
                 <p className="mt-2 text-ink-2">
-                  Finish a lesson, win a battle or solve a crossword to earn
-                  your first badge.
+                  <Tr>{"Finish a lesson, win a battle or solve a crossword to earn your first badge."}</Tr>
                 </p>
               )}
             </section>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Link
-              href="/lab"
-              className={`${card} group p-5 hover:border-line-strong`}
-            >
-              <h2 className="font-bold">Sentence Lab</h2>
+            <Link href="/lab" className={`${card} group p-5 hover:border-line-strong`}>
+              <h2 className="font-bold">
+                <Tr>{"Sentence Lab"}</Tr>
+              </h2>
               <p className="mt-1 text-ink-2">
-                Pick a sentence and change it: past, future, negative, passive.
-                See why each change happens.
+                <Tr>{"Pick a sentence and change it: past, future, negative, passive. See why each change happens."}</Tr>
               </p>
             </Link>
-            <Link
-              href="/scenarios"
-              className={`${card} p-5 hover:border-line-strong`}
-            >
-              <h2 className="font-bold">Conversations</h2>
+            <Link href="/scenarios" className={`${card} p-5 hover:border-line-strong`}>
+              <h2 className="font-bold">
+                <Tr>{"Conversations"}</Tr>
+              </h2>
               <p className="mt-1 text-ink-2">
-                Practice real situations — ordering food, directions, interviews
-                — with listening and role-play.
+                <Tr>{"Practice real situations — ordering food, directions, interviews — with listening and role-play."}</Tr>
               </p>
             </Link>
           </div>
@@ -574,13 +495,14 @@ export function TodayView() {
 
       {!user && isSupabaseConfigured() && done.length > 0 && (
         <section className="rounded-2xl border border-dashed border-line-strong p-5">
-          <p className="font-bold">Your progress is only on this device.</p>
+          <p className="font-bold">
+            <Tr>{"Your progress is only on this device."}</Tr>
+          </p>
           <p className="mt-1 text-ink-2">
-            Create a free account to keep it safe and continue on your phone or
-            computer.
+            <Tr>{"Create a free account to keep it safe and continue on your phone or computer."}</Tr>
           </p>
           <Link href="/signup" className={`${button("secondary", "sm")} mt-3`}>
-            Create free account
+            <Tr>{"Create free account"}</Tr>
           </Link>
         </section>
       )}
@@ -610,16 +532,18 @@ function Tile({
     >
       {pick && (
         <span className="bg-f absolute right-3 top-3 rounded-full px-2 py-0.5 text-[0.68rem] font-black uppercase tracking-wide text-white dark:text-paper">
-          Next
+          <Tr>{"Next"}</Tr>
         </span>
       )}
       <span className="bg-f-tint text-f grid size-11 place-items-center rounded-2xl">
         <Icon />
       </span>
       <span>
-        <span className="block font-bold leading-tight">{title}</span>
+        <span className="block font-bold leading-tight">
+          <Tr>{title}</Tr>
+        </span>
         <span className="mt-0.5 line-clamp-2 block text-sm text-muted">
-          {sub}
+          <Tr>{sub}</Tr>
         </span>
       </span>
     </Link>
@@ -635,7 +559,9 @@ function TodaySkeleton() {
         <div className="h-40 animate-pulse rounded-2xl bg-surface-2" />
         <div className="h-40 animate-pulse rounded-2xl bg-surface-2" />
       </div>
-      <span className="sr-only">Loading your day…</span>
+      <span className="sr-only">
+        <Tr>{"Loading your day…"}</Tr>
+      </span>
     </div>
   );
 }

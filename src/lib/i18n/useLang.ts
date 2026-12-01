@@ -4,7 +4,7 @@ import { useLearner } from "@/lib/learner/store";
 import { langOf, type Lang } from "./index";
 import { translate, type UIKey } from "./ui";
 
-/** The learner's explanation language (English until they choose). */
+/** The learner's interface and explanation language (Azerbaijani until they choose). */
 export function useLang(): Lang {
   const { state } = useLearner();
   return langOf(state.profile.nativeLanguage);

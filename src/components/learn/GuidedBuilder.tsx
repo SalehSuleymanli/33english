@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import { useState } from "react";
 import type { GuidedBuild, SlotRole } from "@/content/types";
 import { SpeakButton } from "@/components/ui/Speak";
@@ -29,9 +30,16 @@ export function GuidedBuilder({ build, rate }: { build: GuidedBuild; rate?: numb
   return (
     <div className="mt-3 flex flex-col gap-5">
       <p className="text-ink-2">{build.goal}</p>
-      <div className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-surface p-3" aria-live="polite" aria-label="Your sentence so far">
+      <div
+        className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-surface p-3"
+        aria-live="polite"
+        aria-label="Your sentence so far"
+      >
         {build.steps.slice(0, step).map((s, k) => (
-          <span key={k} className={`specimen anim-pop rounded-xl px-3 py-1.5 text-xl ${KEY.includes(s.role) ? "bg-f-tint text-f font-semibold" : s.role === "subject" ? "border-2 border-ink" : "bg-surface-2"}`}>
+          <span
+            key={k}
+            className={`specimen anim-pop rounded-xl px-3 py-1.5 text-xl ${KEY.includes(s.role) ? "bg-f-tint text-f font-semibold" : s.role === "subject" ? "border-2 border-ink" : "bg-surface-2"}`}
+          >
             {s.options[s.answer]}
           </span>
         ))}
@@ -41,7 +49,7 @@ export function GuidedBuilder({ build, rate }: { build: GuidedBuild; rate?: numb
       {!done ? (
         <div>
           <p className="font-bold">
-            Step {step + 1} of {build.steps.length}: {current.label}
+            <Tr>{"Step"}</Tr> {step + 1} <Tr>{"of"}</Tr> {build.steps.length}: {current.label}
           </p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={current.label}>
             {current.options.map((o, k) => (
@@ -57,7 +65,7 @@ export function GuidedBuilder({ build, rate }: { build: GuidedBuild; rate?: numb
           </div>
           {wrong?.step === step && (
             <p role="alert" className="mt-3 text-bad">
-              Not this one — look at the goal sentence and try again.
+              <Tr>{"Not this one — look at the goal sentence and try again."}</Tr>
             </p>
           )}
           {lastWhy && (
@@ -75,7 +83,9 @@ export function GuidedBuilder({ build, rate }: { build: GuidedBuild; rate?: numb
             <p className="specimen flex-1 text-2xl">{build.result}</p>
             <SpeakButton text={build.result} rate={rate} />
           </div>
-          <p className="mt-2 text-ink-2">You built it. Say it aloud once before you continue.</p>
+          <p className="mt-2 text-ink-2">
+            <Tr>{"You built it. Say it aloud once before you continue."}</Tr>
+          </p>
         </div>
       )}
     </div>

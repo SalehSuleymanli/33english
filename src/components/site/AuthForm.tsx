@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -26,12 +27,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
   if (!sb) {
     return (
       <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
-        <h2 className="font-bold">Accounts aren&apos;t switched on yet</h2>
+        <h2 className="font-bold">
+          <Tr>{"Accounts aren't switched on yet"}</Tr>
+        </h2>
         <p className="mt-2 text-ink-2">
-          This copy of 33English isn&apos;t connected to an account service yet. You can still learn: your progress is saved on this device.
+          <Tr>{"This copy of 33English isn't connected to an account service yet. You can still learn: your progress is saved on this device."}</Tr>
         </p>
         <Link href="/today" className={`${button("primary")} mt-5`}>
-          Continue without an account
+          <Tr>{"Continue without an account"}</Tr>
         </Link>
       </div>
     );
@@ -45,11 +48,31 @@ export function AuthForm({ mode }: { mode: Mode }) {
     const redirect = `${window.location.origin}/auth/callback?next=/today`;
     try {
       if (useLink) {
-        const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect, shouldCreateUser: mode === "signup", data: { ...(name ? { display_name: name } : {}), lang: langOf(state.profile.nativeLanguage) } } });
+        const { error } = await sb.auth.signInWithOtp({
+          email,
+          options: {
+            emailRedirectTo: redirect,
+            shouldCreateUser: mode === "signup",
+            data: {
+              ...(name ? { display_name: name } : {}),
+              lang: langOf(state.profile.nativeLanguage),
+            },
+          },
+        });
         if (error) throw error;
         setSent(`We sent a sign-in link to ${email}. Open it on this device to continue.`);
       } else if (mode === "signup") {
-        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirect, data: { display_name: name, lang: langOf(state.profile.nativeLanguage) } } });
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: redirect,
+            data: {
+              display_name: name,
+              lang: langOf(state.profile.nativeLanguage),
+            },
+          },
+        });
         if (error) throw error;
         // Supabase answers an existing address with a user that has no identities (and sends no email)
         if (data.user && !data.session && (data.user.identities?.length ?? 0) === 0) {
@@ -75,30 +98,41 @@ export function AuthForm({ mode }: { mode: Mode }) {
   if (sent)
     return (
       <div role="status" className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
-        <h2 className="font-bold">Check your email</h2>
+        <h2 className="font-bold">
+          <Tr>{"Check your email"}</Tr>
+        </h2>
         <p className="mt-2 text-ink-2">{sent}</p>
       </div>
     );
 
-  const field = "mt-1 h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base outline-none focus:border-focus focus:ring-2 focus:ring-focus/30";
+  const field =
+    "mt-1 h-12 w-full rounded-xl border border-line-strong bg-surface px-4 text-base outline-none focus:border-focus focus:ring-2 focus:ring-focus/30";
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate={false}>
       {mode === "signup" && hasGuestProgress && (
-        <p className="rounded-xl bg-surface-2 p-3 text-sm text-ink-2">Your progress on this device will be added to your new account.</p>
+        <p className="rounded-xl bg-surface-2 p-3 text-sm text-ink-2">
+          <Tr>{"Your progress on this device will be added to your new account."}</Tr>
+        </p>
       )}
       {mode === "signup" && (
         <label className="block">
-          <span className="text-sm font-bold">Name (optional)</span>
+          <span className="text-sm font-bold">
+            <Tr>{"Name (optional)"}</Tr>
+          </span>
           <input className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" maxLength={80} />
         </label>
       )}
       <label className="block">
-        <span className="text-sm font-bold">Email</span>
+        <span className="text-sm font-bold">
+          <Tr>{"Email"}</Tr>
+        </span>
         <input className={field} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
       </label>
       {!useLink && (
         <label className="block">
-          <span className="text-sm font-bold">Password</span>
+          <span className="text-sm font-bold">
+            <Tr>{"Password"}</Tr>
+          </span>
           <input
             className={field}
             type="password"
@@ -108,19 +142,25 @@ export function AuthForm({ mode }: { mode: Mode }) {
             onChange={(e) => setPassword(e.target.value)}
             autoComplete={mode === "signup" ? "new-password" : "current-password"}
           />
-          {mode === "signup" && <span className="mt-1 block text-xs text-muted">At least 8 characters.</span>}
+          {mode === "signup" && (
+            <span className="mt-1 block text-xs text-muted">
+              <Tr>{"At least 8 characters."}</Tr>
+            </span>
+          )}
         </label>
       )}
       {error === "exists" ? (
         <div role="alert" className="rounded-xl bg-surface-2 p-4 text-sm">
-          <p className="font-bold">This email already has an account.</p>
+          <p className="font-bold">
+            <Tr>{"This email already has an account."}</Tr>
+          </p>
           <p className="mt-1 text-ink-2">
             <Link href="/login" className="font-bold text-accent underline">
-              Sign in
+              <Tr>{"Sign in"}</Tr>
             </Link>{" "}
-            or{" "}
+            <Tr>{"or"}</Tr>{" "}
             <Link href="/forgot-password" className="font-bold text-accent underline">
-              reset your password
+              <Tr>{"reset your password"}</Tr>
             </Link>
             .
           </p>
@@ -133,15 +173,23 @@ export function AuthForm({ mode }: { mode: Mode }) {
         )
       )}
       <button type="submit" disabled={busy} className={button("primary", "lg")}>
-        {busy ? "Please wait…" : useLink ? "Email me a sign-in link" : mode === "signup" ? "Create account" : "Sign in"}
+        {busy ? (
+          <Tr>{"Please wait…"}</Tr>
+        ) : useLink ? (
+          <Tr>{"Email me a sign-in link"}</Tr>
+        ) : mode === "signup" ? (
+          <Tr>{"Create account"}</Tr>
+        ) : (
+          <Tr>{"Sign in"}</Tr>
+        )}
       </button>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button type="button" onClick={() => setUseLink((v) => !v)} className="text-sm font-bold text-muted underline-offset-4 hover:text-ink hover:underline">
-          {useLink ? "Use a password instead" : "Use an email link instead"}
+          {useLink ? <Tr>{"Use a password instead"}</Tr> : <Tr>{"Use an email link instead"}</Tr>}
         </button>
         {mode === "login" && !useLink && (
           <Link href="/forgot-password" className="text-sm font-bold text-muted underline-offset-4 hover:text-ink hover:underline">
-            Forgot password?
+            <Tr>{"Forgot password?"}</Tr>
           </Link>
         )}
       </div>

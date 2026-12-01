@@ -12,6 +12,19 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     // Allows using a preinstalled Chromium (CI images, sandboxes). Unset = Playwright's own browser.
     launchOptions: process.env.CHROME ? { executablePath: process.env.CHROME } : {},
+    // The site defaults to Azerbaijani; the tests read English labels.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: `http://localhost:${PORT}`,
+          localStorage: [
+            { name: "structa:state:guest", value: JSON.stringify({ version: 3, profile: { nativeLanguage: "en", updatedAt: "2000-01-01T00:00:00.000Z" } }) },
+            { name: "structa:lang-picked", value: "1" },
+          ],
+        },
+      ],
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

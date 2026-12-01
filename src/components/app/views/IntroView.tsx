@@ -67,8 +67,7 @@ function Block({ b, lang }: { b: IntroBlock; lang: Lang }) {
         ))}
       </>
     );
-  if (b.kind === "quote")
-    return <blockquote className="border-l-4 border-ink pl-4 text-lg font-bold leading-relaxed">{pick(b.text, lang)}</blockquote>;
+  if (b.kind === "quote") return <blockquote className="border-l-4 border-ink pl-4 text-lg font-bold leading-relaxed">{pick(b.text, lang)}</blockquote>;
   if (b.kind === "list")
     return (
       <ul className="flex list-disc flex-col gap-2 pl-6 leading-relaxed text-ink-2">

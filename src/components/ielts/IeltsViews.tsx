@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { IELTS_SPEAKING, ieltsSpeakingById } from "@/content/ielts";
@@ -27,33 +28,101 @@ const T = {
   speaking: { en: "Speaking", az: "Danışıq", ru: "Говорение" },
   reading: { en: "Reading", az: "Oxu", ru: "Чтение" },
   soon: { en: "Coming soon", az: "Tezliklə", ru: "Скоро" },
-  topics: { en: "5 complete topics · Parts 1, 2 and 3", az: "5 tam mövzu · 1, 2 və 3-cü hissələr", ru: "5 полных тем · части 1, 2 и 3" },
-  tests: { en: "5 practice tests · 13 questions each", az: "5 məşq testi · hər birində 13 sual", ru: "5 тренировочных тестов · по 13 вопросов" },
-  listeningOnWay: { en: "Listening is on its way.", az: "Dinləmə bölməsi hazırlanır.", ru: "Раздел аудирования готовится." },
+  topics: {
+    en: "5 complete topics · Parts 1, 2 and 3",
+    az: "5 tam mövzu · 1, 2 və 3-cü hissələr",
+    ru: "5 полных тем · части 1, 2 и 3",
+  },
+  tests: {
+    en: "5 practice tests · 13 questions each",
+    az: "5 məşq testi · hər birində 13 sual",
+    ru: "5 тренировочных тестов · по 13 вопросов",
+  },
+  listeningOnWay: {
+    en: "Listening is on its way.",
+    az: "Dinləmə bölməsi hazırlanır.",
+    ru: "Раздел аудирования готовится.",
+  },
   listeningBody: {
     en: "We are recording real audio for this module, so it isn't available yet. When it's ready, it will follow the four parts of the IELTS Listening test, with question types like form completion, multiple choice, map labelling and note completion.",
     az: "Bu modul üçün real audio yazırıq, ona görə hələ mövcud deyil. Hazır olanda IELTS Dinləmə imtahanının dörd hissəsini izləyəcək: forma doldurma, çoxseçimli suallar, xəritə üzərində işarələmə və qeydlərin tamamlanması kimi tapşırıqlarla.",
     ru: "Мы записываем настоящее аудио для этого модуля, поэтому он пока недоступен. Когда он будет готов, он повторит четыре части IELTS Listening: заполнение форм, множественный выбор, работа с картой и завершение заметок.",
   },
-  meanwhile: { en: "Meanwhile, train your ear with:", az: "Bu vaxt qulağınızı bunlarla məşq etdirin:", ru: "А пока тренируйте слух:" },
-  partsTitle: { en: "How the Speaking test works", az: "Danışıq imtahanı necə keçir", ru: "Как проходит устная часть" },
-  criteria: { en: "What the examiner listens for", az: "İmtahançı nəyə qulaq asır", ru: "Что оценивает экзаменатор" },
-  sample: { en: "Show sample answer", az: "Nümunə cavabı göstər", ru: "Показать образец ответа" },
+  meanwhile: {
+    en: "Meanwhile, train your ear with:",
+    az: "Bu vaxt qulağınızı bunlarla məşq etdirin:",
+    ru: "А пока тренируйте слух:",
+  },
+  partsTitle: {
+    en: "How the Speaking test works",
+    az: "Danışıq imtahanı necə keçir",
+    ru: "Как проходит устная часть",
+  },
+  criteria: {
+    en: "What the examiner listens for",
+    az: "İmtahançı nəyə qulaq asır",
+    ru: "Что оценивает экзаменатор",
+  },
+  sample: {
+    en: "Show sample answer",
+    az: "Nümunə cavabı göstər",
+    ru: "Показать образец ответа",
+  },
   hide: { en: "Hide answer", az: "Cavabı gizlət", ru: "Скрыть ответ" },
   cueCard: { en: "Cue card", az: "Tapşırıq kartı", ru: "Карточка с заданием" },
-  youShouldSay: { en: "You should say:", az: "Danışmalı olduğunuz:", ru: "Вы должны рассказать:" },
-  prepare: { en: "Prepare (1 min)", az: "Hazırlaş (1 dəq)", ru: "Подготовка (1 мин)" },
-  speakNow: { en: "Speak (2 min)", az: "Danış (2 dəq)", ru: "Говорите (2 мин)" },
+  youShouldSay: {
+    en: "You should say:",
+    az: "Danışmalı olduğunuz:",
+    ru: "Вы должны рассказать:",
+  },
+  prepare: {
+    en: "Prepare (1 min)",
+    az: "Hazırlaş (1 dəq)",
+    ru: "Подготовка (1 мин)",
+  },
+  speakNow: {
+    en: "Speak (2 min)",
+    az: "Danış (2 dəq)",
+    ru: "Говорите (2 мин)",
+  },
   stop: { en: "Stop", az: "Dayandır", ru: "Стоп" },
-  timeToSpeak: { en: "Time to speak!", az: "Danışmaq vaxtıdır!", ru: "Время говорить!" },
-  done: { en: "Well done. Compare your talk with the sample below.", az: "Əla. Danışığınızı aşağıdakı nümunə ilə müqayisə edin.", ru: "Отлично. Сравните свой ответ с образцом ниже." },
-  sampleAnswer: { en: "Sample answer (about 2 minutes)", az: "Nümunə cavab (təxminən 2 dəqiqə)", ru: "Образец ответа (около 2 минут)" },
-  showTr: { en: "Show translation", az: "Tərcüməni göstər", ru: "Показать перевод" },
+  timeToSpeak: {
+    en: "Time to speak!",
+    az: "Danışmaq vaxtıdır!",
+    ru: "Время говорить!",
+  },
+  done: {
+    en: "Well done. Compare your talk with the sample below.",
+    az: "Əla. Danışığınızı aşağıdakı nümunə ilə müqayisə edin.",
+    ru: "Отлично. Сравните свой ответ с образцом ниже.",
+  },
+  sampleAnswer: {
+    en: "Sample answer (about 2 minutes)",
+    az: "Nümunə cavab (təxminən 2 dəqiqə)",
+    ru: "Образец ответа (около 2 минут)",
+  },
+  showTr: {
+    en: "Show translation",
+    az: "Tərcüməni göstər",
+    ru: "Показать перевод",
+  },
   vocab: { en: "Vocabulary", az: "Lüğət", ru: "Словарь" },
-  expressions: { en: "Useful expressions", az: "Faydalı ifadələr", ru: "Полезные выражения" },
-  grammar: { en: "Grammar used in the sample", az: "Nümunədə işlənən qrammatika", ru: "Грамматика в образце" },
+  expressions: {
+    en: "Useful expressions",
+    az: "Faydalı ifadələr",
+    ru: "Полезные выражения",
+  },
+  grammar: {
+    en: "Grammar used in the sample",
+    az: "Nümunədə işlənən qrammatika",
+    ru: "Грамматика в образце",
+  },
   part: { en: "Part", az: "Hissə", ru: "Часть" },
-  practiceTip: { en: "Answer each question aloud first, then open the sample.", az: "Əvvəlcə hər suala ucadan cavab verin, sonra nümunəni açın.", ru: "Сначала ответьте на каждый вопрос вслух, затем откройте образец." },
+  practiceTip: {
+    en: "Answer each question aloud first, then open the sample.",
+    az: "Əvvəlcə hər suala ucadan cavab verin, sonra nümunəni açın.",
+    ru: "Сначала ответьте на каждый вопрос вслух, затем откройте образец.",
+  },
   readingLead: {
     en: "Academic-style passages with real IELTS question types. Timed: 20 minutes each. Scores show a practice band — not an official IELTS score.",
     az: "Real IELTS sual növləri ilə akademik formatlı mətnlər. Vaxtlı: hər biri 20 dəqiqə. Nəticə təxmini məşq balını göstərir — rəsmi IELTS balı deyil.",
@@ -112,7 +181,9 @@ export function IeltsListening() {
           ))}
         </div>
         <div className="p-6 sm:p-8">
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-muted">IELTS · {tx(T.listening, lang)}</p>
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-muted">
+            <Tr>{"IELTS ·"}</Tr> {tx(T.listening, lang)}
+          </p>
           <h1 className="mt-2 text-[2rem] font-bold leading-tight">{tx(T.listeningOnWay, lang)}</h1>
           <p className="mx-auto mt-3 max-w-lg text-ink-2">{tx(T.listeningBody, lang)}</p>
         </div>
@@ -124,7 +195,7 @@ export function IeltsListening() {
             🗣️ {tx(T.speaking, lang)}
           </Link>
           <Link href="/scenarios" className={button("secondary")}>
-            💬 {lang === "az" ? "Dialoqlar" : lang === "ru" ? "Диалоги" : "Conversations"}
+            💬 {lang === "az" ? <Tr>{"Dialoqlar"}</Tr> : lang === "ru" ? "Диалоги" : <Tr>{"Conversations"}</Tr>}
           </Link>
         </div>
       </div>
@@ -167,7 +238,9 @@ export function IeltsSpeakingList() {
         ← {tx(T.back, lang)}
       </Link>
       <div>
-        <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.02em]">IELTS {tx(T.speaking, lang)}</h1>
+        <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.02em]">
+          <Tr>{"IELTS"}</Tr> {tx(T.speaking, lang)}
+        </h1>
         <p className="mt-1 text-ink-2">{tx(T.topics, lang)}</p>
       </div>
       <ul className="grid gap-2.5 sm:grid-cols-2">
@@ -175,7 +248,7 @@ export function IeltsSpeakingList() {
           <li key={t.id}>
             <Link href={`/ielts/speaking/${t.id}`} className={`${card} flex h-full flex-col p-4 hover:border-line-strong`}>
               <span className="text-xs font-bold uppercase tracking-wide text-muted">
-                {lang === "az" ? "Mövzu" : lang === "ru" ? "Тема" : "Topic"} {i + 1}
+                {lang === "az" ? <Tr>{"Mövzu"}</Tr> : lang === "ru" ? "Тема" : <Tr>{"Topic"}</Tr>} {i + 1}
               </span>
               <span className="font-bold" lang="en">
                 {t.title.en}
@@ -199,7 +272,7 @@ function QAItem({ qa, lang }: { qa: QA; lang: Lang }) {
     <li className={`${card} p-4`}>
       <p className="flex items-start gap-2 text-lg font-bold">
         <span className="specimen flex-1" lang="en">
-          {qa.q}
+          <Tr>{qa.q}</Tr>
         </span>
         <SpeakButton text={qa.q} />
       </p>
@@ -239,10 +312,14 @@ function CueTimer({ lang }: { lang: Lang }) {
   return (
     <div className="mt-4 rounded-2xl bg-surface-2 p-4" aria-live="polite">
       {phase === "idle" && (
-        <button type="button" onClick={() => {
+        <button
+          type="button"
+          onClick={() => {
             setPhase("prep");
             setLeft(60);
-          }} className={button("primary")}>
+          }}
+          className={button("primary")}
+        >
           ⏱ {tx(T.prepare, lang)}
         </button>
       )}
@@ -271,7 +348,7 @@ export function IeltsSpeakingTopicView({ id }: { id: string }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5" lang={lang}>
       <Link href="/ielts/speaking" className="text-sm font-bold text-muted hover:text-ink">
-        ← IELTS {tx(T.speaking, lang)}
+        <Tr>{"← IELTS"}</Tr> {tx(T.speaking, lang)}
       </Link>
       <div>
         <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.02em]" lang="en">
@@ -282,13 +359,21 @@ export function IeltsSpeakingTopicView({ id }: { id: string }) {
       </div>
       <div role="tablist" className="flex gap-1 rounded-2xl border border-line bg-surface p-1">
         {([1, 2, 3] as const).map((n) => (
-          <button key={n} role="tab" aria-selected={part === n} type="button" onClick={() => setPart(n)} className={`flex-1 rounded-xl px-3 py-2 font-bold ${part === n ? "bg-ink text-paper" : "text-muted hover:bg-surface-2"}`}>
+          <button
+            key={n}
+            role="tab"
+            aria-selected={part === n}
+            type="button"
+            onClick={() => setPart(n)}
+            className={`flex-1 rounded-xl px-3 py-2 font-bold ${part === n ? "bg-ink text-paper" : "text-muted hover:bg-surface-2"}`}
+          >
             {tx(T.part, lang)} {n}
           </button>
         ))}
       </div>
       <p className="rounded-2xl bg-surface-2 p-3 text-sm">
-        <span className="font-bold">{tx(SPEAKING_PARTS[part - 1].name, lang)}</span> · {tx(SPEAKING_PARTS[part - 1].time, lang)} — 💡 {tx(SPEAKING_PARTS[part - 1].tip, lang)}
+        <span className="font-bold">{tx(SPEAKING_PARTS[part - 1].name, lang)}</span> · {tx(SPEAKING_PARTS[part - 1].time, lang)} — 💡{" "}
+        {tx(SPEAKING_PARTS[part - 1].tip, lang)}
       </p>
 
       {part !== 2 && (
@@ -408,7 +493,9 @@ export function IeltsReadingList() {
         ← {tx(T.back, lang)}
       </Link>
       <div>
-        <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.02em]">IELTS {tx(T.reading, lang)}</h1>
+        <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.02em]">
+          <Tr>{"IELTS"}</Tr> {tx(T.reading, lang)}
+        </h1>
         <p className="mt-1 text-ink-2">{tx(T.readingLead, lang)}</p>
       </div>
       <ul className="flex flex-col gap-2.5">

@@ -5,8 +5,16 @@ import { button } from "@/components/ui/styles";
 import { useLang } from "@/lib/i18n/useLang";
 
 const TX = {
-  done: { en: "You're on the list. We'll email you when Premium opens on 16 December.", az: "Siyahıdasınız. Premium 16 dekabrda açılanda sizə email göndərəcəyik.", ru: "Вы в списке. Мы напишем, когда Premium откроется 16 декабря." },
-  label: { en: "Premium opens on 16 December. Get an email when it does:", az: "Premium 16 dekabrda açılır. Açılanda email alın:", ru: "Premium откроется 16 декабря. Получите письмо, когда это случится:" },
+  done: {
+    en: "You're on the list. We'll email you when Premium opens on 16 December.",
+    az: "Siyahıdasınız. Premium 16 dekabrda açılanda sizə email göndərəcəyik.",
+    ru: "Вы в списке. Мы напишем, когда Premium откроется 16 декабря.",
+  },
+  label: {
+    en: "Premium opens on 16 December. Get an email when it does:",
+    az: "Premium 16 dekabrda açılır. Açılanda email alın:",
+    ru: "Premium откроется 16 декабря. Получите письмо, когда это случится:",
+  },
   join: { en: "Join the list", az: "Siyahıya yazıl", ru: "Записаться" },
   saving: { en: "Saving…", az: "Saxlanılır…", ru: "Сохраняем…" },
 } as const;

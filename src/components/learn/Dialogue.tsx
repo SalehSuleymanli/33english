@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import { useState } from "react";
 import type { Dialogue as D } from "@/content/types";
 import { SpeakButton, speak, useTtsSupported } from "@/components/ui/Speak";
@@ -46,10 +47,12 @@ export function Dialogue({ dialogue, rate = 0.9 }: { dialogue: D; rate?: number 
       <div className="flex flex-wrap items-center gap-2">
         {tts && (
           <button type="button" onClick={playing ? () => (window.speechSynthesis.cancel(), setPlaying(false)) : playAll} className={button("secondary", "sm")}>
-            {playing ? "Stop" : "Play conversation"}
+            {playing ? <Tr>{"Stop"}</Tr> : <Tr>{"Play conversation"}</Tr>}
           </button>
         )}
-        <span className="text-sm text-muted">Role-play as:</span>
+        <span className="text-sm text-muted">
+          <Tr>{"Role-play as:"}</Tr>
+        </span>
         {speakers.map((s) => (
           <button
             key={s}
@@ -65,7 +68,11 @@ export function Dialogue({ dialogue, rate = 0.9 }: { dialogue: D; rate?: number 
           </button>
         ))}
       </div>
-      {roleplay && <p className="text-sm text-ink-2">Your lines are hidden. Say each one aloud, then reveal it to check.</p>}
+      {roleplay && (
+        <p className="text-sm text-ink-2">
+          <Tr>{"Your lines are hidden. Say each one aloud, then reveal it to check."}</Tr>
+        </p>
+      )}
       <ol className="flex flex-col gap-3">
         {dialogue.lines.map((l, k) => {
           const mine = roleplay === l.speaker;
@@ -74,10 +81,12 @@ export function Dialogue({ dialogue, rate = 0.9 }: { dialogue: D; rate?: number 
           return (
             <li key={k} className={`flex max-w-[92%] flex-col ${right ? "self-end items-end" : "items-start"}`}>
               <span className="mb-1 px-1 text-xs font-bold text-muted">{l.speaker}</span>
-              <div className={`flex items-center gap-1 rounded-2xl px-4 py-3 ${right ? "bg-surface-2" : "bg-surface border border-line"} ${mine ? "ring-2 ring-f/40" : ""}`}>
+              <div
+                className={`flex items-center gap-1 rounded-2xl px-4 py-3 ${right ? "bg-surface-2" : "bg-surface border border-line"} ${mine ? "ring-2 ring-f/40" : ""}`}
+              >
                 {hidden ? (
                   <button type="button" onClick={() => setRevealed((r) => new Set(r).add(k))} className="text-sm font-bold text-f">
-                    Say your line, then tap to reveal
+                    <Tr>{"Say your line, then tap to reveal"}</Tr>
                   </button>
                 ) : (
                   <>
@@ -91,7 +100,9 @@ export function Dialogue({ dialogue, rate = 0.9 }: { dialogue: D; rate?: number 
         })}
       </ol>
       <div className="rounded-2xl bg-f-wash p-4">
-        <p className="text-sm font-bold">Notice</p>
+        <p className="text-sm font-bold">
+          <Tr>{"Notice"}</Tr>
+        </p>
         <ul className="mt-1 flex flex-wrap gap-2">
           {dialogue.focus.map((f) => (
             <li key={f}>

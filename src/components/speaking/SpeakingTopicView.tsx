@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { RichSentence, SpeakingTopic } from "@/content/speaking";
@@ -23,18 +24,26 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
   return (
     <div className="flex flex-col gap-5">
       <Link href="/speaking" className="text-sm font-bold text-muted hover:text-ink">
-        ← All topics
+        <Tr>{"← All topics"}</Tr>
       </Link>
       <header>
         <p className="text-sm font-bold text-muted">
-          {topic.category} · {topic.level} · {topic.minutes} {topic.minutes === 1 ? "minute" : "minutes"}
-          {done && <span className="ml-2 text-good">✓ Practised</span>}
+          {topic.category} · {topic.level} · {topic.minutes} {topic.minutes === 1 ? <Tr>{"minute"}</Tr> : <Tr>{"minutes"}</Tr>}
+          {done && (
+            <span className="ml-2 text-good">
+              <Tr>{"✓ Practised"}</Tr>
+            </span>
+          )}
         </p>
         <h1 className="mt-1 text-[2rem] font-bold leading-tight tracking-[-0.02em]">{topic.title}</h1>
         <p className="mt-1 text-ink-2">{topic.description}</p>
       </header>
 
-      <div className="sticky top-14 z-20 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-paper/90 px-4 py-2 backdrop-blur md:top-0" role="tablist" aria-label="Topic sections">
+      <div
+        className="sticky top-14 z-20 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-paper/90 px-4 py-2 backdrop-blur md:top-0"
+        role="tablist"
+        aria-label="Topic sections"
+      >
         {(
           [
             ["card", "Speaking card"],
@@ -43,7 +52,13 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
             ["words", "Useful vocabulary"],
           ] as [Tab, string][]
         ).map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`h-9 shrink-0 rounded-full px-4 text-sm font-bold ${tab === id ? "bg-ink text-paper" : "text-ink-2 hover:bg-surface-2"}`}>
+          <button
+            key={id}
+            role="tab"
+            aria-selected={tab === id}
+            onClick={() => setTab(id)}
+            className={`h-9 shrink-0 rounded-full px-4 text-sm font-bold ${tab === id ? "bg-ink text-paper" : "text-ink-2 hover:bg-surface-2"}`}
+          >
             {label}
           </button>
         ))}
@@ -52,9 +67,13 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
       {tab === "card" && (
         <>
           <section className="frame-modals relative overflow-hidden rounded-[1.5rem] border-2 border-dashed border-f-soft bg-surface p-6 sm:p-8">
-            <p className="text-f text-xs font-black uppercase tracking-[0.16em]">Speaking card</p>
+            <p className="text-f text-xs font-black uppercase tracking-[0.16em]">
+              <Tr>{"Speaking card"}</Tr>
+            </p>
             <h2 className="mt-2 text-[1.5rem] font-bold leading-tight">{topic.title}</h2>
-            <p className="mt-3 text-sm font-bold text-muted">You should say:</p>
+            <p className="mt-3 text-sm font-bold text-muted">
+              <Tr>{"You should say:"}</Tr>
+            </p>
             <ul className="mt-2 flex flex-col gap-2">
               {topic.questions.map((q) => (
                 <li key={q} className="flex gap-2 text-lg">
@@ -66,7 +85,8 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
               ))}
             </ul>
             <p className="mt-4 text-sm text-muted">
-              Speak for about {topic.minutes} {topic.minutes === 1 ? "minute" : "minutes"}. Take a moment to think first — it&apos;s fine to make notes.
+              <Tr>{"Speak for about"}</Tr> {topic.minutes} {topic.minutes === 1 ? <Tr>{"minute"}</Tr> : <Tr>{"minutes"}</Tr>}
+              <Tr>{". Take a moment to think first — it's fine to make notes."}</Tr>
             </p>
           </section>
           <PracticeMode topic={topic} done={done} onSeeAnswers={() => setTab("natural")} />
@@ -77,8 +97,12 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
         <section className={`${card} p-6`}>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold">Natural sample answer</h2>
-              <p className="text-sm text-muted">How a real person might answer — relaxed, clear, not an essay.</p>
+              <h2 className="text-lg font-bold">
+                <Tr>{"Natural sample answer"}</Tr>
+              </h2>
+              <p className="text-sm text-muted">
+                <Tr>{"How a real person might answer — relaxed, clear, not an essay."}</Tr>
+              </p>
             </div>
             <SpeakButton text={topic.natural.join(" ")} />
           </div>
@@ -88,7 +112,7 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
             ))}
           </div>
           <button onClick={() => setTab("rich")} className={`${button("secondary")} mt-6`}>
-            See the grammar-rich version →
+            <Tr>{"See the grammar-rich version →"}</Tr>
           </button>
         </section>
       )}
@@ -98,14 +122,21 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
           <section className={`${card} p-6`}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold">Grammar-rich sample answer</h2>
-                <p className="text-sm text-muted">The same kind of answer, using as many of the six frames as sounds natural. Colours show each frame.</p>
+                <h2 className="text-lg font-bold">
+                  <Tr>{"Grammar-rich sample answer"}</Tr>
+                </h2>
+                <p className="text-sm text-muted">
+                  <Tr>{"The same kind of answer, using as many of the six frames as sounds natural. Colours show each frame."}</Tr>
+                </p>
               </div>
               <SpeakButton text={topic.rich.map((r) => r.s).join(" ")} />
             </div>
             <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Frames used">
               {FRAMES.map((f) => (
-                <li key={f.id} className={`${f.className} rounded-full px-2.5 py-1 text-xs font-bold ${frameCounts[f.id] ? "bg-f-tint text-f" : "bg-surface-2 text-muted line-through"}`}>
+                <li
+                  key={f.id}
+                  className={`${f.className} rounded-full px-2.5 py-1 text-xs font-bold ${frameCounts[f.id] ? "bg-f-tint text-f" : "bg-surface-2 text-muted line-through"}`}
+                >
                   {f.number}. {f.name} {frameCounts[f.id] ? `×${frameCounts[f.id]}` : ""}
                 </li>
               ))}
@@ -120,7 +151,7 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
           </section>
           <section aria-labelledby="breakdown">
             <h2 id="breakdown" className="mb-3 text-lg font-bold">
-              Grammar breakdown
+              <Tr>{"Grammar breakdown"}</Tr>
             </h2>
             <ol className="flex flex-col gap-2">
               {topic.rich.map((r, i) => (
@@ -133,7 +164,7 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
                       const f = frameById(t.frame);
                       return (
                         <li key={k} className={`${f.className} bg-f-tint text-f rounded-lg px-2 py-1 text-xs font-bold`}>
-                          Frame {f.number} · {f.name}: <span className="specimen font-normal">“{t.phrase}”</span>
+                          <Tr>{"Frame"}</Tr> {f.number} · {f.name}: <span className="specimen font-normal">“{t.phrase}”</span>
                         </li>
                       );
                     })}
@@ -187,8 +218,12 @@ function Vocab({ topic }: { topic: SpeakingTopic }) {
   const { state, dispatch } = useLearner();
   return (
     <section className={`${card} px-5`}>
-      <h2 className="pt-5 text-lg font-bold">Useful vocabulary</h2>
-      <p className="text-sm text-muted">Expressions and collocations for this topic. Save them to review later.</p>
+      <h2 className="pt-5 text-lg font-bold">
+        <Tr>{"Useful vocabulary"}</Tr>
+      </h2>
+      <p className="text-sm text-muted">
+        <Tr>{"Expressions and collocations for this topic. Save them to review later."}</Tr>
+      </p>
       <ul className="divide-y divide-line">
         {topic.vocab.map((v) => {
           const saved = !!state.vocab[v.term.toLowerCase()];
@@ -202,10 +237,19 @@ function Vocab({ topic }: { topic: SpeakingTopic }) {
               <SpeakButton text={v.example} />
               <button
                 disabled={saved}
-                onClick={() => dispatch((s) => saveVocab(s, { term: v.term, meaning: v.meaning, example: v.example, day: 0 }))}
+                onClick={() =>
+                  dispatch((s) =>
+                    saveVocab(s, {
+                      term: v.term,
+                      meaning: v.meaning,
+                      example: v.example,
+                      day: 0,
+                    }),
+                  )
+                }
                 className={`h-9 shrink-0 rounded-full px-3 text-sm font-bold ${saved ? "text-good" : "border border-line-strong hover:border-ink"}`}
               >
-                {saved ? "Saved ✓" : "Save"}
+                {saved ? <Tr>{"Saved ✓"}</Tr> : <Tr>{"Save"}</Tr>}
               </button>
             </li>
           );
@@ -224,14 +268,22 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
   const [phase, setPhase] = useState<Phase>("ready");
   const [left, setLeft] = useState(0);
   const [notes, setNotes] = useState("");
-  const [rec, setRec] = useState<{ on: boolean; url: string | null; supported: boolean; error?: string }>({ on: false, url: null, supported: false });
+  const [rec, setRec] = useState<{
+    on: boolean;
+    url: string | null;
+    supported: boolean;
+    error?: string;
+  }>({ on: false, url: null, supported: false });
   const [claimed, setClaimed] = useState<number | null>(null);
   const media = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- feature detection after mount
-    setRec((r) => ({ ...r, supported: typeof window !== "undefined" && "MediaRecorder" in window && !!navigator.mediaDevices?.getUserMedia }));
+    setRec((r) => ({
+      ...r,
+      supported: typeof window !== "undefined" && "MediaRecorder" in window && !!navigator.mediaDevices?.getUserMedia,
+    }));
   }, []);
 
   const stopSpeaking = () => {
@@ -264,14 +316,19 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
       m.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
       m.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunks.current, { type: m.mimeType || "audio/webm" });
+        const blob = new Blob(chunks.current, {
+          type: m.mimeType || "audio/webm",
+        });
         setRec((r) => ({ ...r, on: false, url: URL.createObjectURL(blob) }));
       };
       m.start();
       media.current = m;
       setRec((r) => ({ ...r, on: true, url: null, error: undefined }));
     } catch {
-      setRec((r) => ({ ...r, error: "Microphone not available — you can still practise out loud." }));
+      setRec((r) => ({
+        ...r,
+        error: "Microphone not available — you can still practise out loud.",
+      }));
     }
   };
 
@@ -288,15 +345,22 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
         <span className="bg-f-tint text-f grid size-9 place-items-center rounded-xl">
           <IconMic />
         </span>
-        Practice mode
+        <Tr>{"Practice mode"}</Tr>
       </h2>
 
       {phase === "ready" && (
         <>
           <ol className="mt-3 flex flex-col gap-1 text-ink-2">
-            <li>1. Think and make notes (1 minute)</li>
-            <li>2. Speak for {topic.minutes} {topic.minutes === 1 ? "minute" : "minutes"} — record yourself if you like</li>
-            <li>3. Compare with the sample answers and mark it complete</li>
+            <li>
+              <Tr>{"1. Think and make notes (1 minute)"}</Tr>
+            </li>
+            <li>
+              <Tr>{"2. Speak for"}</Tr> {topic.minutes} {topic.minutes === 1 ? <Tr>{"minute"}</Tr> : <Tr>{"minutes"}</Tr>}{" "}
+              <Tr>{"— record yourself if you like"}</Tr>
+            </li>
+            <li>
+              <Tr>{"3. Compare with the sample answers and mark it complete"}</Tr>
+            </li>
           </ol>
           <div className="mt-5 flex flex-wrap gap-2">
             <button
@@ -306,10 +370,10 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
               }}
               className={button("frame", "lg")}
             >
-              Start practice
+              <Tr>{"Start practice"}</Tr>
             </button>
             <button onClick={onSeeAnswers} className={button("secondary", "lg")}>
-              Read sample answers first
+              <Tr>{"Read sample answers first"}</Tr>
             </button>
           </div>
         </>
@@ -318,29 +382,47 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
       {phase === "prepare" && (
         <div className="mt-4">
           <p className="font-bold">
-            Prepare · <span className="tabular-nums text-f">{mmss}</span>
+            <Tr>{"Prepare ·"}</Tr> <span className="tabular-nums text-f">{mmss}</span>
           </p>
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={4} placeholder="Key words, ideas… (only you see these)" className="mt-2 w-full rounded-2xl border border-line-strong bg-surface p-3 outline-none focus:border-focus" />
-          <button onClick={() => { setPhase("speak"); setLeft(topic.minutes * 60); }} className={`${button("frame")} mt-3`}>
-            I&apos;m ready to speak
+          <textarea
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            rows={4}
+            placeholder="Key words, ideas… (only you see these)"
+            className="mt-2 w-full rounded-2xl border border-line-strong bg-surface p-3 outline-none focus:border-focus"
+          />
+          <button
+            onClick={() => {
+              setPhase("speak");
+              setLeft(topic.minutes * 60);
+            }}
+            className={`${button("frame")} mt-3`}
+          >
+            <Tr>{"I'm ready to speak"}</Tr>
           </button>
         </div>
       )}
 
       {phase === "speak" && (
         <div className="mt-4 text-center">
-          <p className="text-sm font-bold text-muted">Speak now</p>
+          <p className="text-sm font-bold text-muted">
+            <Tr>{"Speak now"}</Tr>
+          </p>
           <p className="text-f text-[3.5rem] font-black leading-none tabular-nums">{mmss}</p>
           {notes && <p className="mx-auto mt-3 max-w-md whitespace-pre-wrap rounded-xl bg-surface-2 p-3 text-left text-sm text-ink-2">{notes}</p>}
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {rec.supported && !rec.on && (
               <button onClick={startRecording} className={button("secondary")}>
-                ● Record my answer
+                <Tr>{"● Record my answer"}</Tr>
               </button>
             )}
-            {rec.on && <span className="flex items-center gap-2 rounded-full bg-bad/10 px-4 py-2 font-bold text-bad"><span className="size-2.5 animate-pulse rounded-full bg-bad" /> Recording</span>}
+            {rec.on && (
+              <span className="flex items-center gap-2 rounded-full bg-bad/10 px-4 py-2 font-bold text-bad">
+                <span className="size-2.5 animate-pulse rounded-full bg-bad" /> <Tr>{"Recording"}</Tr>
+              </span>
+            )}
             <button onClick={stopSpeaking} className={button("frame")}>
-              I&apos;m finished
+              <Tr>{"I'm finished"}</Tr>
             </button>
           </div>
           {rec.error && <p className="mt-2 text-sm text-muted">{rec.error}</p>}
@@ -349,29 +431,41 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
 
       {phase === "done" && (
         <div className="mt-4">
-          <p className="text-lg font-bold">Well done! 🎉</p>
+          <p className="text-lg font-bold">
+            <Tr>{"Well done! 🎉"}</Tr>
+          </p>
           {rec.url && (
             <div className="mt-2">
-              <p className="text-sm text-muted">Listen to yourself (the recording stays on this device):</p>
+              <p className="text-sm text-muted">
+                <Tr>{"Listen to yourself (the recording stays on this device):"}</Tr>
+              </p>
               <audio controls src={rec.url} className="mt-1 w-full" />
             </div>
           )}
-          <p className="mt-3 text-ink-2">Now compare: which frames did you use? Read the grammar-rich answer and try one more time using a frame you missed.</p>
+          <p className="mt-3 text-ink-2">
+            <Tr>{"Now compare: which frames did you use? Read the grammar-rich answer and try one more time using a frame you missed."}</Tr>
+          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {claimed === null ? (
               <button onClick={complete} className={button("frame", "lg")}>
-                <IconCheck /> Mark as completed {done ? `(+${XP.speakingRepeat} XP)` : `(+${XP.speaking} XP)`}
+                <IconCheck /> <Tr>{"Mark as completed"}</Tr> {done ? `(+${XP.speakingRepeat} XP)` : `(+${XP.speaking} XP)`}
               </button>
             ) : (
               <span className="flex items-center gap-2 rounded-full bg-good/10 px-4 py-2 font-bold text-good">
-                <IconCheck /> {status === "guest" ? "Completed on this device" : claimed ? `+${claimed} XP` : "Completed"}
+                <IconCheck /> {status === "guest" ? <Tr>{"Completed on this device"}</Tr> : claimed ? `+${claimed} XP` : <Tr>{"Completed"}</Tr>}
               </span>
             )}
             <button onClick={onSeeAnswers} className={button("secondary", "lg")}>
-              See sample answers
+              <Tr>{"See sample answers"}</Tr>
             </button>
-            <button onClick={() => { setPhase("ready"); setClaimed(null); }} className={button("ghost", "lg")}>
-              Practise again
+            <button
+              onClick={() => {
+                setPhase("ready");
+                setClaimed(null);
+              }}
+              className={button("ghost", "lg")}
+            >
+              <Tr>{"Practise again"}</Tr>
             </button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Exercise } from "@/content/types";
@@ -14,12 +15,22 @@ import { button, card } from "@/components/ui/styles";
 
 type Card =
   | { kind: "exercise"; item?: ReviewItem; ex: Exercise; day: number }
-  | { kind: "vocab"; item: ReviewItem; term: string; meaning: string; example: string };
+  | {
+      kind: "vocab";
+      item: ReviewItem;
+      term: string;
+      meaning: string;
+      example: string;
+    };
 
 type Session = { title: string; source: "review" | "lesson"; cards: Card[] };
 
 async function fetchExercises(body: { ids: string[] } | { day: number }): Promise<(Exercise & { day: number })[]> {
-  const r = await fetch("/api/exercises", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch("/api/exercises", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
   if (!r.ok) throw new Error("Couldn't load practice items.");
   return (await r.json()).exercises;
 }
@@ -27,7 +38,15 @@ async function fetchExercises(body: { ids: string[] } | { day: number }): Promis
 function labExercise(id: string): Exercise | null {
   const c = challengeFromId(id);
   if (!c) return null;
-  return { id, type: "transform", prompt: "Transform the sentence.", source: c.source, instruction: c.instruction, accept: c.accept, explanation: "This came from a Sentence Lab challenge you missed." };
+  return {
+    id,
+    type: "transform",
+    prompt: "Transform the sentence.",
+    source: c.source,
+    instruction: c.instruction,
+    accept: c.accept,
+    explanation: "This came from a Sentence Lab challenge you missed.",
+  };
 }
 
 function shuffle<T>(a: T[]) {
@@ -58,7 +77,14 @@ export function PracticeView() {
     for (const it of list) {
       if (it.kind === "vocab") {
         const v = state.vocab[it.itemId.slice(6)];
-        if (v) cards.push({ kind: "vocab", item: it, term: v.term, meaning: v.meaning, example: v.example });
+        if (v)
+          cards.push({
+            kind: "vocab",
+            item: it,
+            term: v.term,
+            meaning: v.meaning,
+            example: v.example,
+          });
       } else if (it.itemId.startsWith("lab~")) {
         const ex = labExercise(it.itemId);
         if (ex) cards.push({ kind: "exercise", item: it, ex, day: 0 });
@@ -93,8 +119,12 @@ export function PracticeView() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-[2rem] font-bold tracking-[-0.02em]">Practice</h1>
-        <p className="mt-1 text-ink-2">Short sessions that bring back what you&apos;re about to forget. Mistakes come back the same day; things you know come back later.</p>
+        <h1 className="text-[2rem] font-bold tracking-[-0.02em]">
+          <Tr>{"Practice"}</Tr>
+        </h1>
+        <p className="mt-1 text-ink-2">
+          <Tr>{"Short sessions that bring back what you're about to forget. Mistakes come back the same day; things you know come back later."}</Tr>
+        </p>
       </div>
 
       {error && (
@@ -104,40 +134,73 @@ export function PracticeView() {
       )}
 
       <section className={`${card} p-6`}>
-        <h2 className="text-lg font-bold">Today&apos;s review</h2>
+        <h2 className="text-lg font-bold">
+          <Tr>{"Today's review"}</Tr>
+        </h2>
         {due.length ? (
           <>
             <p className="mt-1 text-ink-2">
-              {due.length} item{due.length === 1 ? "" : "s"} ready ({due.filter((d) => d.box <= 1).length} from recent mistakes).
+              {due.length} <Tr>{"item"}</Tr>
+              {due.length === 1 ? "" : "s"} <Tr>{"ready ("}</Tr>
+              {due.filter((d) => d.box <= 1).length} <Tr>{"from recent mistakes)."}</Tr>
             </p>
-            <button type="button" disabled={loading} onClick={() => start(async () => ({ title: "Today's review", source: "review", cards: await toCards(due) }))} className={`${button("primary", "lg")} mt-4`}>
-              {loading ? "Loading…" : "Start review"}
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() =>
+                start(async () => ({
+                  title: "Today's review",
+                  source: "review",
+                  cards: await toCards(due),
+                }))
+              }
+              className={`${button("primary", "lg")} mt-4`}
+            >
+              {loading ? <Tr>{"Loading…"}</Tr> : <Tr>{"Start review"}</Tr>}
             </button>
           </>
         ) : (
           <p className="mt-1 text-ink-2">
-            {items.length === 0
-              ? "Nothing yet. Complete a lesson and your review queue will start filling up."
-              : `You're up to date. Next items are due ${upcoming ? upcoming.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }) : "soon"}.`}
+            {items.length === 0 ? (
+              <Tr>{"Nothing yet. Complete a lesson and your review queue will start filling up."}</Tr>
+            ) : (
+              `You're up to date. Next items are due ${upcoming ? upcoming.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }) : "soon"}.`
+            )}
           </p>
         )}
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <section className={`${card} p-5`}>
-          <h2 className="font-bold">Your mistakes</h2>
-          <p className="mt-1 text-sm text-ink-2">{mistakes.length ? `${mistakes.length} item${mistakes.length === 1 ? "" : "s"} you've missed recently, whether due or not.` : "No recent mistakes to work on."}</p>
+          <h2 className="font-bold">
+            <Tr>{"Your mistakes"}</Tr>
+          </h2>
+          <p className="mt-1 text-sm text-ink-2">
+            {mistakes.length ? (
+              `${mistakes.length} item${mistakes.length === 1 ? "" : "s"} you've missed recently, whether due or not.`
+            ) : (
+              <Tr>{"No recent mistakes to work on."}</Tr>
+            )}
+          </p>
           <button
             type="button"
             disabled={!mistakes.length || loading}
-            onClick={() => start(async () => ({ title: "Your mistakes", source: "review", cards: shuffle(await toCards(mistakes.slice(0, 20))) }))}
+            onClick={() =>
+              start(async () => ({
+                title: "Your mistakes",
+                source: "review",
+                cards: shuffle(await toCards(mistakes.slice(0, 20))),
+              }))
+            }
             className={`${button("secondary")} mt-4`}
           >
-            Practice mistakes
+            <Tr>{"Practice mistakes"}</Tr>
           </button>
         </section>
         <section className={`${card} p-5`}>
-          <h2 className="font-bold">Review a lesson</h2>
+          <h2 className="font-bold">
+            <Tr>{"Review a lesson"}</Tr>
+          </h2>
           {done.length ? (
             <form
               className="mt-2 flex flex-wrap gap-2"
@@ -146,12 +209,24 @@ export function PracticeView() {
                 const day = Number(new FormData(e.currentTarget).get("day"));
                 start(async () => {
                   const ex = await fetchExercises({ day });
-                  return { title: `Day ${day} review`, source: "lesson", cards: shuffle(ex.filter((x) => x.type !== "speak" && x.type !== "translate").map((x) => ({ kind: "exercise" as const, ex: x, day }))).slice(0, 12) };
+                  return {
+                    title: `Day ${day} review`,
+                    source: "lesson",
+                    cards: shuffle(
+                      ex
+                        .filter((x) => x.type !== "speak" && x.type !== "translate")
+                        .map((x) => ({
+                          kind: "exercise" as const,
+                          ex: x,
+                          day,
+                        })),
+                    ).slice(0, 12),
+                  };
                 });
               }}
             >
               <label htmlFor="day" className="sr-only">
-                Lesson
+                <Tr>{"Lesson"}</Tr>
               </label>
               <select id="day" name="day" className="h-11 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3">
                 {done.map((d) => (
@@ -161,11 +236,13 @@ export function PracticeView() {
                 ))}
               </select>
               <button type="submit" disabled={loading} className={button("secondary")}>
-                Practice
+                <Tr>{"Practice"}</Tr>
               </button>
             </form>
           ) : (
-            <p className="mt-1 text-sm text-ink-2">Complete a lesson to practice it again here.</p>
+            <p className="mt-1 text-sm text-ink-2">
+              <Tr>{"Complete a lesson to practice it again here."}</Tr>
+            </p>
           )}
         </section>
       </div>
@@ -173,10 +250,13 @@ export function PracticeView() {
       {items.length > 0 && <BoxSummary items={items} />}
 
       <p className="text-sm text-muted">
-        How it works: each item sits in one of five boxes. A correct answer moves it up a box, so it comes back after 1, 2, 4, 8 and then 16 days. A wrong
-        answer sends it back to box 1, due today.{" "}
+        <Tr>
+          {
+            "How it works: each item sits in one of five boxes. A correct answer moves it up a box, so it comes back after 1, 2, 4, 8 and then 16 days. A wrong answer sends it back to box 1, due today."
+          }
+        </Tr>{" "}
         <Link href="/scenarios" className="font-bold text-ink underline underline-offset-4">
-          Practice conversations
+          <Tr>{"Practice conversations"}</Tr>
         </Link>
       </p>
     </div>
@@ -189,18 +269,29 @@ function BoxSummary({ items }: { items: ReviewItem[] }) {
   return (
     <section className={`${card} p-5`} aria-labelledby="boxes">
       <h2 id="boxes" className="font-bold">
-        Your review boxes
+        <Tr>{"Your review boxes"}</Tr>
       </h2>
       <ol className="mt-4 grid grid-cols-5 items-end gap-2">
         {counts.map((c, k) => (
           <li key={k} className="flex flex-col items-center gap-1.5" title={describeBox(k + 1)}>
             <span className="text-sm font-bold tabular-nums">{c}</span>
-            <span className="w-full rounded-lg bg-ink/80" style={{ height: `${8 + (c / max) * 80}px`, opacity: 0.35 + k * 0.15 }} aria-hidden />
-            <span className="text-center text-xs text-muted">Box {k + 1}</span>
+            <span
+              className="w-full rounded-lg bg-ink/80"
+              style={{
+                height: `${8 + (c / max) * 80}px`,
+                opacity: 0.35 + k * 0.15,
+              }}
+              aria-hidden
+            />
+            <span className="text-center text-xs text-muted">
+              <Tr>{"Box"}</Tr> {k + 1}
+            </span>
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-sm text-muted">Box 1 = still learning · Box 5 = mastered.</p>
+      <p className="mt-3 text-sm text-muted">
+        <Tr>{"Box 1 = still learning · Box 5 = mastered."}</Tr>
+      </p>
     </section>
   );
 }
@@ -238,12 +329,16 @@ function Runner({ session, onExit }: { session: Session; onExit: () => void }) {
     const right = results.filter(Boolean).length;
     return (
       <div className="flex flex-col items-start gap-4">
-        <h1 className="text-[2rem] font-bold tracking-[-0.02em]">{session.title}: done</h1>
+        <h1 className="text-[2rem] font-bold tracking-[-0.02em]">
+          <Tr>{session.title}</Tr>
+          <Tr>{": done"}</Tr>
+        </h1>
         <p className="text-lg text-ink-2">
-          {right} of {results.length} correct. {results.length - right > 0 ? "The ones you missed will come back soon." : "Those items will now come back less often."}
+          {right} <Tr>{"of"}</Tr> {results.length} <Tr>{"correct."}</Tr>{" "}
+          {results.length - right > 0 ? <Tr>{"The ones you missed will come back soon."}</Tr> : <Tr>{"Those items will now come back less often."}</Tr>}
         </p>
         <button type="button" onClick={onExit} className={button("primary", "lg")}>
-          Back to Practice
+          <Tr>{"Back to Practice"}</Tr>
         </button>
       </div>
     );
@@ -253,9 +348,16 @@ function Runner({ session, onExit }: { session: Session; onExit: () => void }) {
     <div className="mx-auto max-w-2xl">
       <div className="mb-6 flex items-center gap-3">
         <button type="button" onClick={onExit} className={button("ghost", "sm")}>
-          End
+          <Tr>{"End"}</Tr>
         </button>
-        <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2" role="progressbar" aria-label="Session progress" aria-valuenow={i} aria-valuemin={0} aria-valuemax={session.cards.length}>
+        <div
+          className="h-2.5 flex-1 overflow-hidden rounded-full bg-surface-2"
+          role="progressbar"
+          aria-label="Session progress"
+          aria-valuenow={i}
+          aria-valuemin={0}
+          aria-valuemax={session.cards.length}
+        >
           <div className="h-full rounded-full bg-ink transition-[width]" style={{ width: `${(i / session.cards.length) * 100}%` }} />
         </div>
         <span className="text-sm tabular-nums text-muted">
@@ -264,8 +366,18 @@ function Runner({ session, onExit }: { session: Session; onExit: () => void }) {
       </div>
       {card.kind === "exercise" ? (
         <>
-          {card.day > 0 && <p className="mb-2 text-sm text-muted">From Day {card.day}</p>}
-          <ExercisePlayer key={`${i}-${card.ex.id}`} exercise={card.ex} speechRate={state.profile.speechRate} onAnswered={(o) => o.graded && record(card, o.correct, o.answer)} onDone={() => setI((x) => x + 1)} />
+          {card.day > 0 && (
+            <p className="mb-2 text-sm text-muted">
+              <Tr>{"From Day"}</Tr> {card.day}
+            </p>
+          )}
+          <ExercisePlayer
+            key={`${i}-${card.ex.id}`}
+            exercise={card.ex}
+            speechRate={state.profile.speechRate}
+            onAnswered={(o) => o.graded && record(card, o.correct, o.answer)}
+            onDone={() => setI((x) => x + 1)}
+          />
         </>
       ) : (
         <VocabCard key={`${i}-${card.term}`} card={card} onGrade={(ok) => (record(card, ok, ok ? "knew" : "didn't know"), setI((x) => x + 1))} />
@@ -279,13 +391,17 @@ function VocabCard({ card, onGrade }: { card: Extract<Card, { kind: "vocab" }>; 
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="text-sm font-bold text-muted">Your words</p>
-        <h2 className="mt-1 text-xl font-bold">Which word or phrase means this?</h2>
+        <p className="text-sm font-bold text-muted">
+          <Tr>{"Your words"}</Tr>
+        </p>
+        <h2 className="mt-1 text-xl font-bold">
+          <Tr>{"Which word or phrase means this?"}</Tr>
+        </h2>
       </div>
       <p className="rounded-2xl bg-surface-2 p-5 text-lg">{card.meaning}</p>
       {!shown ? (
         <button type="button" onClick={() => setShown(true)} className={`${button("primary", "lg")} self-start`} autoFocus>
-          Show answer
+          <Tr>{"Show answer"}</Tr>
         </button>
       ) : (
         <div className="anim-rise flex flex-col gap-4">
@@ -296,13 +412,15 @@ function VocabCard({ card, onGrade }: { card: Extract<Card, { kind: "vocab" }>; 
             </div>
             <SpeakButton text={card.example} />
           </div>
-          <p className="text-sm text-muted">Be honest — it decides when you see this again.</p>
+          <p className="text-sm text-muted">
+            <Tr>{"Be honest — it decides when you see this again."}</Tr>
+          </p>
           <div className="flex gap-2">
             <button type="button" onClick={() => onGrade(false)} className={button("secondary", "lg")}>
-              Not yet
+              <Tr>{"Not yet"}</Tr>
             </button>
             <button type="button" onClick={() => onGrade(true)} className={button("primary", "lg")} autoFocus>
-              I knew it
+              <Tr>{"I knew it"}</Tr>
             </button>
           </div>
         </div>

@@ -1,16 +1,22 @@
+import { Tr } from "@/components/i18n/Tr";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/site/PageIntro";
 import { STAGES, FREE_DAYS } from "@/content/curriculum";
 import { button } from "@/components/ui/styles";
 
-export const metadata: Metadata = { title: "How the 33 days work", description: "Stages, daily lessons, review and what happens if you miss a day." };
+export const metadata: Metadata = {
+  title: "How the 33 days work",
+  description: "Stages, daily lessons, review and what happens if you miss a day.",
+};
 
 export default function JourneyPage() {
   return (
     <>
       <PageIntro title="How the 33-day journey works">
-        <p>One lesson a day, each about 20–30 minutes, in six stages. Every day builds on the ones before it — and you can go at your own pace.</p>
+        <p>
+          <Tr>{"One lesson a day, each about 20–30 minutes, in six stages. Every day builds on the ones before it — and you can go at your own pace."}</Tr>
+        </p>
       </PageIntro>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -19,10 +25,14 @@ export default function JourneyPage() {
             <li key={s.id} className="relative pb-10 last:pb-0">
               <span className="absolute -left-[2.05rem] top-1 size-3.5 rounded-full border-2 border-ink bg-paper sm:-left-[2.55rem]" aria-hidden />
               <p className="text-sm font-bold text-muted">
-                {s.days[0] === s.days[1] ? `Day ${s.days[0]}` : `Days ${s.days[0]}–${s.days[1]}`}
+                <Tr>{s.days[0] === s.days[1] ? `Day ${s.days[0]}` : `Days ${s.days[0]}–${s.days[1]}`}</Tr>
               </p>
-              <h2 className="text-xl font-bold">{s.name}</h2>
-              <p className="mt-1 max-w-xl text-ink-2">{s.summary}</p>
+              <h2 className="text-xl font-bold">
+                <Tr>{s.name}</Tr>
+              </h2>
+              <p className="mt-1 max-w-xl text-ink-2">
+                <Tr>{s.summary}</Tr>
+              </p>
             </li>
           ))}
         </ol>
@@ -30,40 +40,57 @@ export default function JourneyPage() {
 
       <section className="mx-auto mt-20 grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-3">
         <div>
-          <h2 className="text-lg font-bold">Your daily routine</h2>
+          <h2 className="text-lg font-bold">
+            <Tr>{"Your daily routine"}</Tr>
+          </h2>
           <p className="mt-2 text-ink-2">
-            Open Today. If you have reviews due, start there — it takes a few minutes. Then continue to your next lesson. That&apos;s it.
+            <Tr>{"Open Today. If you have reviews due, start there — it takes a few minutes. Then continue to your next lesson. That's it."}</Tr>
           </p>
         </div>
         <div>
-          <h2 className="text-lg font-bold">Missing a day is fine</h2>
+          <h2 className="text-lg font-bold">
+            <Tr>{"Missing a day is fine"}</Tr>
+          </h2>
           <p className="mt-2 text-ink-2">
-            Nothing resets. The course waits for you, and your review queue keeps the right things ready. Streaks are optional — turn them off in
-            settings if they don&apos;t help you.
+            <Tr>
+              {
+                "Nothing resets. The course waits for you, and your review queue keeps the right things ready. Streaks are optional — turn them off in settings if they don't help you."
+              }
+            </Tr>
           </p>
         </div>
         <div>
-          <h2 className="text-lg font-bold">Start where you are</h2>
+          <h2 className="text-lg font-bold">
+            <Tr>{"Start where you are"}</Tr>
+          </h2>
           <p className="mt-2 text-ink-2">
-            A short placement check suggests where to begin. It&apos;s a quick estimate, not an official level test. You can always go back to any
-            day.
+            <Tr>{"A short placement check suggests where to begin. It's a quick estimate, not an official level test. You can always go back to any day."}</Tr>
           </p>
         </div>
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <div className="rounded-[var(--radius-card)] border border-line bg-surface p-6 sm:p-8">
-          <h2 className="text-xl font-bold">Free and premium</h2>
+          <h2 className="text-xl font-bold">
+            <Tr>{"Free and premium"}</Tr>
+          </h2>
           <p className="mt-2 max-w-2xl text-ink-2">
-            Days 1–{FREE_DAYS} — the five core frames and the first linking structures — are free, along with the Sentence Lab, review and your word collection. Premium unlocks
-            Days {FREE_DAYS + 1}–33 and extra real-life scenarios.
+            <Tr>{"Days 1–"}</Tr>
+            <Tr>{FREE_DAYS}</Tr>{" "}
+            <Tr>
+              {
+                "— the five core frames and the first linking structures — are free, along with the Sentence Lab, review and your word collection. Premium unlocks Days"
+              }
+            </Tr>{" "}
+            {FREE_DAYS + 1}
+            <Tr>{"–33 and extra real-life scenarios."}</Tr>
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/learn/1" className={button("primary")}>
-              Start Day 1
+              <Tr>{"Start Day 1"}</Tr>
             </Link>
             <Link href="/pricing" className={button("secondary")}>
-              See pricing
+              <Tr>{"See pricing"}</Tr>
             </Link>
           </div>
         </div>

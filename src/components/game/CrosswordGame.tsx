@@ -1,4 +1,5 @@
 "use client";
+import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DIFFICULTY, entryCells, generatePuzzle, puzzleId, type Difficulty, type Entry, type Puzzle } from "@/lib/game/crossword";
@@ -12,7 +13,11 @@ import { IconCheck } from "@/components/app/icons";
 type Sel = { row: number; col: number; dir: "across" | "down" };
 
 const LEVELS: Difficulty[] = ["easy", "medium", "hard"];
-const TONE: Record<Difficulty, string> = { easy: "frame-existence", medium: "frame-states", hard: "frame-modals" };
+const TONE: Record<Difficulty, string> = {
+  easy: "frame-existence",
+  medium: "frame-states",
+  hard: "frame-modals",
+};
 
 export function CrosswordGame() {
   const gp = useGameProgress();
@@ -46,8 +51,12 @@ export function CrosswordGame() {
       <main className="mx-auto max-w-5xl px-4 pb-16 pt-8">
         <div className="text-center">
           <MiniGrid />
-          <h1 className="mt-4 text-[2.25rem] font-black leading-tight tracking-[-0.02em]">Word Crossword</h1>
-          <p className="mx-auto mt-2 max-w-md text-ink-2">Read the clue — a definition, a synonym or a sentence with a gap — and find the English word. Solve the whole grid to win.</p>
+          <h1 className="mt-4 text-[2.25rem] font-black leading-tight tracking-[-0.02em]">
+            <Tr>{"Word Crossword"}</Tr>
+          </h1>
+          <p className="mx-auto mt-2 max-w-md text-ink-2">
+            <Tr>{"Read the clue — a definition, a synonym or a sentence with a gap — and find the English word. Solve the whole grid to win."}</Tr>
+          </p>
         </div>
         <ul className="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-3">
           {LEVELS.map((d) => {
@@ -56,15 +65,31 @@ export function CrosswordGame() {
             const solved = [...gp.crosswordSolved].filter((x) => x.startsWith(`${d}-`)).length;
             return (
               <li key={d} className={TONE[d]}>
-                <button onClick={() => setActive(puzzleId(d, n))} className="group flex h-full w-full flex-col rounded-[1.5rem] border border-line bg-surface p-5 text-left shadow-lift transition-transform hover:-translate-y-1">
-                  <span className="bg-f-tint text-f inline-flex self-start rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide">{cfg.label}</span>
-                  <span className="mt-3 text-[1.35rem] font-bold leading-tight">Puzzle #{n}</span>
-                  <span className="text-sm text-muted">{cfg.blurb}</span>
-                  <span className="mt-4 flex items-center justify-between text-sm">
-                    <span className="font-bold text-f-possession">up to {cfg.xp + 20} XP</span>
-                    <span className="text-muted">{solved} solved</span>
+                <button
+                  onClick={() => setActive(puzzleId(d, n))}
+                  className="group flex h-full w-full flex-col rounded-[1.5rem] border border-line bg-surface p-5 text-left shadow-lift transition-transform hover:-translate-y-1"
+                >
+                  <span className="bg-f-tint text-f inline-flex self-start rounded-full px-3 py-1 text-xs font-black uppercase tracking-wide">
+                    <Tr>{cfg.label}</Tr>
                   </span>
-                  <span className="bg-f mt-4 rounded-full py-2.5 text-center font-bold text-white transition group-hover:brightness-110 dark:text-paper">Play</span>
+                  <span className="mt-3 text-[1.35rem] font-bold leading-tight">
+                    <Tr>{"Puzzle #"}</Tr>
+                    <Tr>{n}</Tr>
+                  </span>
+                  <span className="text-sm text-muted">
+                    <Tr>{cfg.blurb}</Tr>
+                  </span>
+                  <span className="mt-4 flex items-center justify-between text-sm">
+                    <span className="font-bold text-f-possession">
+                      <Tr>{"up to"}</Tr> {cfg.xp + 20} <Tr>{"XP"}</Tr>
+                    </span>
+                    <span className="text-muted">
+                      <Tr>{solved}</Tr> <Tr>{"solved"}</Tr>
+                    </span>
+                  </span>
+                  <span className="bg-f mt-4 rounded-full py-2.5 text-center font-bold text-white transition group-hover:brightness-110 dark:text-paper">
+                    <Tr>{"Play"}</Tr>
+                  </span>
                 </button>
               </li>
             );
@@ -83,8 +108,12 @@ export function CrosswordGame() {
 function Rule({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-2xl bg-surface/70 p-4">
-      <p className="font-bold text-ink">{title}</p>
-      <p>{body}</p>
+      <p className="font-bold text-ink">
+        <Tr>{title}</Tr>
+      </p>
+      <p>
+        <Tr>{body}</Tr>
+      </p>
     </div>
   );
 }
@@ -95,7 +124,10 @@ function MiniGrid() {
     <div aria-hidden className="mx-auto inline-grid grid-cols-5 gap-1 rotate-[-4deg]">
       {pattern.flatMap((row, r) =>
         row.split("").map((ch, c) => (
-          <span key={`${r}-${c}`} className={`grid size-8 place-items-center rounded-md text-sm font-black ${ch === "·" ? "" : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--line-strong)]"}`}>
+          <span
+            key={`${r}-${c}`}
+            className={`grid size-8 place-items-center rounded-md text-sm font-black ${ch === "·" ? "" : "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--line-strong)]"}`}
+          >
             {ch === "·" ? "" : ch}
           </span>
         )),
@@ -111,11 +143,20 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
   const [letters, setLetters] = useState<string[][]>(() => puzzle.grid.map((r) => r.map(() => "")));
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [wrong, setWrong] = useState<Set<string>>(new Set());
-  const [sel, setSel] = useState<Sel>(() => ({ row: puzzle.entries[0].row, col: puzzle.entries[0].col, dir: puzzle.entries[0].dir }));
+  const [sel, setSel] = useState<Sel>(() => ({
+    row: puzzle.entries[0].row,
+    col: puzzle.entries[0].col,
+    dir: puzzle.entries[0].dir,
+  }));
   const [hints, setHints] = useState(0);
   const [started, setStarted] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
-  const [finished, setFinished] = useState<{ seconds: number; xp: number | null; stars: number; message?: string } | null>(null);
+  const [finished, setFinished] = useState<{
+    seconds: number;
+    xp: number | null;
+    stars: number;
+    message?: string;
+  } | null>(null);
   const [popped, setPopped] = useState<Set<string>>(new Set());
   const cfg = DIFFICULTY[puzzle.difficulty];
 
@@ -168,13 +209,28 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
   useEffect(() => {
     if (finished || solvedEntries.size !== puzzle.entries.length) return;
     const seconds = Math.max(1, Math.floor((Date.now() - (started ?? Date.now())) / 1000));
-    const answers = Object.fromEntries(puzzle.entries.map((e) => [`${e.num}-${e.dir}`, entryCells(e).map(([r, c]) => letters[r][c]).join("")]));
+    const answers = Object.fromEntries(
+      puzzle.entries.map((e) => [
+        `${e.num}-${e.dir}`,
+        entryCells(e)
+          .map(([r, c]) => letters[r][c])
+          .join(""),
+      ]),
+    );
     const stars = 1 + (hints === 0 ? 1 : 0) + (seconds <= cfg.parSeconds ? 1 : 0);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- finishing is a one-time transition when the grid becomes complete
     setFinished({ seconds, xp: null, stars });
     void claim({ type: "crossword", puzzleId: puzzle.id, answers, hints, seconds }, { won: true, stars }).then((r) => {
       const xp = r ? r.granted.filter((g) => g.kind === "crossword").reduce((n, g) => n + g.xp, 0) : 0;
-      setFinished((f) => (f ? { ...f, xp, message: r ? r.message : "Your XP wasn't saved — check your connection and that you're signed in." } : f));
+      setFinished((f) =>
+        f
+          ? {
+              ...f,
+              xp,
+              message: r ? r.message : "Your XP wasn't saved — check your connection and that you're signed in.",
+            }
+          : f,
+      );
     });
   }, [solvedEntries, puzzle, letters, finished, started, hints, cfg.parSeconds, claim]);
 
@@ -239,7 +295,12 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
     const list = cellEntries.get(`${r},${c}`) ?? [];
     if (!list.length) return;
     if (r === sel.row && c === sel.col && list.length > 1) setSel({ row: r, col: c, dir: sel.dir === "across" ? "down" : "across" });
-    else setSel({ row: r, col: c, dir: list.some((e) => e.dir === sel.dir) ? sel.dir : list[0].dir });
+    else
+      setSel({
+        row: r,
+        col: c,
+        dir: list.some((e) => e.dir === sel.dir) ? sel.dir : list[0].dir,
+      });
     focusInput();
   };
 
@@ -260,7 +321,9 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
   };
 
   const checkWord = () => {
-    const bad = entryCells(current).filter(([r, c]) => letters[r][c] && letters[r][c] !== puzzle.grid[r][c]).map(([r, c]) => `${r},${c}`);
+    const bad = entryCells(current)
+      .filter(([r, c]) => letters[r][c] && letters[r][c] !== puzzle.grid[r][c])
+      .map(([r, c]) => `${r},${c}`);
     setWrong(new Set(bad));
     if (bad.length) setTimeout(() => setWrong(new Set()), 1600);
   };
@@ -278,7 +341,12 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
       gotoEntry(e.shiftKey ? -1 : 1);
     } else if (e.key.startsWith("Arrow")) {
       e.preventDefault();
-      const d = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[e.key]!;
+      const d = {
+        ArrowRight: [0, 1],
+        ArrowLeft: [0, -1],
+        ArrowDown: [1, 0],
+        ArrowUp: [-1, 0],
+      }[e.key]!;
       const dir = d[1] !== 0 ? "across" : "down";
       if (dir !== sel.dir && (cellEntries.get(`${sel.row},${sel.col}`) ?? []).some((x) => x.dir === dir)) {
         setSel({ ...sel, dir });
@@ -289,7 +357,11 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
       while (r >= 0 && c >= 0 && r < puzzle.height && c < puzzle.width) {
         if (puzzle.grid[r][c]) {
           const list = cellEntries.get(`${r},${c}`)!;
-          setSel({ row: r, col: c, dir: list.some((x) => x.dir === dir) ? dir : list[0].dir });
+          setSel({
+            row: r,
+            col: c,
+            dir: list.some((x) => x.dir === dir) ? dir : list[0].dir,
+          });
           return;
         }
         r += d[0];
@@ -324,7 +396,10 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
         title={`${cfg.label} · Puzzle #${puzzle.number}`}
         onBack={onExit}
         right={
-          <span className={`rounded-full px-2.5 py-1 text-sm font-bold tabular-nums shadow-[inset_0_0_0_1px_var(--line)] ${elapsed > cfg.parSeconds ? "bg-surface text-muted" : "bg-f-tint text-f"}`} aria-label="Time">
+          <span
+            className={`rounded-full px-2.5 py-1 text-sm font-bold tabular-nums shadow-[inset_0_0_0_1px_var(--line)] ${elapsed > cfg.parSeconds ? "bg-surface text-muted" : "bg-f-tint text-f"}`}
+            aria-label="Time"
+          >
             ⏱ {mm(elapsed)}
           </span>
         }
@@ -333,11 +408,18 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
         <div className="flex flex-col items-center">
           <div className="mb-3 flex w-full max-w-xl items-center justify-between text-sm text-muted">
             <span>
-              {solvedEntries.size} / {puzzle.entries.length} words
+              <Tr>{solvedEntries.size}</Tr> / <Tr>{puzzle.entries.length}</Tr> <Tr>{"words"}</Tr>
             </span>
-            <span>Par {mm(cfg.parSeconds)}</span>
+            <span>
+              <Tr>{"Par"}</Tr> {mm(cfg.parSeconds)}
+            </span>
           </div>
-          <div role="grid" aria-label="Crossword grid" className="inline-grid touch-manipulation select-none gap-[3px]" style={{ gridTemplateColumns: `repeat(${puzzle.width}, ${cell})` }}>
+          <div
+            role="grid"
+            aria-label="Crossword grid"
+            className="inline-grid touch-manipulation select-none gap-[3px]"
+            style={{ gridTemplateColumns: `repeat(${puzzle.width}, ${cell})` }}
+          >
             {puzzle.grid.flatMap((row, r) =>
               row.map((sol, c) => {
                 const k = `${r},${c}`;
@@ -352,9 +434,21 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
                     aria-label={`Row ${r + 1}, column ${c + 1}${letters[r][c] ? `, ${letters[r][c]}` : ", empty"}`}
                     onClick={() => clickCell(r, c)}
                     className={`relative grid place-items-center rounded-[6px] font-black uppercase transition-colors ${
-                      wrong.has(k) ? "anim-wiggle bg-bad text-white" : isSel ? "bg-f text-white dark:text-paper" : done ? "bg-good/15 text-good" : inWord ? "bg-f-tint text-ink" : "bg-surface text-ink"
+                      wrong.has(k)
+                        ? "anim-wiggle bg-bad text-white"
+                        : isSel
+                          ? "bg-f text-white dark:text-paper"
+                          : done
+                            ? "bg-good/15 text-good"
+                            : inWord
+                              ? "bg-f-tint text-ink"
+                              : "bg-surface text-ink"
                     } ${popped.has(k) ? "anim-cell-pop" : ""} shadow-[inset_0_0_0_1.5px_var(--line-strong)]`}
-                    style={{ width: cell, height: cell, fontSize: `calc(${cell} * 0.5)` }}
+                    style={{
+                      width: cell,
+                      height: cell,
+                      fontSize: `calc(${cell} * 0.5)`,
+                    }}
                   >
                     {numbers.has(k) && <span className="absolute left-[3px] top-[1px] text-[0.55rem] font-bold leading-none opacity-70">{numbers.get(k)}</span>}
                     {letters[r][c]}
@@ -373,10 +467,12 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
               </button>
               <button onClick={focusInput} className="min-w-0 flex-1 px-1 py-1 text-left">
                 <span className="text-f text-xs font-black uppercase tracking-wide">
-                  {current.num} {current.dir} · {current.answer.length} letters ·{" "}
-                  {current.clueType === "example" ? "fill the gap" : current.clueType}
+                  <Tr>{current.num}</Tr> <Tr>{current.dir}</Tr> · <Tr>{current.answer.length}</Tr> <Tr>{"letters ·"}</Tr>{" "}
+                  {current.clueType === "example" ? <Tr>{"fill the gap"}</Tr> : current.clueType}
                 </span>
-                <span className="block font-bold leading-snug">{current.clue}</span>
+                <span className="block font-bold leading-snug">
+                  <Tr>{current.clue}</Tr>
+                </span>
               </button>
               <button onClick={() => gotoEntry(1)} aria-label="Next clue" className="w-9 shrink-0 rounded-xl text-lg text-muted hover:bg-surface-2">
                 ›
@@ -384,10 +480,10 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
             </div>
             <div className="mt-2 flex gap-2">
               <button onClick={checkWord} className={`${button("secondary", "sm")} flex-1`}>
-                Check word
+                <Tr>{"Check word"}</Tr>
               </button>
               <button onClick={revealLetter} className={`${button("secondary", "sm")} flex-1`}>
-                Reveal letter (−5 XP)
+                <Tr>{"Reveal letter (−5 XP)"}</Tr>
               </button>
             </div>
             <Keyboard onKey={type} onBack={erase} />
@@ -398,7 +494,9 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
         <aside className="hidden lg:block">
           {(["across", "down"] as const).map((dir) => (
             <section key={dir} className="mb-5">
-              <h2 className="mb-2 text-sm font-black uppercase tracking-wide text-muted">{dir}</h2>
+              <h2 className="mb-2 text-sm font-black uppercase tracking-wide text-muted">
+                <Tr>{dir}</Tr>
+              </h2>
               <ul className="flex flex-col gap-1">
                 {puzzle.entries
                   .filter((e) => e.dir === dir)
@@ -414,8 +512,12 @@ function Board({ puzzle, onExit, onNext }: { puzzle: Puzzle; onExit: () => void;
                           }}
                           className={`flex w-full gap-2 rounded-xl px-3 py-2 text-left text-sm ${on ? "bg-f-tint" : "hover:bg-surface"} ${ok ? "text-muted line-through" : ""}`}
                         >
-                          <span className="text-f w-5 shrink-0 font-black">{e.num}</span>
-                          <span>{e.clue}</span>
+                          <span className="text-f w-5 shrink-0 font-black">
+                            <Tr>{e.num}</Tr>
+                          </span>
+                          <span>
+                            <Tr>{e.clue}</Tr>
+                          </span>
                         </button>
                       </li>
                     );
@@ -437,8 +539,12 @@ function Keyboard({ onKey, onBack }: { onKey: (c: string) => void; onBack: () =>
       {ROWS.map((row, i) => (
         <div key={row} className="flex justify-center gap-1">
           {row.split("").map((ch) => (
-            <button key={ch} onClick={() => onKey(ch)} className="h-11 flex-1 max-w-10 rounded-lg bg-surface text-base font-bold uppercase shadow-[inset_0_-2px_0_var(--line-strong),inset_0_0_0_1px_var(--line)] active:translate-y-px active:bg-surface-2">
-              {ch}
+            <button
+              key={ch}
+              onClick={() => onKey(ch)}
+              className="h-11 flex-1 max-w-10 rounded-lg bg-surface text-base font-bold uppercase shadow-[inset_0_-2px_0_var(--line-strong),inset_0_0_0_1px_var(--line)] active:translate-y-px active:bg-surface-2"
+            >
+              <Tr>{ch}</Tr>
             </button>
           ))}
           {i === 2 && (
@@ -452,7 +558,26 @@ function Keyboard({ onKey, onBack }: { onKey: (c: string) => void; onBack: () =>
   );
 }
 
-function Results({ puzzle, finished, hints, guest, onNext, onExit }: { puzzle: Puzzle; finished: { seconds: number; xp: number | null; stars: number; message?: string }; hints: number; guest: boolean; onNext: () => void; onExit: () => void }) {
+function Results({
+  puzzle,
+  finished,
+  hints,
+  guest,
+  onNext,
+  onExit,
+}: {
+  puzzle: Puzzle;
+  finished: {
+    seconds: number;
+    xp: number | null;
+    stars: number;
+    message?: string;
+  };
+  hints: number;
+  guest: boolean;
+  onNext: () => void;
+  onExit: () => void;
+}) {
   const mm = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   return (
     <div className={TONE[puzzle.difficulty]}>
@@ -467,31 +592,43 @@ function Results({ puzzle, finished, hints, guest, onNext, onExit }: { puzzle: P
               </span>
             ))}
           </div>
-          <h1 className="mt-3 text-[2rem] font-black leading-tight">Brilliant!</h1>
+          <h1 className="mt-3 text-[2rem] font-black leading-tight">
+            <Tr>{"Brilliant!"}</Tr>
+          </h1>
           <p className="text-ink-2">
-            {DIFFICULTY[puzzle.difficulty].label} puzzle #{puzzle.number} solved in {mm(finished.seconds)} with {hints} {hints === 1 ? "hint" : "hints"}.
+            <Tr>{DIFFICULTY[puzzle.difficulty].label}</Tr> <Tr>{"puzzle #"}</Tr>
+            <Tr>{puzzle.number}</Tr> <Tr>{"solved in"}</Tr> {mm(finished.seconds)} <Tr>{"with"}</Tr> <Tr>{hints}</Tr>{" "}
+            {hints === 1 ? <Tr>{"hint"}</Tr> : <Tr>{"hints"}</Tr>}.
           </p>
           <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-surface-2 px-4 py-2 font-black">
-            <span className="xp-coin grid size-7 place-items-center rounded-full text-[0.6rem] text-[#5b3a00]">XP</span>
-            {guest ? "Sign in to earn XP" : finished.xp === null ? "Saving…" : `+${finished.xp} XP`}
+            <span className="xp-coin grid size-7 place-items-center rounded-full text-[0.6rem] text-[#5b3a00]">
+              <Tr>{"XP"}</Tr>
+            </span>
+            {guest ? <Tr>{"Sign in to earn XP"}</Tr> : finished.xp === null ? <Tr>{"Saving…"}</Tr> : `+${finished.xp} XP`}
           </div>
-          {finished.message && <p className="mt-3 text-sm text-muted">{finished.message}</p>}
+          {finished.message && (
+            <p className="mt-3 text-sm text-muted">
+              <Tr>{finished.message}</Tr>
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             <button onClick={onNext} className={button("frame", "lg")}>
-              Next puzzle
+              <Tr>{"Next puzzle"}</Tr>
             </button>
             <button onClick={onExit} className={button("secondary", "lg")}>
-              Change level
+              <Tr>{"Change level"}</Tr>
             </button>
           </div>
           {guest && (
             <Link href="/signup" className="mt-4 inline-block text-sm font-bold underline underline-offset-4">
-              Create a free account to keep your XP
+              <Tr>{"Create a free account to keep your XP"}</Tr>
             </Link>
           )}
         </section>
         <section className="mt-6">
-          <h2 className="mb-3 font-bold">Words in this puzzle</h2>
+          <h2 className="mb-3 font-bold">
+            <Tr>{"Words in this puzzle"}</Tr>
+          </h2>
           <ul className="flex flex-col gap-2">
             {puzzle.entries.map((e) => (
               <li key={`${e.num}-${e.dir}`} className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-3">
@@ -499,8 +636,12 @@ function Results({ puzzle, finished, hints, guest, onNext, onExit }: { puzzle: P
                   <IconCheck />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-black uppercase tracking-wide">{e.answer}</p>
-                  <p className="specimen text-ink-2">{e.example}</p>
+                  <p className="font-black uppercase tracking-wide">
+                    <Tr>{e.answer}</Tr>
+                  </p>
+                  <p className="specimen text-ink-2">
+                    <Tr>{e.example}</Tr>
+                  </p>
                 </div>
                 <SpeakButton text={e.example} />
               </li>
