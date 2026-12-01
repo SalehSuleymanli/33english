@@ -4,6 +4,7 @@ import { getAdminSupabase, getServerSupabase } from "@/lib/supabase/server";
 import { createPayment, epointConfigured } from "@/lib/payments/epoint";
 import { quote } from "@/lib/payments/plans";
 import { isPaymentsConfigured } from "@/lib/env";
+import { allow } from "@/lib/rate-limit";
 
 const Body = z.object({ plan: z.enum(["monthly", "annual"]), useOrion: z.boolean().default(false), lang: z.enum(["az", "en", "ru"]).default("az") });
 
@@ -18,6 +19,7 @@ export async function POST(req: NextRequest) {
   const { data } = await sb.auth.getUser();
   const user = data.user;
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  if (!(await allow(admin, `pay:${user.id}`, 3600, 10))) return NextResponse.json({ error: "Too many payment attempts. Try again in an hour." }, { status: 429 });
   const { plan, useOrion, lang } = parsed.data;
 
   // Orion available = ledger balance minus points held by unpaid orders from the last hour
