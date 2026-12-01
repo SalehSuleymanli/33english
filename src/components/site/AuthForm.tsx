@@ -51,6 +51,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
       } else if (mode === "signup") {
         const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirect, data: { display_name: name, lang: langOf(state.profile.nativeLanguage) } } });
         if (error) throw error;
+        // Supabase answers an existing address with a user that has no identities (and sends no email)
+        if (data.user && !data.session && (data.user.identities?.length ?? 0) === 0) {
+          setError("exists");
+          return;
+        }
         track("signup");
         if (data.session) router.push("/today");
         else setSent(`Check ${email} to confirm your account. Then sign in.`);
@@ -106,10 +111,26 @@ export function AuthForm({ mode }: { mode: Mode }) {
           {mode === "signup" && <span className="mt-1 block text-xs text-muted">At least 8 characters.</span>}
         </label>
       )}
-      {error && (
-        <p role="alert" className="text-sm text-bad">
-          {error}
-        </p>
+      {error === "exists" ? (
+        <div role="alert" className="rounded-xl bg-surface-2 p-4 text-sm">
+          <p className="font-bold">This email already has an account.</p>
+          <p className="mt-1 text-ink-2">
+            <Link href="/login" className="font-bold text-accent underline">
+              Sign in
+            </Link>{" "}
+            or{" "}
+            <Link href="/forgot-password" className="font-bold text-accent underline">
+              reset your password
+            </Link>
+            .
+          </p>
+        </div>
+      ) : (
+        error && (
+          <p role="alert" className="text-sm text-bad">
+            {error}
+          </p>
+        )
       )}
       <button type="submit" disabled={busy} className={button("primary", "lg")}>
         {busy ? "Please wait…" : useLink ? "Email me a sign-in link" : mode === "signup" ? "Create account" : "Sign in"}
