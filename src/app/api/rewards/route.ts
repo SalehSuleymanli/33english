@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { allow } from "@/lib/rate-limit";
 import { getAdminSupabase } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/entitlements";
 import { validLocalDate } from "@/lib/game/rewards";
@@ -36,6 +37,7 @@ export async function POST(req: NextRequest) {
   if (!date) return fail("Your device date looks wrong", 400);
   const viewer = await getViewer();
   if (!viewer.userId) return fail("Sign in to earn XP", 401);
+  if (!(await allow(admin, `rewards:${viewer.userId}`, 3600, 600))) return fail("Too many requests — take a short break", 429);
   try {
     const result = await processClaim(admin, viewer.userId, viewer.premium, parsed.data, date);
     return NextResponse.json(result, { headers: NO_STORE });

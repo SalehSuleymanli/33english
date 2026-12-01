@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getAdminSupabase } from "@/lib/supabase/server";
+import { allow, clientKey } from "@/lib/rate-limit";
 import { FUNNEL_EVENTS } from "@/lib/analytics/events";
 
 const Body = z.object({
@@ -15,6 +16,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) return new NextResponse(null, { status: 204 });
   const admin = getAdminSupabase();
   if (!admin) return new NextResponse(null, { status: 204 });
+  if (!(await allow(admin, `track:${clientKey(req)}`, 3600, 300))) return new NextResponse(null, { status: 204 });
   const { event, day, id } = parsed.data;
   const { error } = await admin.from("funnel_events").upsert({ anon_id: id, event, day }, { onConflict: "anon_id,event,day", ignoreDuplicates: true });
   if (error && !/does not exist|schema cache/i.test(error.message)) console.error("[track]", error.message);
