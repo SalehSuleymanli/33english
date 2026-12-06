@@ -64,7 +64,7 @@ const day08: Lesson = {
       { label: "Noun", role: "subject", options: ["The restaurant", "Restaurant", "The restaurant it"], answer: 0, why: "The thing we describe." },
       { label: "Relative pronoun (thing)", role: "connector", options: ["who", "that", "whose"], answer: 1, why: "Thing → **that** (or which). Here it could also be left out." },
       { label: "Clause", role: "verb", options: ["we tried last night", "we tried it last night", "tried we last night"], answer: 0, why: "No extra **it** — that replaces it." },
-      { label: "Main verb + rest", role: "be", options: ["was amazing.", "it was amazing.", "amazing."], answer: 0, why: "The main frame continues: **was amazing**." },
+      { label: "Main verb + rest", role: "be", options: ["was amazing.", "it was amazing.", "amazing."], answer: 0, why: "The main structure continues: **was amazing**." },
     ],
     result: "The restaurant that we tried last night was amazing.",
   },

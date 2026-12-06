@@ -55,7 +55,7 @@ const day09: Lesson = {
     goal: "Build: The bus isn't as fast as the train.",
     steps: [
       { label: "Subject", role: "subject", options: ["The bus", "Bus", "The bus it"], answer: 0, why: "One subject with **the**." },
-      { label: "Be + not", role: "be", options: ["isn't", "doesn't", "not"], answer: 0, why: "Frame 2 negative → **isn't**." },
+      { label: "Be + not", role: "be", options: ["isn't", "doesn't", "not"], answer: 0, why: "Structure 2 negative → **isn't**." },
       { label: "As … as", role: "complement", options: ["as fast as", "as faster as", "so fast than"], answer: 0, why: "**as** + base adjective + **as**." },
       { label: "Other thing", role: "object", options: ["the train.", "train.", "than the train."], answer: 0, why: "The other thing after as." },
     ],

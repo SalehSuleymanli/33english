@@ -25,7 +25,7 @@ const TITLES: [number, string][] = [
   [1, "Newcomer"],
   [3, "Explorer"],
   [5, "Sentence Builder"],
-  [8, "Frame Keeper"],
+  [8, "Structure Keeper"],
   [12, "Storyteller"],
   [16, "Conversationalist"],
   [20, "Wordsmith"],

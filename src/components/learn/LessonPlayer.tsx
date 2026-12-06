@@ -37,7 +37,7 @@ type Step =
 const STEP_TITLE: Record<Step["kind"], string> = {
   intro: "Today",
   teach: "Full explanation",
-  learn: "The frame",
+  learn: "The structure",
   examples: "Examples",
   forms: "Positive, negative, question",
   mistakes: "Common mistakes",

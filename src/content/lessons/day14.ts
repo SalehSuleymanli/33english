@@ -11,7 +11,7 @@ const day14: Lesson = {
   minutes: 25,
   explanation: [
     "In an active sentence, the subject **does** the action: Someone stole my bike. In a passive sentence, the subject **receives** the action: My bike **was stolen**.",
-    "**Frame 6: passive** = thing + **be** + **past participle (V3)**. The tense lives in be: is built, was built, will be built.",
+    "**Structure 6: passive** = thing + **be** + **past participle (V3)**. The tense lives in be: is built, was built, will be built.",
     "Use the passive when the doer is unknown, obvious or not important — or when the thing is your topic: The bridge **was built** in 1890.",
     "Add **by** + doer only when it's important: This song **was written by** my grandfather. Phrases like 'by me' or 'by someone' are usually unnatural.",
     "Past participles: regular verbs = **-ed** (cleaned, opened). Irregular ones must be learned: build → **built**, make → **made**, write → **written**, speak → **spoken**, steal → **stolen**.",
@@ -47,7 +47,7 @@ const day14: Lesson = {
   examples: [
     { en: "My bike was stolen last night.", note: "We don't know who did it → passive." },
     { en: "These phones are made in Korea.", note: "Present passive for facts about products." },
-    { en: "The museum is closed on Mondays.", note: "Closed here works like an adjective (Frame 2) — and that's fine." },
+    { en: "The museum is closed on Mondays.", note: "Closed here works like an adjective (Structure 2) — and that's fine." },
     { en: "The report will be sent tomorrow.", note: "Future passive: **will be** + V3." },
     { en: "Were you invited to the wedding?", note: "Question: **Were** + subject + V3?" },
     { en: "The window wasn't broken by the children — it was the wind.", note: "**By** + doer when the doer matters." },

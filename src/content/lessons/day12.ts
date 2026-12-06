@@ -41,12 +41,12 @@ const day12: Lesson = {
     { en: "Who lives in that house?", note: "Who is the subject → **no does**, verb with -s." },
     { en: "What happened to your arm?", note: "What is the subject → **happened**, no did." },
     { en: "Who did you meet at the party?", note: "You met someone → object question → **did**." },
-    { en: "How long have you been here?", note: "Question words work with any frame (here: perfect, Day 11)." },
+    { en: "How long have you been here?", note: "Question words work with any structure (here: perfect, Day 11)." },
     { en: "Which bus goes to the airport?", note: "Which bus = subject → no does." },
   ],
   forms: [
     { label: "Object vs subject question", positive: "Ali called Sara.", negative: "Who did Ali call? (→ Sara)", question: "Who called Sara? (→ Ali)" },
-    { label: "Frame 2 / modal questions", positive: "She is at work. / He can help.", negative: "Where is she? / Who can help?", question: "Why is she at work? / How can he help?" },
+    { label: "Structure 2 / modal questions", positive: "She is at work. / He can help.", negative: "Where is she? / Who can help?", question: "Why is she at work? / How can he help?" },
   ],
   mistakes: [
     { wrong: "Where you live?", right: "Where do you live?", why: "Action verbs need **do / does / did** after the question word." },

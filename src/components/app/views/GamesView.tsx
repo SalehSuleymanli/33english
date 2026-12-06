@@ -145,7 +145,7 @@ export function GamesView() {
 
       <Link
         href="/play/crossword"
-        className="frame-existence group relative block overflow-hidden rounded-[1.75rem] border border-line bg-surface p-6 shadow-lift transition-transform hover:-translate-y-1 sm:p-8"
+        className="structure-existence group relative block overflow-hidden rounded-[1.75rem] border border-line bg-surface p-6 shadow-lift transition-transform hover:-translate-y-1 sm:p-8"
       >
         <div aria-hidden className="absolute -right-6 -top-6 grid rotate-12 grid-cols-5 gap-1.5 opacity-90">
           {"WORDSCLUESPLAY·GRIDS".split("").map((ch, i) => (

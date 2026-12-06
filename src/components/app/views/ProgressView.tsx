@@ -123,7 +123,7 @@ export function ProgressView() {
         <>
           <section aria-labelledby="frames" className={`${card} p-5 sm:p-6`}>
             <h2 id="frames" className="font-bold">
-              <Tr>{"By frame"}</Tr>
+              <Tr>{"By structure"}</Tr>
             </h2>
             <div className="mt-4 flex flex-col gap-3">
               {FRAMES.map((f) => (
@@ -182,7 +182,7 @@ export function ProgressView() {
             </section>
           </div>
 
-          <section aria-labelledby="skills" className={`${card} frame-none p-5 sm:p-6`}>
+          <section aria-labelledby="skills" className={`${card} structure-none p-5 sm:p-6`}>
             <h2 id="skills" className="font-bold">
               <Tr>{"By skill"}</Tr>
             </h2>

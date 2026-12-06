@@ -62,7 +62,7 @@ const day07: Lesson = {
   guided: {
     goal: "Build: This is the best phone I've ever had.",
     steps: [
-      { label: "Subject + be", role: "subject", options: ["This is", "This", "It has"], answer: 0, why: "Frame 2: subject + **be**." },
+      { label: "Subject + be", role: "subject", options: ["This is", "This", "It has"], answer: 0, why: "Structure 2: subject + **be**." },
       { label: "Superlative of good", role: "complement", options: ["the goodest", "the best", "the most good"], answer: 1, why: "good → better → **the best**." },
       { label: "Noun", role: "object", options: ["phone", "phones", "a phone"], answer: 0, why: "the best + singular noun." },
       { label: "Experience clause", role: "other", options: ["I've ever had.", "I ever had.", "I've had ever."], answer: 0, why: "Superlative + **I've ever** + V3." },

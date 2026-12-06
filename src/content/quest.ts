@@ -28,9 +28,13 @@ export const HEROES: Hero[] = [
   { id: "bear", name: "Bruno", species: "Bear", hp: 125, atk: 24, potions: 1, shields: 1, perk: "Big, brave and balanced — the champion.", unlock: "Beat the Clockwork Gnarl (World 2 boss) and reach level 8.", color: "#a0673f" },
 ];
 
-export type EnemyArt = "slime" | "sprout" | "king" | "twig" | "moth" | "gnarl" | "golem" | "yeti" | "drake" | "ghost" | "knight" | "muddle";
+export type EnemyArt = "slime" | "sprout" | "king" | "twig" | "moth" | "gnarl" | "golem" | "yeti" | "drake" | "ghost" | "knight" | "muddle" | "crab" | "bat" | "imp" | "spider";
+/** Elite and champion enemies look tougher; abilities change how they fight. */
+export type EnemyRank = "elite" | "champion";
+/** armor: takes 25% less damage · regen: heals when you miss · fury: hits harder when below half health */
+export type EnemyAbility = "armor" | "regen" | "fury";
 
-export type Enemy = { id: string; name: string; hp: number; atk: number; art: EnemyArt; boss?: boolean; taunt: string };
+export type Enemy = { id: string; name: string; hp: number; atk: number; art: EnemyArt; boss?: boolean; taunt: string; rank?: EnemyRank; ability?: EnemyAbility; hue?: number; shade?: number };
 
 export type QuestionKind = "discover" | "build" | "grammar" | "match" | "fix";
 
@@ -51,7 +55,7 @@ export const WORLDS: World[] = [
   {
     id: 1,
     name: "Sunny Meadow",
-    tagline: "Frames 1–2 · There is / are · Subject + be",
+    tagline: "Structures 1–2 · There is / are · Subject + be",
     frames: ["existence", "states"],
     wordLevels: [1],
     mix: { grammar: 3, build: 2, match: 2, discover: 2, fix: 1 },
@@ -59,14 +63,16 @@ export const WORLDS: World[] = [
     ground: "#8fd16a",
     enemies: [
       { id: "typo-slime", name: "Typo Slime", hp: 40, atk: 12, art: "slime", taunt: "Thre is a slime hear!" },
-      { id: "blot-sprout", name: "Blot Sprout", hp: 50, atk: 14, art: "sprout", taunt: "I is very scary!" },
+      { id: "blot-sprout", name: "Blot Sprout", hp: 50, atk: 14, art: "sprout", taunt: "I is very scary!", ability: "regen" },
+      { id: "comma-crab", name: "Comma Crab", hp: 55, atk: 13, art: "crab", taunt: "There is, a crab, here!", ability: "armor" },
+      { id: "spiky-slime", name: "Spiky Slime", hp: 70, atk: 16, art: "slime", taunt: "They is many. We is more!", rank: "elite", ability: "fury", hue: 215 },
     ],
-    boss: { id: "king-jumble", name: "King Jumble", hp: 150, atk: 18, art: "king", boss: true, taunt: "There is no escape — there are only mistakes!" },
+    boss: { id: "king-jumble", name: "King Jumble", hp: 150, atk: 18, art: "king", boss: true, taunt: "There is no escape — there are only mistakes!", rank: "champion" },
   },
   {
     id: 2,
     name: "Whisper Woods",
-    tagline: "Frame 3 · Actions in every tense",
+    tagline: "Structure 3 · Actions in every tense",
     frames: ["actions"],
     wordLevels: [1, 2],
     mix: { build: 3, grammar: 3, fix: 2, match: 1, discover: 1 },
@@ -75,13 +81,15 @@ export const WORLDS: World[] = [
     enemies: [
       { id: "tense-twig", name: "Tense Twig", hp: 55, atk: 15, art: "twig", taunt: "Yesterday I go… I goed… I am going?!" },
       { id: "mixup-moth", name: "Mixup Moth", hp: 60, atk: 16, art: "moth", taunt: "She don't like light. She like it!" },
+      { id: "tense-bat", name: "Tense Bat", hp: 62, atk: 17, art: "bat", taunt: "I flied here yesterday!", ability: "fury" },
+      { id: "thorn-twig", name: "Thorn Twig", hp: 80, atk: 18, art: "twig", taunt: "I am working here since years!", rank: "elite", ability: "regen", hue: 300 },
     ],
-    boss: { id: "clockwork-gnarl", name: "Clockwork Gnarl", hp: 190, atk: 20, art: "gnarl", boss: true, taunt: "I have been waiting… for you to fail!" },
+    boss: { id: "clockwork-gnarl", name: "Clockwork Gnarl", hp: 190, atk: 20, art: "gnarl", boss: true, taunt: "I have been waiting… for you to fail!", rank: "champion" },
   },
   {
     id: 3,
     name: "Crystal Peaks",
-    tagline: "Frames 4–5 · Modals · Have / has",
+    tagline: "Structures 4–5 · Modals · Have / has",
     frames: ["modals", "possession"],
     wordLevels: [2],
     mix: { grammar: 3, fix: 2, build: 2, match: 2, discover: 1 },
@@ -89,14 +97,16 @@ export const WORLDS: World[] = [
     ground: "#a8b6d8",
     enemies: [
       { id: "maybe-golem", name: "Maybe Golem", hp: 65, atk: 17, art: "golem", taunt: "You must to lose. You can won't win!" },
-      { id: "grabby-yeti", name: "Grabby Yeti", hp: 70, atk: 18, art: "yeti", taunt: "I has all your words now!" },
+      { id: "grabby-yeti", name: "Grabby Yeti", hp: 70, atk: 18, art: "yeti", taunt: "I has all your words now!", ability: "regen" },
+      { id: "modal-imp", name: "Modal Imp", hp: 72, atk: 19, art: "imp", taunt: "You should to give up!", ability: "fury" },
+      { id: "iron-golem", name: "Iron Golem", hp: 95, atk: 20, art: "golem", taunt: "You can not to break me!", rank: "champion", ability: "armor", shade: 0.7 },
     ],
-    boss: { id: "drake-of-doubt", name: "Drake of Doubt", hp: 230, atk: 22, art: "drake", boss: true, taunt: "You should have stayed home!" },
+    boss: { id: "drake-of-doubt", name: "Drake of Doubt", hp: 230, atk: 22, art: "drake", boss: true, taunt: "You should have stayed home!", rank: "champion" },
   },
   {
     id: 4,
     name: "Shadow Castle",
-    tagline: "Frame 6 · The passive · All six frames",
+    tagline: "Structure 6 · The passive · All six structures",
     frames: ["passive", "existence", "states", "actions", "modals", "possession"],
     wordLevels: [2, 3],
     mix: { grammar: 3, fix: 2, build: 2, match: 2, discover: 1 },
@@ -104,9 +114,11 @@ export const WORLDS: World[] = [
     ground: "#463c63",
     enemies: [
       { id: "passive-ghost", name: "Passive Ghost", hp: 75, atk: 19, art: "ghost", taunt: "Mistakes were made… by you!" },
-      { id: "blank-knight", name: "Blank Knight", hp: 85, atk: 20, art: "knight", taunt: "___ shall not pass!" },
+      { id: "blank-knight", name: "Blank Knight", hp: 85, atk: 20, art: "knight", taunt: "___ shall not pass!", ability: "armor" },
+      { id: "web-spider", name: "Web Spider", hp: 82, atk: 21, art: "spider", taunt: "Your words was caught by me!", ability: "regen" },
+      { id: "dark-knight", name: "Dark Knight", hp: 110, atk: 23, art: "knight", taunt: "It have been decided. You lose!", rank: "champion", ability: "fury", shade: 0.42 },
     ],
-    boss: { id: "great-muddle", name: "The Great Muddle", hp: 280, atk: 24, art: "muddle", boss: true, taunt: "Every sentence will be broken by me!" },
+    boss: { id: "great-muddle", name: "The Great Muddle", hp: 280, atk: 24, art: "muddle", boss: true, taunt: "Every sentence will be broken by me!", rank: "champion" },
   },
 ];
 
@@ -119,11 +131,12 @@ export function stageList(): Stage[] {
     Array.from({ length: STAGES_PER_WORLD }, (_, k) => {
       const n = k + 1;
       const boss = n === STAGES_PER_WORLD;
-      const [a, b] = w.enemies;
-      // gentle ramp: stage 1 = two enemies, 3–4 = three, 5 = boss
-      const scale = 1 + (n - 1) * 0.08;
-      const s = (e: Enemy) => ({ ...e, hp: Math.round(e.hp * scale), atk: Math.round(e.atk * (1 + (n - 1) * 0.04)) });
-      const enemies = boss ? [w.boss] : n <= 2 ? [s(a), s(b)] : [s(a), s(b), s(n === 3 ? a : b)];
+      const [a, b, c, d] = w.enemies;
+      // every stage meets a different line-up; later stages bring the elite and more of them
+      const scale = 1 + (n - 1) * 0.1 + (w.id - 1) * 0.05;
+      const s = (e: Enemy) => ({ ...e, hp: Math.round(e.hp * scale), atk: Math.round(e.atk * (1 + (n - 1) * 0.05)) });
+      const lineup = [[a, b], [c, a], [b, c, d], [c, d, a]][n - 1] ?? [];
+      const enemies = boss ? [{ ...w.boss, hp: Math.round(w.boss.hp * (1 + (w.id - 1) * 0.05)) }] : lineup.map(s);
       return { id: `w${w.id}-s${n}`, world: w.id, n, title: boss ? w.boss.name : `${w.name} ${n}`, enemies, boss };
     }),
   );

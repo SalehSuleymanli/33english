@@ -79,7 +79,7 @@ const day01: Lesson = {
   guided: {
     goal: "Build: There are two cafés near my office.",
     steps: [
-      { label: "Start the existence frame", role: "there", options: ["It", "There", "They"], answer: 1, why: "Frame 1 always starts with There." },
+      { label: "Start the existence structure", role: "there", options: ["It", "There", "They"], answer: 1, why: "Structure 1 always starts with There." },
       { label: "Choose the verb", role: "be", options: ["is", "are", "have"], answer: 1, why: "Two cafés is plural, so the verb is are." },
       { label: "Add the thing", role: "object", options: ["two café", "two cafés", "a two cafés"], answer: 1, why: "Two of something → plural noun with -s, no article." },
       { label: "Add the place", role: "place", options: ["near my office", "my office near", "in near my office"], answer: 0, why: "Place phrases start with a preposition: near, in, on, at." },

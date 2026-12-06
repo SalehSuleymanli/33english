@@ -2,7 +2,7 @@
  * Original Word Quest characters, drawn as inline SVG so they stay crisp,
  * light, theme-friendly and easy to animate. Heroes face right, enemies face left.
  */
-import type { EnemyArt as EnemyArtId, HeroId } from "@/content/quest";
+import type { EnemyArt as EnemyArtId, EnemyRank, HeroId } from "@/content/quest";
 
 type Props = { size?: number; className?: string; mood?: "idle" | "happy" | "hurt" };
 
@@ -145,10 +145,40 @@ const Letters = ({ text, x, y, fill = "#fff", size = 10, opacity = 0.75 }: { tex
   </text>
 );
 
-export function EnemyArt({ art, size = 120, className = "", mood = "idle" }: Props & { art: EnemyArtId }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 120 120" className={className} role="img" aria-label={art}>
+export function EnemyArt({ art, size = 120, className = "", mood = "idle", rank, hue, shade }: Props & { art: EnemyArtId; rank?: EnemyRank; hue?: number; shade?: number }) {
+  const tint = hue || shade ? `tint-${hue ?? 0}-${Math.round((shade ?? 1) * 100)}` : "";
+  const champion = rank === "champion";
+  const elite = rank === "elite" || champion;
+  const svg = (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 120 120"
+      className={champion ? "" : className}
+      role="img"
+      aria-label={art}
+      style={{ overflow: "visible" }}
+    >
+      {tint && (
+        <defs>
+          <filter id={tint} colorInterpolationFilters="sRGB">
+            <feColorMatrix type="hueRotate" values={String(hue ?? 0)} />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope={shade ?? 1} />
+              <feFuncG type="linear" slope={shade ?? 1} />
+              <feFuncB type="linear" slope={shade ?? 1} />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      )}
+      {elite && (
+        <g aria-hidden>
+          <circle cx="60" cy="64" r="58" fill={champion ? "#ff3b5c" : "#ffb020"} opacity="0.16" />
+          <circle cx="60" cy="64" r="52" fill="none" stroke={champion ? "#ff3b5c" : "#ffb020"} strokeWidth="2" strokeDasharray="4 7" opacity="0.7" />
+        </g>
+      )}
       <ellipse cx="60" cy="112" rx="36" ry="6" fill="#000" opacity="0.14" />
+      <g filter={tint ? `url(#${tint})` : undefined}>
       {(art === "slime" || art === "king") && (
         <g>
           <path d="M14 104c-2-40 18-66 46-66s48 26 46 66c-8 4-16-2-22 2s-14 4-24 0-16 4-24 0-14 2-22-2Z" fill={art === "king" ? "#8a5cf0" : "#59c98a"} />
@@ -261,6 +291,79 @@ export function EnemyArt({ art, size = 120, className = "", mood = "idle" }: Pro
           <path d="M30 22l6 10M90 22l-6 10M60 12v10" stroke="#e84a5f" strokeWidth="4" strokeLinecap="round" />
         </g>
       )}
+      {art === "crab" && (
+        <g>
+          <path d="M22 62c-14-6-16-24-6-30 4 8 10 10 16 8M98 62c14-6 16-24 6-30-4 8-10 10-16 8" fill="none" stroke="#e8553f" strokeWidth="7" strokeLinecap="round" />
+          <path d="M8 30l10 4-6 8M112 30l-10 4 6 8" fill="#e8553f" />
+          <ellipse cx="60" cy="80" rx="38" ry="24" fill="#f0664d" />
+          <path d="M30 96l-12 12M42 100l-8 10M90 96l12 12M78 100l8 10" stroke="#c9432f" strokeWidth="5" strokeLinecap="round" />
+          <path d="M50 56V44M70 56V44" stroke="#c9432f" strokeWidth="4" />
+          <circle cx="50" cy="42" r="7" fill="#fff" />
+          <circle cx="70" cy="42" r="7" fill="#fff" />
+          <circle cx="49" cy="43" r="3.4" fill="#1a1426" />
+          <circle cx="69" cy="43" r="3.4" fill="#1a1426" />
+          <Letters text=", , ," x={44} y={88} fill="#7a1f12" size={16} opacity={0.8} />
+          {mood === "hurt" && <path d="M44 34l10 6M76 34l-10 6" stroke="#1a1426" strokeWidth="3" />}
+        </g>
+      )}
+      {art === "bat" && (
+        <g>
+          <path d="M60 58C46 30 18 30 6 44c8 0 12 6 12 12 6-4 12-2 16 4 4-6 12-6 18-2Z" fill="#3b2f5e" />
+          <path d="M60 58c14-28 42-28 54-14-8 0-12 6-12 12-6-4-12-2-16 4-4-6-12-6-18-2Z" fill="#3b2f5e" />
+          <ellipse cx="60" cy="72" rx="22" ry="26" fill="#51407f" />
+          <path d="M44 50l-4-16 12 10M76 50l4-16-12 10" fill="#51407f" />
+          <circle cx="51" cy="64" r="5.5" fill="#ffcf3f" />
+          <circle cx="69" cy="64" r="5.5" fill="#ffcf3f" />
+          <circle cx="51" cy="65" r="2.4" fill="#1a1426" />
+          <circle cx="69" cy="65" r="2.4" fill="#1a1426" />
+          <path d="M52 82l3 5 3-5M62 82l3 5 3-5" fill="#fff" />
+          <Letters text="-ed?" x={46} y={104} fill="#c8b6ff" size={11} />
+        </g>
+      )}
+      {art === "imp" && (
+        <g>
+          <path d="M36 40 30 16l16 16M84 40l6-24-16 16" fill="#b3261e" />
+          <path d="M28 108c-4-34 10-70 32-70s36 36 32 70Z" fill="#e03a2f" />
+          <path d="M92 92c12 0 18-10 16-20-4 6-8 8-12 6" fill="none" stroke="#e03a2f" strokeWidth="5" strokeLinecap="round" />
+          <path d="M104 70l6-4-2 8Z" fill="#b3261e" />
+          <Mean x1={50} x2={70} y={64} mood={mood} />
+          <path d="M46 82q14 10 28 0" fill="#1a1426" />
+          <path d="M50 82l3 5 3-5M64 82l3 5 3-5" fill="#fff" />
+          <Letters text="should to" x={34} y={104} fill="#ffd6cf" size={10} />
+        </g>
+      )}
+      {art === "spider" && (
+        <g>
+          <path d="M60 4v26" stroke="#c9ced9" strokeWidth="1.5" />
+          {[-1, 1].map((side) =>
+            [0, 1, 2, 3].map((i) => (
+              <path
+                key={`${side}${i}`}
+                d={`M${60 + side * 16} ${58 + i * 8}q${side * 22} ${-18 + i * 4} ${side * 36} ${8 + i * 10}`}
+                fill="none"
+                stroke="#2b2440"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            )),
+          )}
+          <ellipse cx="60" cy="80" rx="22" ry="20" fill="#3a3157" />
+          <circle cx="60" cy="50" r="18" fill="#2b2440" />
+          <circle cx="53" cy="46" r="3.5" fill="#ff3b5c" />
+          <circle cx="67" cy="46" r="3.5" fill="#ff3b5c" />
+          <circle cx="56" cy="54" r="2.5" fill="#ff3b5c" />
+          <circle cx="64" cy="54" r="2.5" fill="#ff3b5c" />
+          <path d="M50 76l20 10M70 76 50 86" stroke="#7f6fc0" strokeWidth="2" />
+        </g>
+      )}
+      </g>
+      {elite && art !== "king" && (
+        <g aria-hidden>
+          <path d={champion ? "M34 34 28 8l14 16 8-18 10 18 10-18 8 18 14-16-6 26Z" : "M40 30l6-14 6 10 8-14 8 14 6-10 6 14Z"} fill={champion ? "#ffcf3f" : "#e9eef7"} stroke={champion ? "#b88a00" : "#8f98ad"} strokeWidth="2" strokeLinejoin="round" />
+          {champion && <circle cx="60" cy="16" r="3" fill="#ff3b5c" />}
+        </g>
+      )}
     </svg>
   );
+  return champion ? <span className={`enemy-champion inline-block ${className}`}>{svg}</span> : svg;
 }

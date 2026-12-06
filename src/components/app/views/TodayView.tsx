@@ -42,7 +42,10 @@ const TX = {
     az: (d: number, t: number) => `${t} gündən ${d}-i tamamlanıb.`,
     ru: (d: number, t: number) => `Пройдено ${d} из ${t} дней.`,
   },
-  rings: { en: "Today's rings", az: "Bu günün halqaları", ru: "Кольца дня" },
+  rings: { en: "Today's progress", az: "Bu günün irəliləyişi", ru: "Прогресс за сегодня" },
+  goalHint: { en: "answers today", az: "bu gün verilən cavab", ru: "ответов сегодня" },
+  courseHint: { en: "days finished", az: "bitirilmiş gün", ru: "дней пройдено" },
+  weekHint: { en: "days you studied", az: "öyrəndiyiniz gün", ru: "дней с занятиями" },
   goal: { en: "Daily goal", az: "Gündəlik hədəf", ru: "Цель дня" },
   course: { en: "Course", az: "Kurs", ru: "Курс" },
   week: { en: "This week", az: "Bu həftə", ru: "Эта неделя" },
@@ -216,9 +219,10 @@ export function TodayView() {
                 <span className="text-xl font-bold tabular-nums sm:text-2xl">
                   {Math.min(today.items, goal)}
                   <span className="text-[#86868b]">
-                    /<Tr>{goal}</Tr>
+                    /{goal}
                   </span>
                 </span>
+                <span className="block text-xs text-[#86868b]">{TX.goalHint[lang]}</span>
               </p>
               <p>
                 <span className="block text-sm font-semibold text-[#8da6ff]">{TX.course[lang]}</span>
@@ -226,6 +230,7 @@ export function TodayView() {
                   {done.length}
                   <span className="text-[#86868b]">/{TOTAL_DAYS}</span>
                 </span>
+                <span className="block text-xs text-[#86868b]">{TX.courseHint[lang]}</span>
               </p>
               <p>
                 <span className="block text-sm font-semibold text-[#3ee0c2]">{TX.week[lang]}</span>
@@ -233,6 +238,7 @@ export function TodayView() {
                   {st.daysThisWeek}
                   <span className="text-[#86868b]">/7</span>
                 </span>
+                <span className="block text-xs text-[#86868b]">{TX.weekHint[lang]}</span>
               </p>
             </div>
           </section>
@@ -329,7 +335,7 @@ export function TodayView() {
               </Link>
             </div>
             <p className="mt-1 text-[1.4rem] font-bold leading-tight">{finished ? <Tr>{"Course complete"}</Tr> : `${stage.name} stage`}</p>
-            <p className="text-sm text-muted">{finished ? <Tr>{"You've built all six frames and combined them."}</Tr> : stage.summary}</p>
+            <p className="text-sm text-muted">{finished ? <Tr>{"You've built all six structures and combined them."}</Tr> : stage.summary}</p>
             <div
               className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface-2"
               role="progressbar"
@@ -341,9 +347,9 @@ export function TodayView() {
               <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${(done.length / TOTAL_DAYS) * 100}%` }} />
             </div>
             <p className="mt-1 text-xs text-muted">
-              {done.length} <Tr>{"of"}</Tr> {TOTAL_DAYS} <Tr>{"lessons ·"}</Tr> {framesLearned.length} <Tr>{"of 6 frames learned"}</Tr>
+              {done.length} <Tr>{"of"}</Tr> {TOTAL_DAYS} <Tr>{"lessons ·"}</Tr> {framesLearned.length} <Tr>{"of 6 structures learned"}</Tr>
             </p>
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="The six frames">
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="The six structures">
               {FRAMES.map((f) => {
                 const got = framesLearned.includes(f);
                 return (

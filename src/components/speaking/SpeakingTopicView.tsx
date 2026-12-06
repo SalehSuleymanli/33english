@@ -66,7 +66,7 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
 
       {tab === "card" && (
         <>
-          <section className="frame-modals relative overflow-hidden rounded-[1.5rem] border-2 border-dashed border-f-soft bg-surface p-6 sm:p-8">
+          <section className="structure-modals relative overflow-hidden rounded-[1.5rem] border-2 border-dashed border-f-soft bg-surface p-6 sm:p-8">
             <p className="text-f text-xs font-black uppercase tracking-[0.16em]">
               <Tr>{"Speaking card"}</Tr>
             </p>
@@ -126,12 +126,12 @@ export function SpeakingTopicView({ topic }: { topic: SpeakingTopic }) {
                   <Tr>{"Grammar-rich sample answer"}</Tr>
                 </h2>
                 <p className="text-sm text-muted">
-                  <Tr>{"The same kind of answer, using as many of the six frames as sounds natural. Colours show each frame."}</Tr>
+                  <Tr>{"The same kind of answer, using as many of the six structures as sounds natural. Colours show each structure."}</Tr>
                 </p>
               </div>
               <SpeakButton text={topic.rich.map((r) => r.s).join(" ")} />
             </div>
-            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Frames used">
+            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Structures used">
               {FRAMES.map((f) => (
                 <li
                   key={f.id}
@@ -204,7 +204,7 @@ function Highlighted({ r }: { r: RichSentence }) {
     if (s.start > at) parts.push(r.s.slice(at, s.start));
     const f = frameById(s.frame);
     parts.push(
-      <mark key={i} className={`${f.className} bg-f-tint text-f rounded px-0.5 font-semibold`} title={`Frame ${f.number}: ${f.name}`}>
+      <mark key={i} className={`${f.className} bg-f-tint text-f rounded px-0.5 font-semibold`} title={`Structure ${f.number}: ${f.name}`}>
         {r.s.slice(s.start, s.end)}
       </mark>,
     );
@@ -340,7 +340,7 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
   const mmss = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
 
   return (
-    <section aria-labelledby="practice" className="frame-modals rounded-[1.5rem] border border-line bg-surface p-6 shadow-lift">
+    <section aria-labelledby="practice" className="structure-modals rounded-[1.5rem] border border-line bg-surface p-6 shadow-lift">
       <h2 id="practice" className="flex items-center gap-2 text-lg font-bold">
         <span className="bg-f-tint text-f grid size-9 place-items-center rounded-xl">
           <IconMic />
@@ -443,7 +443,7 @@ function PracticeMode({ topic, done, onSeeAnswers }: { topic: SpeakingTopic; don
             </div>
           )}
           <p className="mt-3 text-ink-2">
-            <Tr>{"Now compare: which frames did you use? Read the grammar-rich answer and try one more time using a frame you missed."}</Tr>
+            <Tr>{"Now compare: which structures did you use? Read the grammar-rich answer and try one more time using a structure you missed."}</Tr>
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {claimed === null ? (

@@ -10,7 +10,7 @@ const day15: Lesson = {
   outcome: "Share how you feel and respond to others' feelings.",
   minutes: 20,
   explanation: [
-    "**feel + adjective** works like be: I **feel tired**. She **felt nervous**. It's Frame 2 with a different verb. Don't add -ly: I feel **good** (not well-ly), I feel **bad**.",
+    "**feel + adjective** works like be: I **feel tired**. She **felt nervous**. It's Structure 2 with a different verb. Don't add -ly: I feel **good** (not well-ly), I feel **bad**.",
     "**What does it feel like to + verb?** asks about an experience: **What does it feel like to be** a champion? Answer: **It feels amazing to be** a champion.",
     "**-ed vs -ing adjectives**: -ed describes how a person feels (I'm **bored**, **excited**, **surprised**). -ing describes what causes the feeling (The film is **boring**, **exciting**, **surprising**).",
     "Many feeling words take a specific preposition: afraid **of**, angry **with** someone, angry **about** something, pleased **with**, excited **about**, upset **about**.",

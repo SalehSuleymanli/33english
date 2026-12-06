@@ -73,6 +73,13 @@ export const IconMic = () => (
     <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
   </svg>
 );
+export const IconClass = () => (
+  <svg {...P}>
+    <path d="M3 9l9-5 9 5-9 5-9-5Z" />
+    <path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5" />
+    <path d="M21 9v5" />
+  </svg>
+);
 export const IconUser = () => (
   <svg {...P}>
     <circle cx="12" cy="8" r="4" />

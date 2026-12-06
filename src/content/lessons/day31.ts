@@ -5,7 +5,7 @@ const day31: Lesson = {
   stage: "application",
   title: "Reported speech: she said that…",
   objective: "Report statements, questions and requests.",
-  builds_on: "Telling what someone said moves every frame one step into the past.",
+  builds_on: "Telling what someone said moves every structure one step into the past.",
   outcome: "Pass on messages accurately.",
   minutes: 25,
   explanation: [

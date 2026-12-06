@@ -8,7 +8,7 @@ import { button } from "@/components/ui/styles";
 
 export const metadata: Metadata = {
   title: "The method",
-  description: "How six sentence frames let you build and change almost any English sentence.",
+  description: "How six sentence structures let you build and change almost any English sentence.",
 };
 
 const CHANGES = [
@@ -22,11 +22,11 @@ const CHANGES = [
 export default function MethodPage() {
   return (
     <>
-      <PageIntro title="Learn the frame, then change it">
+      <PageIntro title="Learn the structure, then change it">
         <p>
           <Tr>
             {
-              "Most courses teach English as a long list of tenses and rules. 33English starts from a different idea: almost every English sentence is built on one of six frames. Once you can build a frame, you can change it in a small number of predictable ways."
+              "Most courses teach English as a long list of tenses and rules. 33English starts from a different idea: almost every English sentence is built on one of six structures. Once you can build a structure, you can change it in a small number of predictable ways."
             }
           </Tr>
         </p>
@@ -34,7 +34,7 @@ export default function MethodPage() {
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">
-          <Tr>{"The six frames"}</Tr>
+          <Tr>{"The six structures"}</Tr>
         </h2>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {FRAMES.map((f) => (
@@ -58,12 +58,12 @@ export default function MethodPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <h2 className="text-[1.75rem] font-bold tracking-[-0.02em]">
-              <Tr>{"Five ways every frame changes"}</Tr>
+              <Tr>{"Five ways every structure changes"}</Tr>
             </h2>
             <p className="mt-3 text-ink-2">
               <Tr>
                 {
-                  "Instead of learning twelve tenses as separate topics, you learn five kinds of change and apply them to any frame. The helper words — do, be, have, will, can — move and change; the frame stays the same."
+                  "Instead of learning twelve tenses as separate topics, you learn five kinds of change and apply them to any structure. The helper words — do, be, have, will, can — move and change; the structure stays the same."
                 }
               </Tr>
             </p>
@@ -105,7 +105,7 @@ export default function MethodPage() {
             </strong>{" "}
             <Tr>
               {
-                "The perfect tense is not a new topic; it is Frame 3 with a helper. The passive is a frame of its own, but it reuses the be you learned on Day 3. Every day names the frames it builds on."
+                "The perfect tense is not a new topic; it is Structure 3 with a helper. The passive is a structure of its own, but it reuses the be you learned on Day 3. Every day names the structures it builds on."
               }
             </Tr>
           </p>

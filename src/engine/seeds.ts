@@ -1,3 +1,4 @@
+import { build, DEFAULT_OPTIONS } from "./build";
 import type { FrameId } from "@/content/types";
 import type { Seed, Subject } from "./build";
 
@@ -102,16 +103,19 @@ export function seedsForFrame(frame: FrameId): Seed[] {
   }
 }
 
+/** The seed as a real, grammatical present-simple sentence ("She speaks English."), for pickers. */
 export function seedLabel(seed: Seed): string {
+  const r = build(seed, DEFAULT_OPTIONS);
+  if (r.ok) return r.sentence;
   switch (seed.frame) {
     case "existence":
-      return `There is/are ${seed.thing} ${seed.tail}`;
+      return `There ${seed.plural ? "are" : "is"} ${seed.thing} ${seed.tail}.`;
     case "states":
-      return `${cap(seed.subject.text)} + be + ${seed.complement}`;
+      return `${cap(seed.subject.text)} … ${seed.complement}.`;
     case "possession":
-      return `${cap(seed.subject.text)} + have + ${seed.object}`;
+      return `${cap(seed.subject.text)} … ${seed.object}.`;
     case "actions":
-      return [cap(seed.subject.text), seed.verb, seed.object, seed.tail].filter(Boolean).join(" ");
+      return [cap(seed.subject.text), seed.verb, seed.object, seed.tail].filter(Boolean).join(" ") + ".";
   }
 }
 

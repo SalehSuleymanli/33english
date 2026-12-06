@@ -34,7 +34,7 @@ export function SpeakingLibrary() {
         <p className="mt-1 max-w-2xl text-ink-2">
           <Tr>
             {
-              "Everyday topics people actually enjoy talking about. Each one has a speaking card, a natural sample answer, and a grammar-rich answer that shows the six frames at work."
+              "Everyday topics people actually enjoy talking about. Each one has a speaking card, a natural sample answer, and a grammar-rich answer that shows the six structures at work."
             }
           </Tr>
         </p>
@@ -46,7 +46,7 @@ export function SpeakingLibrary() {
 
       <Link
         href={`/speaking/${today.id}`}
-        className="frame-modals group relative block overflow-hidden rounded-[1.5rem] border border-line bg-surface p-6 shadow-lift transition-transform hover:-translate-y-0.5"
+        className="structure-modals group relative block overflow-hidden rounded-[1.5rem] border border-line bg-surface p-6 shadow-lift transition-transform hover:-translate-y-0.5"
       >
         <div className="bg-f-tint absolute -right-10 -top-10 size-44 rounded-full" aria-hidden />
         <div className="relative">

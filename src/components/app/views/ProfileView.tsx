@@ -1,5 +1,6 @@
 "use client";
 import { Tr } from "@/components/i18n/Tr";
+import { ProfileStatus } from "@/components/classroom/ProfileStatus";
 import { useLang } from "@/lib/i18n/useLang";
 import { trPhrase } from "@/lib/i18n/phrases";
 import Link from "next/link";
@@ -75,6 +76,7 @@ export function ProfileView() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.02em]">{state.profile.displayName || <Tr>{"Your profile"}</Tr>}</h1>
+          <ProfileStatus />
           <p className="text-ink-2">{user?.email ?? <Tr>{"Guest on this device"}</Tr>}</p>
         </div>
         {name === null ? (

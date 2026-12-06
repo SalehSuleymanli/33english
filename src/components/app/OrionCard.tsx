@@ -4,6 +4,7 @@ import { useLang } from "@/lib/i18n/useLang";
 import { PRICES, maxOrionDiscount } from "@/lib/pricing";
 import { ORION } from "@/lib/rewards/orion-rules";
 import { card } from "@/components/ui/styles";
+import { OrionInfo } from "./OrionInfo";
 
 const TX = {
   title: { en: "Orion", az: "Orion", ru: "Orion" },
@@ -14,14 +15,9 @@ const TX = {
     ru: (n: number, c: number) => `Сегодня: ${n} из ${c}`,
   },
   worth: {
-    en: (a: number, p: number) => `Worth ${a} AZN off Lifetime (up to ${p} AZN — half the price).`,
-    az: (a: number, p: number) => `Ömürlük plana ${a} AZN endirim (maksimum ${p} AZN — qiymətin yarısı).`,
-    ru: (a: number, p: number) => `Это скидка ${a} AZN на Навсегда (максимум ${p} AZN — половина цены).`,
-  },
-  how: {
-    en: "Earn 1 for a lesson and 1 for 120 XP each day (max 2), +3 for every 7-day streak, +5 for each finished stage. 1 Orion = 1 AZN off.",
-    az: "Hər gün dərs üçün 1, 120 XP üçün 1 (maks. 2), hər 7 günlük seriya üçün +3, hər bitən mərhələ üçün +5. 1 Orion = 1 AZN endirim.",
-    ru: "Каждый день: 1 за урок и 1 за 120 XP (макс. 2), +3 за каждую серию в 7 дней, +5 за каждый пройденный этап. 1 Orion = скидка 1 AZN.",
+    en: (a: number) => `Worth up to ${a} AZN off Lifetime.`,
+    az: (a: number) => `Ömürlük plana ${a} AZN-ə qədər endirim.`,
+    ru: (a: number) => `Скидка до ${a} AZN на «Навсегда».`,
   },
   signIn: {
     en: "Sign in to collect Orion points — 1 Orion = 1 AZN off Premium.",
@@ -50,13 +46,12 @@ export function OrionCard({ compact = false }: { compact?: boolean }) {
       </span>
       <div className="min-w-0">
         <h2 id="orion" className="font-bold">
-          {TX.title[lang]} · <span className="tabular-nums">{o.balance}</span> {TX.unit[lang]}
+          {TX.title[lang]} · <span className="tabular-nums">{o.balance}</span> {TX.unit[lang]} <OrionInfo className="ml-1" />
         </h2>
         <p className="text-sm text-muted">{TX.today[lang](Math.min(o.today, ORION.dailyCap), ORION.dailyCap)}</p>
         {!compact && (
           <>
-            <p className="mt-1 text-sm text-ink-2">{TX.worth[lang](off, PRICES.annual * 0.5)}</p>
-            <p className="mt-1 text-xs text-muted">{TX.how[lang]}</p>
+            <p className="mt-1 text-sm text-ink-2">{TX.worth[lang](off)}</p>
           </>
         )}
       </div>

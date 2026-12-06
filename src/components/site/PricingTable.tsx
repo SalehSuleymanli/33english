@@ -7,6 +7,7 @@ import { button } from "@/components/ui/styles";
 import { LaunchBanner } from "./LaunchBanner";
 import { WaitlistForm } from "./WaitlistForm";
 import { useLang } from "@/lib/i18n/useLang";
+import { OrionInfo } from "@/components/app/OrionInfo";
 
 const PLANS = [
   {
@@ -105,7 +106,7 @@ export function PricingTable() {
         ))}
       </div>
       <p className="rounded-2xl bg-surface-2 p-4 text-sm text-ink-2">
-        <span className="font-bold text-ink">{TX.orionH[lang]}</span> {TX.orion[lang]}
+        <span className="font-bold text-ink">{TX.orionH[lang]}</span> <OrionInfo /> {TX.orion[lang]}
       </p>
     </div>
   );

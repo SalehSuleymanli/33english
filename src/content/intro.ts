@@ -15,9 +15,9 @@ export type IntroBlock =
 export type IntroSection = { id: string; title: Loc; blocks: IntroBlock[] };
 
 export const INTRO_TITLE: Loc = {
-  az: "İngilis dilini necə öyrənirik: 33 günlük metodun fəlsəfəsi",
-  ru: "Как мы учим английский: философия 33-дневного метода",
-  en: "How we learn English: the philosophy behind the 33-day method",
+  az: "İngilis dilini necə öyrənirik: 33 günlük metodun məntiqi",
+  ru: "Как мы учим английский: логика 33-дневного метода",
+  en: "How we learn English: the logic behind the 33-day method",
 };
 
 export const INTRO_LEAD: Loc = {
@@ -84,23 +84,23 @@ export const INTRO: IntroSection[] = [
     title: {
       az: "2. Metodun ürəyi: altı fundamental cümlə strukturu",
       ru: "2. Сердце метода: шесть фундаментальных структур предложения",
-      en: "2. The heart of the method: six fundamental sentence frames",
+      en: "2. The heart of the method: six fundamental sentence structures",
     },
     blocks: [
       {
         kind: "p",
         text: {
           az: [
-            "Bizim metodumuzun əsasını ingilis dilində altı fundamental cümlə strukturu təşkil edir. Biz onlara \"çərçivə\" deyirik, çünki hər biri cümlənin skeletidir: siz sadəcə boşluqları öz sözlərinizlə doldurursunuz. İngilis dilində eşitdiyiniz və deyəcəyiniz cümlələrin çox böyük hissəsi bu altı çərçivədən birinə və ya onların birləşməsinə uyğun gəlir.",
-            "Saytda hər çərçivənin öz rəngi var. Bu rəngləri bütün dərslərdə, diaqramlarda və oyunlarda görəcəksiniz. Bir müddət sonra cümləyə baxanda onun hansı çərçivəyə aid olduğunu avtomatik tanıyacaqsınız. Bu, metodun ən vacib nəticələrindən biridir.",
+            "Bizim metodumuzun əsasını ingilis dilində altı fundamental cümlə strukturu təşkil edir. Biz onlara \"struktur\" deyirik, çünki hər biri cümlənin skeletidir: siz sadəcə boşluqları öz sözlərinizlə doldurursunuz. İngilis dilində eşitdiyiniz və deyəcəyiniz cümlələrin çox böyük hissəsi bu altı strukturdan birinə və ya onların birləşməsinə uyğun gəlir.",
+            "Saytda hər strukturun öz rəngi var. Bu rəngləri bütün dərslərdə, diaqramlarda və oyunlarda görəcəksiniz. Bir müddət sonra cümləyə baxanda onun hansı struktura aid olduğunu avtomatik tanıyacaqsınız. Bu, metodun ən vacib nəticələrindən biridir.",
           ],
           ru: [
-            "В основе нашего метода лежат шесть фундаментальных структур английского предложения. Мы называем их «рамками», потому что каждая из них — скелет предложения: вы просто заполняете пустые места своими словами. Подавляющее большинство предложений, которые вы услышите и скажете по-английски, укладываются в одну из этих шести рамок или в их сочетание.",
-            "На сайте у каждой рамки свой цвет. Вы будете видеть эти цвета во всех уроках, схемах и играх. Со временем, глядя на предложение, вы будете автоматически узнавать, к какой рамке оно относится. Это один из самых важных результатов метода.",
+            "В основе нашего метода лежат шесть фундаментальных структур английского предложения. Мы называем их «структурами», потому что каждая из них — скелет предложения: вы просто заполняете пустые места своими словами. Подавляющее большинство предложений, которые вы услышите и скажете по-английски, укладываются в одну из этих шести структур или в их сочетание.",
+            "На сайте у каждой структуры свой цвет. Вы будете видеть эти цвета во всех уроках, схемах и играх. Со временем, глядя на предложение, вы будете автоматически узнавать, к какой структуре оно относится. Это один из самых важных результатов метода.",
           ],
           en: [
-            "Our method rests on six fundamental English sentence structures. We call them frames, because each one is the skeleton of a sentence: you fill the empty places with your own words. The great majority of sentences you'll hear and say in English fit one of these six frames, or a combination of them.",
-            "Each frame has its own colour on the site. You'll see these colours in every lesson, diagram and game. After a while you'll look at a sentence and recognise its frame automatically. That's one of the most important results of the method.",
+            "Our method rests on six fundamental English sentence structures. We call them structures, because each one is the skeleton of a sentence: you fill the empty places with your own words. The great majority of sentences you'll hear and say in English fit one of these six structures, or a combination of them.",
+            "Each structure has its own colour on the site. You'll see these colours in every lesson, diagram and game. After a while you'll look at a sentence and recognise its structure automatically. That's one of the most important results of the method.",
           ],
         },
       },
@@ -109,13 +109,13 @@ export const INTRO: IntroSection[] = [
         kind: "p",
         text: {
           az: [
-            "Diqqət edin: bu çərçivələr bir-birini əvəz etmir, bir-birini tamamlayır. \"I have been working here for three years\" cümləsində \"have\" sahiblik (5-ci çərçivə) deyil, köməkçi feildir və cümlə əslində 3-cü çərçivəyə, hərəkətə aiddir. Belə incəlikləri dərslərdə addım-addım izah edəcəyik.",
+            "Diqqət edin: bu strukturlar bir-birini əvəz etmir, bir-birini tamamlayır. \"I have been working here for three years\" cümləsində \"have\" sahiblik (5-ci struktur) deyil, köməkçi feildir və cümlə əslində 3-cü struktura, hərəkətə aiddir. Belə incəlikləri dərslərdə addım-addım izah edəcəyik.",
           ],
           ru: [
-            "Обратите внимание: рамки не заменяют, а дополняют друг друга. В предложении «I have been working here for three years» слово «have» — это не обладание (рамка 5), а вспомогательный глагол, и предложение на самом деле относится к рамке 3 — действию. Такие тонкости мы разберём в уроках шаг за шагом.",
+            "Обратите внимание: структуры не заменяют, а дополняют друг друга. В предложении «I have been working here for three years» слово «have» — это не обладание (структура 5), а вспомогательный глагол, и предложение на самом деле относится к структуре 3 — действию. Такие тонкости мы разберём в уроках шаг за шагом.",
           ],
           en: [
-            "Note that the frames don't replace each other; they complete each other. In \"I have been working here for three years\", \"have\" isn't possession (Frame 5) but a helper verb, and the sentence actually belongs to Frame 3, actions. We'll take such details step by step in the lessons.",
+            "Note that the structures don't replace each other; they complete each other. In \"I have been working here for three years\", \"have\" isn't possession (Structure 5) but a helper verb, and the sentence actually belongs to Structure 3, actions. We'll take such details step by step in the lessons.",
           ],
         },
       },
@@ -225,13 +225,13 @@ export const INTRO: IntroSection[] = [
         kind: "p",
         text: {
           az: [
-            "Kurs beş mərhələdən ibarətdir. Hər mərhələ əvvəlkinin üzərində qurulur, buna görə də dərsləri ardıcıl keçmək vacibdir. İlk 11 gün xüsusilə önəmlidir: burada altı çərçivənin hər birini ayrıca, bütün formaları ilə öyrənirsiniz. Bu təməl möhkəm olarsa, sonrakı mövzular çox asan gələcək.",
+            "Kurs beş mərhələdən ibarətdir. Hər mərhələ əvvəlkinin üzərində qurulur, buna görə də dərsləri ardıcıl keçmək vacibdir. İlk 11 gün xüsusilə önəmlidir: burada altı strukturun hər birini ayrıca, bütün formaları ilə öyrənirsiniz. Bu təməl möhkəm olarsa, sonrakı mövzular çox asan gələcək.",
           ],
           ru: [
-            "Курс состоит из пяти этапов. Каждый этап строится на предыдущем, поэтому важно проходить уроки по порядку. Первые 11 дней особенно важны: здесь вы изучаете каждую из шести рамок отдельно, во всех её формах. Если этот фундамент будет прочным, последующие темы дадутся гораздо легче.",
+            "Курс состоит из пяти этапов. Каждый этап строится на предыдущем, поэтому важно проходить уроки по порядку. Первые 11 дней особенно важны: здесь вы изучаете каждую из шести структур отдельно, во всех её формах. Если этот фундамент будет прочным, последующие темы дадутся гораздо легче.",
           ],
           en: [
-            "The course has five stages. Each builds on the one before, so it's important to take the lessons in order. The first 11 days matter most: here you learn each of the six frames on its own, in all its forms. If this foundation is solid, everything after it comes much more easily.",
+            "The course has five stages. Each builds on the one before, so it's important to take the lessons in order. The first 11 days matter most: here you learn each of the six structures on its own, in all its forms. If this foundation is solid, everything after it comes much more easily.",
           ],
         },
       },
@@ -281,9 +281,9 @@ export const INTRO: IntroSection[] = [
         kind: "list",
         items: [
           {
-            az: "Altı çərçivənin hər birində keçmiş, indiki və gələcək zamanda təsdiq, inkar və sual cümlələri qura biləcəksiniz.",
-            ru: "Вы сможете строить утвердительные, отрицательные и вопросительные предложения во всех шести рамках в прошедшем, настоящем и будущем времени.",
-            en: "You'll build affirmative, negative and question sentences in all six frames, in the past, present and future.",
+            az: "Altı strukturun hər birində keçmiş, indiki və gələcək zamanda təsdiq, inkar və sual cümlələri qura biləcəksiniz.",
+            ru: "Вы сможете строить утвердительные, отрицательные и вопросительные предложения во всех шести структурах в прошедшем, настоящем и будущем времени.",
+            en: "You'll build affirmative, negative and question sentences in all six structures, in the past, present and future.",
           },
           {
             az: "Perfect, Continuous və Passive formalarını, şərt cümlələrini, nisbi budaq cümlələrini və bağlayıcıları başa düşüb istifadə edəcəksiniz.",
@@ -306,15 +306,15 @@ export const INTRO: IntroSection[] = [
         kind: "p",
         text: {
           az: [
-            "Kursdan sonra sizə möhkəm bir skelet qalacaq. Sərbəstlik isə bu skeletin üzərinə hər gün əlavə etdiyiniz sözlər, eşitdiyiniz dialoqlar və apardığınız söhbətlər hesabına gələcək. Biz irəliləyişinizi uydurulmuş faizlərlə deyil, real cavablarınızla ölçürük: hansı çərçivədə nə qədər dəqiqsiniz, harada səhv edirsiniz, nəyi təkrarlamalısınız.",
+            "Kursdan sonra sizə möhkəm bir skelet qalacaq. Sərbəstlik isə bu skeletin üzərinə hər gün əlavə etdiyiniz sözlər, eşitdiyiniz dialoqlar və apardığınız söhbətlər hesabına gələcək. Biz irəliləyişinizi uydurulmuş faizlərlə deyil, real cavablarınızla ölçürük: hansı strukturda nə qədər dəqiqsiniz, harada səhv edirsiniz, nəyi təkrarlamalısınız.",
             "Hazırsınızsa, 1-ci günə başlayaq. Uğurlar!",
           ],
           ru: [
-            "После курса у вас останется прочный каркас. А свобода придёт за счёт слов, которые вы будете добавлять к нему каждый день, диалогов, которые будете слушать, и разговоров, которые будете вести. Мы измеряем ваш прогресс не придуманными процентами, а реальными ответами: насколько вы точны в каждой рамке, где ошибаетесь, что стоит повторить.",
+            "После курса у вас останется прочный каркас. А свобода придёт за счёт слов, которые вы будете добавлять к нему каждый день, диалогов, которые будете слушать, и разговоров, которые будете вести. Мы измеряем ваш прогресс не придуманными процентами, а реальными ответами: насколько вы точны в каждой структуре, где ошибаетесь, что стоит повторить.",
             "Если вы готовы, начнём 1-й день. Удачи!",
           ],
           en: [
-            "After the course you'll have a solid framework. Fluency comes from the words you add to it every day, the dialogues you listen to and the conversations you have. We measure your progress with your real answers, never invented percentages: how accurate you are in each frame, where you make mistakes, what to review.",
+            "After the course you'll have a solid framework. Fluency comes from the words you add to it every day, the dialogues you listen to and the conversations you have. We measure your progress with your real answers, never invented percentages: how accurate you are in each structure, where you make mistakes, what to review.",
             "If you're ready, let's start Day 1. Good luck!",
           ],
         },

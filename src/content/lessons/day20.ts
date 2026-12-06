@@ -12,7 +12,7 @@ const day20: Lesson = {
   explanation: [
     "**used to + base verb** = something that happened regularly or was true in the past, but **not now**: I **used to play** tennis (I don't anymore). I **used to have** blonde hair.",
     "Questions and negatives use **did** and **use to** (no d): **Did** you **use to** live here? I **didn't use to** like coffee. Short answers: Yes, I did. / No, I didn't.",
-    "**There used to be** = something existed in the past but not now: **There used to be** a cinema here (Frame 1 + used to).",
+    "**There used to be** = something existed in the past but not now: **There used to be** a cinema here (Structure 1 + used to).",
     "Used to is only for the past. For a habit **now**, use the present simple: I **usually get up** at 7 — not I use to get up.",
     "For repeated **actions** in memories you can also use **would**: Every summer we **would go** to the village. But for states (be, have, live, like) only **used to** works: I **used to have** a dog.",
   ],

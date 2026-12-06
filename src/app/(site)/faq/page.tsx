@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "FAQ" };
 const FAQ: [string, string][] = [
   [
     "Will I be fluent after 33 days?",
-    "No — and be careful with anyone who promises that. After 33 days you will be able to build and change sentences in all six frames, ask and answer questions, connect ideas and handle common conversations. Fluency comes from using English over time; 33English gives you the structure to do that.",
+    "No — and be careful with anyone who promises that. After 33 days you will be able to build and change sentences in all six structures, ask and answer questions, connect ideas and handle common conversations. Fluency comes from using English over time; 33English gives you the structure to do that.",
   ],
   [
     "What level do I need?",
@@ -33,7 +33,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What's free?",
-    `Days 1–${FREE_DAYS}, the Sentence Lab with all six frames, placement, review, your word collection and progress tracking. Premium unlocks the rest of the course.`,
+    `Days 1–${FREE_DAYS}, the Sentence Lab with all six structures, placement, review, your word collection and progress tracking. Premium unlocks the rest of the course.`,
   ],
   ["Can I cancel Premium?", "Yes, anytime. You keep access until the end of the period you paid for."],
   [
