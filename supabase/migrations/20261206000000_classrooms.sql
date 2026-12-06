@@ -12,7 +12,8 @@ returns trigger
 language plpgsql
 as $$
 begin
-  if new.role is distinct from old.role and coalesce(auth.role(), '') <> 'service_role' then
+  -- only signed-in users and visitors are blocked; the server and the SQL editor may change roles
+  if new.role is distinct from old.role and coalesce(auth.role(), '') in ('authenticated', 'anon') then
     raise exception 'role can only be changed by the server';
   end if;
   return new;
@@ -27,7 +28,7 @@ returns trigger
 language plpgsql
 as $$
 begin
-  if new.role <> 'user' and coalesce(auth.role(), '') <> 'service_role' then
+  if new.role <> 'user' and coalesce(auth.role(), '') in ('authenticated', 'anon') then
     new.role := 'user';
   end if;
   return new;
