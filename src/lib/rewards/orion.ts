@@ -3,9 +3,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 /**
  * Orion loyalty points — no cash value. 1 Orion = 1 AZN off, at most half of any price.
  * Earned only on the server, from facts the server already verified:
- *  - +1 for finishing (or replaying) a lesson today
- *  - +1 for earning 120+ XP today
- *    (these two share a hard cap of 2 per day)
+ *  - +1 for finishing a new lesson today (a replay counts only on a day with 150+ XP)
+ *  - +1 for earning 200+ XP today
+ *    (these two share a hard cap of 2 per day and 40 per month)
  *  - +3 for every 7-day streak (7, 14, 21, …)
  *  - +5 for each completed course stage
  */
@@ -18,8 +18,9 @@ export type OrionGrant = { kind: string; ref: string; amount: number; capped: bo
 /** What the learner has earned according to today's facts (before de-duplication). */
 export function orionDue(f: OrionFacts, date: string): OrionGrant[] {
   const out: OrionGrant[] = [];
-  const lessonsToday = (f.today.lesson_complete ?? 0) + (f.today.lesson_replay ?? 0);
-  if (lessonsToday > 0) out.push({ kind: "active", ref: date, amount: ORION.active, capped: true });
+  const newLesson = (f.today.lesson_complete ?? 0) > 0;
+  const solidReplay = (f.today.lesson_replay ?? 0) > 0 && f.todayXp >= ORION.replayXp;
+  if (newLesson || solidReplay) out.push({ kind: "active", ref: date, amount: ORION.active, capped: true });
   if (f.todayXp >= ORION.activePlusXp) out.push({ kind: "active_plus", ref: date, amount: ORION.activePlus, capped: true });
   if (f.streak > 0 && f.streak % 7 === 0) out.push({ kind: "streak", ref: `${f.streak}@${date}`, amount: ORION.streak7, capped: false });
   for (const s of f.stages) out.push({ kind: "stage", ref: s, amount: ORION.stage, capped: false });
@@ -41,8 +42,11 @@ export async function syncOrion(admin: SupabaseClient, uid: string, date: string
     const rows = data ?? [];
     const have = new Set(rows.map((r) => `${r.kind}|${r.ref}`));
     let granted = 0;
+    const month = date.slice(0, 7);
+    let monthCapped = rows.filter((r) => String(r.local_date).startsWith(month) && (r.kind === "active" || r.kind === "active_plus")).reduce((n, r) => n + Number(r.amount), 0);
     for (const g of orionDue(f, date)) {
       if (have.has(`${g.kind}|${g.ref}`)) continue;
+      if (g.capped && monthCapped >= ORION.monthlyCap) continue;
       const { data: amt, error: e } = await admin.rpc("grant_orion", {
         p_user: uid,
         p_kind: g.kind,
@@ -57,6 +61,7 @@ export async function syncOrion(admin: SupabaseClient, uid: string, date: string
       }
       if (Number(amt) > 0) {
         granted += Number(amt);
+        if (g.capped) monthCapped += Number(amt);
         rows.push({ kind: g.kind, ref: g.ref, amount: Number(amt), local_date: date });
       }
     }

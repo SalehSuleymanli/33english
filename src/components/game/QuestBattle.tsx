@@ -19,6 +19,8 @@ import {
 import { useRewards } from "@/lib/rewards/client";
 import { frameById } from "@/content/frames";
 import { EnemyArt, HeroArt } from "./Creatures";
+
+const ABILITY = { armor: "🛡 Armoured: takes less damage", regen: "💚 Heals when you miss", fury: "🔥 Hits harder when hurt" } as const;
 import { GameBar } from "./GameBar";
 import { Confetti } from "@/components/rewards/Confetti";
 import { button } from "@/components/ui/styles";
@@ -125,6 +127,8 @@ export function BattleScreen({
     if (!next.lastCorrect) setMistakes((m) => [...m, { q, given: a.a }]);
     if (hit && hit.type === "hit") pushFloat(`−${hit.dmg}${hit.crit ? "!" : ""}`, "enemy", hit.crit ? "text-f-possession" : "text-white");
     if (hurtTotal) pushFloat(`−${hurtTotal}`, "hero", "text-bad");
+    const regen = next.fx.find((f) => f.type === "regen");
+    if (regen && regen.type === "regen") pushFloat(`+${regen.amount}`, "enemy", "text-good");
     else if (fbk.blocked) pushFloat("Blocked!", "hero", "text-f-passive");
     setAnim((x) => ({
       ...x,
@@ -247,7 +251,13 @@ export function BattleScreen({
             pct={ePct}
             dark={dark}
             extra={
-              <span className="flex gap-1" aria-label={`Enemy ${b.enemyIdx + 1} of ${stage.enemies.length}`}>
+              <span className="flex flex-wrap items-center gap-1" aria-label={`Enemy ${b.enemyIdx + 1} of ${stage.enemies.length}`}>
+                {(enemy.rank || enemy.ability) && (
+                  <span className="mr-1 rounded-full bg-black/35 px-2 py-0.5 text-[0.65rem] font-bold text-white">
+                    {enemy.rank === "champion" ? "👑 " : enemy.rank === "elite" ? "⭐ " : ""}
+                    {enemy.ability && <Tr>{ABILITY[enemy.ability]}</Tr>}
+                  </span>
+                )}
                 {stage.enemies.map((_, i) => (
                   <span key={i} className={`size-2 rounded-full ${i < b.enemyIdx ? "bg-black/25" : i === b.enemyIdx ? "bg-[#e84a5f]" : "bg-white/80"}`} />
                 ))}
@@ -255,7 +265,7 @@ export function BattleScreen({
             }
           >
             <div key={`e${anim.key}-${b.enemyIdx}`} className={`${anim.enemy}`}>
-              <EnemyArt art={enemy.art} size={enemy.boss ? 150 : 128} mood={fb?.ok ? "hurt" : "idle"} className="mx-auto" />
+              <EnemyArt art={enemy.art} rank={enemy.rank} hue={enemy.hue} shade={enemy.shade} size={enemy.boss ? 150 : 128} mood={fb?.ok ? "hurt" : "idle"} className="mx-auto" />
             </div>
             {anim.floats
               .filter((f) => f.side === "enemy")
@@ -612,7 +622,7 @@ function BattleResult({
             }}
           >
             <HeroArt id={battle.hero} size={120} mood={won ? "happy" : "hurt"} className={won ? "anim-bob" : ""} />
-            {!won && <EnemyArt art={currentEnemy(battle).art} size={110} />}
+            {!won && <EnemyArt art={currentEnemy(battle).art} rank={currentEnemy(battle).rank} hue={currentEnemy(battle).hue} shade={currentEnemy(battle).shade} size={110} />}
           </div>
           <div className="p-6 sm:p-8">
             {won && (

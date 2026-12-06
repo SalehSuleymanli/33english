@@ -113,7 +113,7 @@ export function LabView() {
       <p className="mt-1 max-w-2xl text-ink-2">
         <Tr>
           {
-            "Choose a frame and a sentence, then change it. Every result is built by rules and checked — and when a change isn't natural English, the Lab tells you why."
+            "Choose a structure and a sentence, then change it. Every result is built by rules and checked — and when a change isn't natural English, the Lab tells you why."
           }
         </Tr>
       </p>

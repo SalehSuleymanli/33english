@@ -5,9 +5,9 @@ export const EXAM_FINAL: Test = {
   kind: "exam",
   title: { en: "Comprehensive final exam", az: "Yekun imtahan", ru: "Итоговый экзамен" },
   description: {
-    en: "All 33 days: every frame, tense and combination, plus a short text. 30 questions, 30 minutes.",
-    az: "Bütün 33 gün: hər çərçivə, zaman və birləşmə, üstəgəl qısa mətn. 30 sual, 30 dəqiqə.",
-    ru: "Все 33 дня: каждая рамка, время и сочетание, плюс короткий текст. 30 вопросов, 30 минут.",
+    en: "All 33 days: every structure, tense and combination, plus a short text. 30 questions, 30 minutes.",
+    az: "Bütün 33 gün: hər struktur, zaman və birləşmə, üstəgəl qısa mətn. 30 sual, 30 dəqiqə.",
+    ru: "Все 33 дня: каждая структура, время и сочетание, плюс короткий текст. 30 вопросов, 30 минут.",
   },
   minutes: 30,
   timed: true,

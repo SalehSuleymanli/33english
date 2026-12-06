@@ -23,7 +23,7 @@ export function HeroTransformer() {
   const seed = seedById("ac-work")!;
   const r = build(seed, { ...DEFAULT_OPTIONS, ...MOVES[i].o });
   return (
-    <div className="frame-actions rounded-[1.5rem] border border-line bg-surface p-5 shadow-lift sm:p-7">
+    <div className="structure-actions rounded-[1.5rem] border border-line bg-surface p-5 shadow-lift sm:p-7">
       <p className="text-sm font-bold text-muted">Try it — tap to change the sentence</p>
       <div className="mt-5 min-h-[7.5rem] sm:min-h-[8.5rem]" aria-live="polite">
         {r.ok && (

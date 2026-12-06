@@ -62,7 +62,7 @@ function buildQuestion(stage: Stage, r: () => number, id: string): Question | nu
     if (!res.ok) continue;
     const words = res.sentence.split(" ");
     if (words.length < 3 || words.length > 9) continue;
-    return { kind: "build", id, prompt: "Put the words in order to attack!", tiles: scramble(r, words), answer: res.sentence, frame, tip: res.notes[0] ?? "Follow the frame: each word has its place." };
+    return { kind: "build", id, prompt: "Put the words in order to attack!", tiles: scramble(r, words), answer: res.sentence, frame, tip: res.notes[0] ?? "Follow the structure: each word has its place." };
   }
   return null;
 }
@@ -128,6 +128,7 @@ export type Fx =
   | { type: "hit"; dmg: number; crit: boolean }
   | { type: "hurt"; dmg: number; blocked: boolean; rage?: boolean }
   | { type: "heal"; amount: number }
+  | { type: "regen"; amount: number }
   | { type: "shield" }
   | { type: "special" }
   | { type: "defeat"; enemy: string; drop?: "potion" | "shield" }
@@ -236,6 +237,7 @@ export function step(b: Battle, action: Action): Battle {
     const crit = specialArmed;
     if (specialArmed) dmg = Math.round(dmg * 2.5);
     if (b.hero === "owl" && combo >= 2) dmg = Math.round(dmg * 1.25);
+    if (enemy.ability === "armor") dmg = Math.round(dmg * 0.75);
     specialArmed = false;
     if (combo % 3 === 0) specialReady = true;
     enemyHp -= dmg;
@@ -262,8 +264,15 @@ export function step(b: Battle, action: Action): Battle {
       shieldUp = false;
       fx.push({ type: "hurt", dmg: 0, blocked: true });
     } else {
-      hp -= enemy.atk;
-      fx.push({ type: "hurt", dmg: enemy.atk, blocked: false });
+      const furious = enemy.ability === "fury" && enemyHp < enemy.hp / 2;
+      const dmg = furious ? Math.round(enemy.atk * 1.5) : enemy.atk;
+      hp -= dmg;
+      fx.push({ type: "hurt", dmg, blocked: false, rage: furious || undefined });
+    }
+    if (enemy.ability === "regen" && enemyHp < enemy.hp) {
+      const amount = Math.min(enemy.hp - enemyHp, Math.round(enemy.hp * 0.12));
+      enemyHp += amount;
+      fx.push({ type: "regen", amount });
     }
   }
 

@@ -61,7 +61,7 @@ export function QuestGame() {
               <Tr>{"Word Quest"}</Tr>
             </h1>
             <p className="mt-2 opacity-80">
-              <Tr>{"The Muddles have scrambled every sentence in the land. Answer correctly to attack — every battle teaches one of the six frames."}</Tr>
+              <Tr>{"The Muddles have scrambled every sentence in the land. Answer correctly to attack — every battle teaches one of the six structures."}</Tr>
             </p>
           </div>
           <div className="pointer-events-none absolute -bottom-3 right-2 flex items-end sm:right-10">
@@ -178,7 +178,7 @@ export function QuestGame() {
                             }`}
                           >
                             {s.boss ? (
-                              <EnemyArt art={s.enemies[0].art} size={s.boss ? 64 : 40} className={open ? "" : "opacity-40 grayscale"} />
+                              <EnemyArt art={s.enemies[s.enemies.length - 1].art} rank={s.enemies[s.enemies.length - 1].rank} hue={s.enemies[s.enemies.length - 1].hue} shade={s.enemies[s.enemies.length - 1].shade} size={s.boss ? 64 : 40} className={open ? "" : "opacity-40 grayscale"} />
                             ) : open ? (
                               s.n
                             ) : (

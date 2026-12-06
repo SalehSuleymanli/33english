@@ -6,11 +6,11 @@ const day05: Lesson = {
   frame: "possession",
   title: "Have and has",
   objective: "Talk about what people have, and tell possession 'have' from helper 'have'.",
-  builds_on: "Have joins the frames you know: I have a car, she has time. On Day 11 it comes back as a helper (have done).",
+  builds_on: "Have joins the structures you know: I have a car, she has time. On Day 11 it comes back as a helper (have done).",
   outcome: "Order food and ask what a place has.",
   minutes: 20,
   explanation: [
-    "**Frame 5: possession** = subject + **have / has** + thing. I **have** a car. She **has** two brothers.",
+    "**Structure 5: possession** = subject + **have / has** + thing. I **have** a car. She **has** two brothers.",
     "**Has** is for he / she / it. Everyone else uses **have**. Past: **had** for everyone.",
     "Possession have is a normal verb, so questions and negatives use **do / does / did**: **Do** you **have** a pen? She **doesn't have** time. We **didn't have** a car.",
     "British English also says **have got**: I've got a car. Have you got a pen? Both are correct; this course uses do-questions.",
@@ -64,7 +64,7 @@ const day05: Lesson = {
     { wrong: "Does he has a car?", right: "Does he have a car?", why: "After does → **have**." },
     { wrong: "I haven't a car.", right: "I don't have a car.", why: "Modern English: **don't have** (or haven't got)." },
     { wrong: "I am having a car.", right: "I have a car.", why: "Possession is a state → no continuous." },
-    { wrong: "There have a lot of people.", right: "There are a lot of people.", why: "Existence is Frame 1 (there is / are), not have." },
+    { wrong: "There have a lot of people.", right: "There are a lot of people.", why: "Existence is Structure 1 (there is / are), not have." },
   ],
   guided: {
     goal: "Build: Does the hotel have a pool?",

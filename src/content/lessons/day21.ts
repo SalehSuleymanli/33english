@@ -10,8 +10,8 @@ const day21: Lesson = {
   outcome: "Explain how you are adapting to a new job, city or habit.",
   minutes: 20,
   explanation: [
-    "**be used to + noun / verb-ing** = be accustomed to something; it already feels normal. It's a **state** (Frame 2): I'**m used to** playing football. She **isn't used to** the cold.",
-    "**get used to + noun / verb-ing** = become accustomed. It's a **process**, a change (Frame 3): I **get used to** new places quickly. I'**m getting used to** my new job. I **got used to** it.",
+    "**be used to + noun / verb-ing** = be accustomed to something; it already feels normal. It's a **state** (Structure 2): I'**m used to** playing football. She **isn't used to** the cold.",
+    "**get used to + noun / verb-ing** = become accustomed. It's a **process**, a change (Structure 3): I **get used to** new places quickly. I'**m getting used to** my new job. I **got used to** it.",
     "After be / get used to, **to** is a preposition, so the verb takes **-ing**: used to **working** — never used to work. This is the big difference from Day 20's used to + base verb.",
     "Both work in any tense: I **was used to** the noise. You'**ll get used to** it. Have you **got used to** the new office yet?",
     "Compare (from your notes): I **am used to playing** football (it's normal for me) · I **get used to** playing football (I adapt, simple) · I **am getting used to** playing football (I'm adapting now).",

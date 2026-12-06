@@ -79,7 +79,7 @@ export default function JourneyPage() {
             <Tr>{FREE_DAYS}</Tr>{" "}
             <Tr>
               {
-                "— the five core frames and the first linking structures — are free, along with the Sentence Lab, review and your word collection. Premium unlocks Days"
+                "— the five core structures and the first linking structures — are free, along with the Sentence Lab, review and your word collection. Premium unlocks Days"
               }
             </Tr>{" "}
             {FREE_DAYS + 1}

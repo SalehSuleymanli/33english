@@ -19,7 +19,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "first-sentence", title: "First sentence", description: "Answer your first exercise correctly.", progress: (s) => ({ value: Math.min(1, correctCount(s)), target: 1 }) },
   { id: "day-one", title: "Day one done", description: "Complete Day 1.", progress: (s) => ({ value: completedDays(s).includes(1) ? 1 : 0, target: 1 }) },
   { id: "first-week", title: "Free week complete", description: "Complete Days 1–7.", progress: (s) => ({ value: completedDays(s).filter((d) => d <= 7).length, target: 7 }) },
-  { id: "six-frames", title: "All six frames", description: "Complete the days that teach the six frames (Days 1–5 and 14).", progress: (s) => ({ value: framesDone(s), target: 6 }) },
+  { id: "six-frames", title: "All six structures", description: "Complete the days that teach the six structures (Days 1–5 and 14).", progress: (s) => ({ value: framesDone(s), target: 6 }) },
   { id: "halfway", title: "Halfway", description: "Complete 17 days.", progress: (s) => ({ value: completedDays(s).length, target: 17 }) },
   { id: "graduate", title: "Graduate", description: "Complete all 33 days.", progress: (s) => ({ value: completedDays(s).length, target: 33 }) },
   { id: "hundred", title: "One hundred right", description: "Give 100 correct answers.", progress: (s) => ({ value: correctCount(s), target: 100 }) },

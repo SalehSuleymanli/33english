@@ -16,7 +16,7 @@ export default function ScenariosPage() {
         <Tr>{"Conversations"}</Tr>
       </h1>
       <p className="mt-1 max-w-2xl text-ink-2">
-        <Tr>{"Real situations built on the frames you're learning. Listen, role-play, check your understanding, and say the key lines yourself."}</Tr>
+        <Tr>{"Real situations built on the structures you're learning. Listen, role-play, check your understanding, and say the key lines yourself."}</Tr>
       </p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {list.map((s) => (

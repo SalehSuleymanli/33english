@@ -33,7 +33,8 @@ describe("plans", () => {
   it("applies Orion up to half the price", () => {
     expect(quote("monthly", 10, true)).toEqual({ price: 49, orion: 10, amount: 39 });
     expect(quote("monthly", 100, true)).toEqual({ price: 49, orion: 24, amount: 25 });
-    expect(quote("annual", 100, true)).toEqual({ price: 120, orion: 60, amount: 60 });
+    expect(quote("annual", 100, true)).toEqual({ price: 120, orion: 50, amount: 70 });
+    expect(quote("monthly", 40, true)).toEqual({ price: 49, orion: 24, amount: 25 });
     expect(quote("annual", 100, false).amount).toBe(120);
   });
   it("extends from the later of now and the current end", () => {

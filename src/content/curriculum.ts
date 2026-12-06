@@ -45,7 +45,7 @@ export const CURRICULUM: LessonSummary[] = [
   { day: 30, stage: "application", title: "As, like · so, such · -ing or to", objective: "Tell as from like and so from such, and know which verbs take -ing or to.", outcome: "Describe things strongly and use verb + verb correctly.", minutes: 20, scenario: "Planning a weekend trip" },
   { day: 31, stage: "application", title: "Reported speech: she said that…", objective: "Report statements, questions and requests.", outcome: "Pass on messages accurately.", minutes: 25, scenario: "Passing on a message" },
   { day: 32, stage: "application", title: "Linking words: telling a story", objective: "Sequence events with first, then, after that, meanwhile, eventually and narrative tenses.", outcome: "Tell a clear, engaging story about something that happened.", minutes: 25, scenario: "Telling a story" },
-  { day: 33, stage: "application", title: "IELTS: exam-ready English", objective: "Use the six frames to structure IELTS-style speaking answers and short essays.", outcome: "Answer exam-style speaking questions with confidence.", minutes: 30, scenario: "Speaking test practice" },
+  { day: 33, stage: "application", title: "IELTS: exam-ready English", objective: "Use the six structures to structure IELTS-style speaking answers and short essays.", outcome: "Answer exam-style speaking questions with confidence.", minutes: 30, scenario: "Speaking test practice" },
 ];
 
 export const summaryByDay = (day: number) => CURRICULUM.find((c) => c.day === day);

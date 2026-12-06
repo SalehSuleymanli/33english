@@ -13,6 +13,7 @@ import { button, card } from "@/components/ui/styles";
 import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { LAUNCH_END } from "@/lib/launch";
 import { OrionCard } from "@/components/app/OrionCard";
+import { OrionInfo } from "@/components/app/OrionInfo";
 
 type Viewer = {
   signedIn: boolean;
@@ -201,7 +202,7 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
                   <span>
                     <Tr>{"Use my Orion points:"}</Tr> <b>−{fmt(quote(plan, balance, true).orion)}</b>
                     <span className="block text-sm text-muted">
-                      <Tr>{"You have"}</Tr> {balance} <Tr>{"Orion. Up to half of the price can be paid with Orion."}</Tr>
+                      <Tr>{"You have"}</Tr> {balance} <Tr>{"Orion. Orion can cover up to half of the price, at most 50 AZN."}</Tr> <OrionInfo />
                     </span>
                   </span>
                 </label>

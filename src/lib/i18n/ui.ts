@@ -22,6 +22,7 @@ export const UI = {
   "nav.words": { en: "Words", az: "Sözlər", ru: "Слова" },
   "nav.progress": { en: "Progress", az: "İrəliləyiş", ru: "Прогресс" },
   "nav.profile": { en: "Profile", az: "Profil", ru: "Профиль" },
+  "nav.classes": { en: "Classes", az: "Siniflər", ru: "Классы" },
   "nav.settings": { en: "Settings", az: "Parametrlər", ru: "Настройки" },
   "nav.menu": { en: "Menu", az: "Menyu", ru: "Меню" },
   "nav.home": { en: "33English home", az: "33English ana səhifə", ru: "Главная 33English" },
@@ -68,9 +69,9 @@ export const UI = {
 
   // games hub
   "games.lead": {
-    en: "Play to practise. Every game uses the same six frames and real everyday vocabulary.",
-    az: "Oynayaraq məşq edin. Hər oyun eyni altı çərçivəyə və real gündəlik lüğətə əsaslanır.",
-    ru: "Тренируйтесь в игре. Все игры построены на тех же шести рамках и реальной повседневной лексике.",
+    en: "Play to practise. Every game uses the same six structures and real everyday vocabulary.",
+    az: "Oynayaraq məşq edin. Hər oyun eyni altı struktura və real gündəlik lüğətə əsaslanır.",
+    ru: "Тренируйтесь в игре. Все игры построены на тех же шести структурах и реальной повседневной лексике.",
   },
 
   // course

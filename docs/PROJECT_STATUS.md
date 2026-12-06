@@ -84,3 +84,13 @@ All six phases are implemented. The product runs end to end without any external
 - Flow: `/api/pay/create` (server prices the order, applies Orion up to 50%) → Epoint page → Epoint POSTs `/api/pay/epoint/result` (signature checked, amount must match) → `fulfilOrder` sets `subscriptions` and records the Orion spend. The browser redirect never grants access.
 - Switch on: Vercel env `EPOINT_PUBLIC_KEY`, `EPOINT_PRIVATE_KEY` (server only) and `NEXT_PUBLIC_PAYMENTS=epoint`; result URL in the Epoint cabinet: `https://33english.com/api/pay/epoint/result`.
 - SQL: `supabase/migrations/20261202000000_epoint_payments.sql`.
+
+## Roles, classrooms and polish (December 2026)
+
+- **Roles:** `profiles.role` = user | student | teacher | admin. A trigger lets only the service role change it. Joining a class makes a user a student; leaving all classes makes them a user again. Teachers apply on /classes and the admin approves them on /classes/admin.
+- **Classrooms:** teachers create classes (6-character join code), see each student's current day, days done, average score, accuracy, weak structure and last activity, give homework (a course day + due date) and remove students. Students see their classes and homework on /classes. All writes go through `/api/classroom` (checked and rate-limited); tables have RLS with no direct client access.
+- **Orion:** discount per product = min(balance, 50% of price, 50 AZN). Earning: +1 for a new lesson (a replay only counts with 150+ XP that day), +1 for 200+ XP; at most 2 a day and 40 a month; +3 per 7-day streak; +5 per stage. An "i" button explains the rules.
+- **Word Quest:** 4 regular enemies per world (16 in total), a different line-up every stage, elite and champion versions (crowns, glow) and abilities: armor (−25% damage taken), regen (heals on your mistakes), fury (×1.5 damage below half health).
+- **Lab:** the sentence picker shows real present-simple sentences built by the engine.
+- **Wording:** "frame" is now "structure" (struktur / структура) everywhere; new home headline and "what we don't promise" text; Today's rings are now "Today's progress" with explanations.
+- SQL: `supabase/migrations/20261206000000_classrooms.sql`. Make yourself admin: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'YOUR_EMAIL');`

@@ -10,6 +10,7 @@ describe("orion", () => {
   });
   it("gives at most two capped points per day", () => {
     const g = orionDue({ ...base, today: { lesson_complete: 3 }, todayXp: 500 }, "2026-12-01");
+    expect(orionDue({ ...base, today: { lesson_replay: 5 }, todayXp: 40 }, "d")).toEqual([]);
     const capped = g.filter((x) => x.capped);
     expect(capped.reduce((n, x) => n + x.amount, 0)).toBe(2);
     expect(new Set(capped.map((x) => x.kind + x.ref)).size).toBe(capped.length);
@@ -22,7 +23,8 @@ describe("orion", () => {
   });
   it("discount never exceeds half the price", () => {
     expect(maxOrionDiscount(120, 10)).toBe(10);
-    expect(maxOrionDiscount(120, 500)).toBe(60);
+    expect(maxOrionDiscount(120, 500)).toBe(50);
+    expect(maxOrionDiscount(30, 500)).toBe(15);
     expect(maxOrionDiscount(49, 500)).toBe(24);
     expect(maxOrionDiscount(49, -3)).toBe(0);
   });

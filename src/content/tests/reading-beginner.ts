@@ -43,10 +43,10 @@ export const READING_BEGINNER: Test[] = [
         { en: "friendly", az: "mehriban", ru: "дружелюбный" },
       ],
       grammar: [
-        { en: "There are twelve houses … there is a small shop", note: { az: "1-ci çərçivə: cəm → there are, tək → there is.", ru: "Рамка 1: множественное → there are, единственное → there is." } },
-        { en: "My brother is a student", note: { az: "2-ci çərçivə: be + peşə (a/an ilə).", ru: "Рамка 2: be + профессия (с a/an)." } },
-        { en: "I have a brother … We have a cat", note: { az: "5-ci çərçivə: sahiblik.", ru: "Рамка 5: обладание." } },
-        { en: "Every morning I get up at seven … she sleeps all day", note: { az: "3-cü çərçivə, Present Simple: vərdişlər; she sleeps (-s).", ru: "Рамка 3, Present Simple: привычки; she sleeps (-s)." } },
+        { en: "There are twelve houses … there is a small shop", note: { az: "1-ci struktur: cəm → there are, tək → there is.", ru: "Структура 1: множественное → there are, единственное → there is." } },
+        { en: "My brother is a student", note: { az: "2-ci struktur: be + peşə (a/an ilə).", ru: "Структура 2: be + профессия (с a/an)." } },
+        { en: "I have a brother … We have a cat", note: { az: "5-ci struktur: sahiblik.", ru: "Структура 5: обладание." } },
+        { en: "Every morning I get up at seven … she sleeps all day", note: { az: "3-cü struktur, Present Simple: vərdişlər; she sleeps (-s).", ru: "Структура 3, Present Simple: привычки; she sleeps (-s)." } },
       ],
     },
     sections: [
@@ -103,9 +103,9 @@ export const READING_BEGINNER: Test[] = [
         { en: "village", az: "kənd", ru: "деревня" },
       ],
       grammar: [
-        { en: "There were a lot of people there", note: { az: "1-ci çərçivə keçmişdə: there were (cəm).", ru: "Рамка 1 в прошлом: there were (мн. число)." } },
+        { en: "There were a lot of people there", note: { az: "1-ci struktur keçmişdə: there were (cəm).", ru: "Структура 1 в прошлом: there were (мн. число)." } },
         { en: "They bought … they didn't buy them", note: { az: "Past Simple: buy → bought; inkar didn't + V1.", ru: "Past Simple: buy → bought; отрицание didn't + V1." } },
-        { en: "The tomatoes were very cheap", note: { az: "2-ci çərçivə keçmişdə: were.", ru: "Рамка 2 в прошлом: were." } },
+        { en: "The tomatoes were very cheap", note: { az: "2-ci struktur keçmişdə: were.", ru: "Структура 2 в прошлом: were." } },
         { en: "they are going to visit … they will take", note: { az: "Gələcək: plan → going to; sonrakı hərəkət → will.", ru: "Будущее: план → going to; следующее действие → will." } },
       ],
     },

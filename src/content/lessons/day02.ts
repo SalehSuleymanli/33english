@@ -59,7 +59,7 @@ const day02: Lesson = {
     { label: "Past · you / we / they", positive: "You were right.", negative: "You weren't right.", question: "Were you right?", shortAnswers: "Yes, you were. / No, you weren't." },
   ],
   mistakes: [
-    { wrong: "I am agree with you.", right: "I agree with you.", why: "Agree is a verb, not a description. Don't add be (that's Frame 3)." },
+    { wrong: "I am agree with you.", right: "I agree with you.", why: "Agree is a verb, not a description. Don't add be (that's Structure 3)." },
     { wrong: "She is teacher.", right: "She is a teacher.", why: "One person's job needs **a / an**." },
     { wrong: "He have 25 years.", right: "He is 25 (years old).", why: "Age uses **be** in English, not have." },
     { wrong: "They was very friendly.", right: "They were very friendly.", why: "They → **were**." },
@@ -77,7 +77,7 @@ const day02: Lesson = {
   practice: [
     { id: "d02-p01", type: "choice", prompt: "Choose the correct sentence.", options: ["My friends is from Turkey.", "My friends are from Turkey.", "My friends am from Turkey."], answer: 1, explanation: "My friends = they → **are**.", frame: "states", skill: "form" },
     { id: "d02-p02", type: "fill", prompt: "Complete with am, is or are.", sentence: "It ___ very hot in July.", accept: ["is"], explanation: "It → **is**.", frame: "states", skill: "form" },
-    { id: "d02-p03", type: "fill", prompt: "Complete with the negative.", sentence: "I'm sorry, Ms. Lopez ___ in the office today.", accept: ["isn't", "is not"], traps: [{ text: "doesn't", feedback: "Frame 2 uses be: is not / isn't." }], explanation: "Negative of is: **isn't**.", frame: "states", skill: "negatives" },
+    { id: "d02-p03", type: "fill", prompt: "Complete with the negative.", sentence: "I'm sorry, Ms. Lopez ___ in the office today.", accept: ["isn't", "is not"], traps: [{ text: "doesn't", feedback: "Structure 2 uses be: is not / isn't." }], explanation: "Negative of is: **isn't**.", frame: "states", skill: "negatives" },
     { id: "d02-p04", type: "order", prompt: "Make a question.", tiles: ["Are", "you", "from", "Canada?"], explanation: "**Be** first, then the subject.", frame: "states", skill: "questions" },
     { id: "d02-p05", type: "transform", prompt: "Make it a question.", source: "She is your manager.", instruction: "Ask about it.", accept: ["Is she your manager?"], explanation: "Swap: **Is she…?**", frame: "states", skill: "questions" },
     { id: "d02-p06", type: "transform", prompt: "Make it negative.", source: "We are ready to start.", instruction: "Use not.", accept: ["We are not ready to start.", "We aren't ready to start.", "We're not ready to start."], explanation: "**are + not**.", frame: "states", skill: "negatives" },
