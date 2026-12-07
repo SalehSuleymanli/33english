@@ -2,7 +2,12 @@
 
 import { Tr } from "@/components/i18n/Tr";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { frameById } from "@/content/frames";
+import type { FrameId } from "@/content/types";
+import { trPhrase } from "@/lib/i18n/phrases";
+import { useLang } from "@/lib/i18n/useLang";
 import type { Exercise } from "@/content/types";
 import { useLearner } from "@/lib/learner/store";
 import { completedDays, recordAnswer } from "@/lib/learner/state";
@@ -25,7 +30,7 @@ type Card =
 
 type Session = { title: string; source: "review" | "lesson"; cards: Card[] };
 
-async function fetchExercises(body: { ids: string[] } | { day: number }): Promise<(Exercise & { day: number })[]> {
+async function fetchExercises(body: { ids: string[] } | { day: number } | { frame: string }): Promise<(Exercise & { day: number })[]> {
   const r = await fetch("/api/exercises", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -109,6 +114,21 @@ export function PracticeView() {
       setLoading(false);
     }
   }
+
+  // /practice?frame=passive — a structure session (used by class homework)
+  const params = useSearchParams();
+  const lang = useLang();
+  const frameParam = params.get("frame");
+  const startedFrame = useRef(false);
+  useEffect(() => {
+    if (!hydrated || !frameParam || startedFrame.current || !frameById(frameParam as FrameId)) return;
+    startedFrame.current = true;
+    void start(async () => ({
+      title: `${trPhrase("Practice", lang)}: ${trPhrase(frameById(frameParam as FrameId)!.name, lang)}`,
+      source: "lesson",
+      cards: (await fetchExercises({ frame: frameParam })).map((ex) => ({ kind: "exercise" as const, ex, day: ex.day })),
+    }));
+  }, [hydrated, frameParam, lang]);
 
   if (session) return <Runner session={session} onExit={() => setSession(null)} />;
 

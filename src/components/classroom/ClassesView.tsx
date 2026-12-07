@@ -7,12 +7,21 @@ import { trPhrase } from "@/lib/i18n/phrases";
 import { button, card } from "@/components/ui/styles";
 import { CT } from "./text";
 import { act, getJSON } from "./api";
+import { fmtDate, hwLink, type Hw, hwTitle } from "./shared";
 
 type Role = "user" | "student" | "teacher" | "admin";
 type Overview = {
   role: Role;
   application: { status: "pending" | "approved" | "rejected" } | null;
-  studentClasses: { id: string; name: string; teacher: string; assignments: { id: string; title: string; day: number | null; due_on: string | null; note: string; done: boolean }[] }[];
+  studentClasses: {
+    id: string;
+    name: string;
+    teacher: string;
+    attendance: number | null;
+    news: { id: string; body: string; created_at: string }[];
+    leaderboard: { name: string; xp: number; me: boolean }[];
+    assignments: (Hw & { personal: boolean; done: boolean; progress: string | null; overdue: boolean })[];
+  }[];
   teacherClasses: { id: string; name: string; code: string; members: number }[];
 };
 
@@ -20,7 +29,14 @@ const input = "h-12 w-full rounded-xl border border-line-strong bg-surface px-4 
 
 export function RoleBadge({ role }: { role: Role }) {
   const lang = useLang();
-  const tone = role === "teacher" ? "bg-f-actions/15 text-f-actions" : role === "admin" ? "bg-bad/15 text-bad" : role === "student" ? "bg-accent/15 text-accent" : "bg-surface-2 text-muted";
+  const tone =
+    role === "teacher"
+      ? "bg-f-actions/15 text-f-actions"
+      : role === "admin"
+        ? "bg-bad/15 text-bad"
+        : role === "student"
+          ? "bg-accent/15 text-accent"
+          : "bg-surface-2 text-muted";
   return <span className={`inline-flex rounded-full px-3 py-1 text-sm font-bold ${tone}`}>{CT.roles[role][lang]}</span>;
 }
 
@@ -110,7 +126,15 @@ export function ClassesView() {
               void run({ action: "create", name: className }, () => setClassName(""));
             }}
           >
-            <input className={input} value={className} onChange={(e) => setClassName(e.target.value)} placeholder={t("newClass")} aria-label={t("newClass")} maxLength={80} required />
+            <input
+              className={input}
+              value={className}
+              onChange={(e) => setClassName(e.target.value)}
+              placeholder={t("newClass")}
+              aria-label={t("newClass")}
+              maxLength={80}
+              required
+            />
             <button type="submit" disabled={busy} className={button("primary")}>
               {t("create")}
             </button>
@@ -149,7 +173,14 @@ export function ClassesView() {
           <input
             className={`${input} font-mono text-lg font-bold uppercase tracking-[0.3em] sm:max-w-56`}
             value={code}
-            onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))}
+            onChange={(e) =>
+              setCode(
+                e.target.value
+                  .toUpperCase()
+                  .replace(/[^A-Z0-9]/g, "")
+                  .slice(0, 6),
+              )
+            }
             placeholder="K7M2Q9"
             aria-label={t("code")}
             required
@@ -184,27 +215,88 @@ export function ClassesView() {
                   {t("leave")}
                 </button>
               </div>
+              {k.news.length > 0 && (
+                <div className="mt-4 rounded-xl border border-accent/30 bg-accent/5 p-3">
+                  <h4 className="text-sm font-bold text-accent">{t("news")}</h4>
+                  <ul className="mt-1 flex flex-col gap-2">
+                    {k.news.slice(0, 3).map((n) => (
+                      <li key={n.id} className="text-sm">
+                        <span className="text-xs text-muted">{fmtDate(n.created_at, lang)} · </span>
+                        <span className="whitespace-pre-line">{n.body}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <h4 className="mt-4 text-sm font-bold text-muted">{t("homework")}</h4>
               {k.assignments.length === 0 && <p className="mt-1 text-sm text-muted">{t("noHomework")}</p>}
               <ul className="mt-2 flex flex-col gap-2">
-                {k.assignments.map((a) => (
-                  <li key={a.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-surface-2 p-3">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${a.done ? "bg-good/15 text-good" : "bg-accent/15 text-accent"}`}>{a.done ? t("done") : t("todo")}</span>
-                    <span className="font-semibold">{a.title}</span>
-                    {a.due_on && (
-                      <span className="text-sm text-muted">
-                        · {t("due")}: {new Date(a.due_on).toLocaleDateString(lang === "en" ? "en-GB" : lang)}
+                {k.assignments.map((a) => {
+                  const href = hwLink(a);
+                  return (
+                    <li key={a.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-surface-2 p-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-bold ${a.done ? "bg-good/15 text-good" : a.overdue ? "bg-bad/15 text-bad" : "bg-accent/15 text-accent"}`}
+                      >
+                        {a.done ? t("done") : a.overdue ? t("overdue") : t("todo")}
                       </span>
-                    )}
-                    {a.note && <span className="w-full text-sm text-ink-2">{a.note}</span>}
-                    {a.day && !a.done && (
-                      <Link href={`/learn/${a.day}`} className={`${button("primary", "sm")} ml-auto`}>
-                        {t("openDay")} {a.day}
-                      </Link>
-                    )}
-                  </li>
-                ))}
+                      <span className="font-semibold">{hwTitle(a, lang)}</span>
+                      {a.personal && <span className="text-xs font-semibold text-accent">{t("personal")}</span>}
+                      {a.progress && !a.done && <span className="text-xs tabular-nums text-muted">{a.progress}</span>}
+                      {a.due_on && (
+                        <span className="text-sm text-muted">
+                          · {t("due")}: {fmtDate(a.due_on, lang)}
+                        </span>
+                      )}
+                      {a.note && <span className="w-full text-sm text-ink-2">{a.note}</span>}
+                      {!a.done && href && (
+                        <Link href={href} className={`${button("primary", "sm")} ml-auto`}>
+                          {t("start")}
+                        </Link>
+                      )}
+                      {a.kind === "custom" && (
+                        <label className="ml-auto flex items-center gap-2 text-sm font-semibold">
+                          <input
+                            type="checkbox"
+                            className="size-5"
+                            checked={a.done}
+                            disabled={busy}
+                            onChange={(e) => void run({ action: "tick", assignmentId: a.id, done: e.target.checked })}
+                          />
+                          {t("markDone")}
+                        </label>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
+              {(k.leaderboard.length > 1 || k.attendance != null) && (
+                <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_auto]">
+                  {k.leaderboard.length > 1 && (
+                    <div>
+                      <h4 className="text-sm font-bold text-muted">{t("leaderboard")}</h4>
+                      <ol className="mt-2 flex flex-col gap-1 text-sm">
+                        {k.leaderboard.map((r, i) => (
+                          <li key={i} className={`flex items-center gap-3 rounded-lg px-3 py-1.5 ${r.me ? "bg-accent/10 font-bold" : ""}`}>
+                            <span className="w-5 text-right tabular-nums text-muted">{i + 1}</span>
+                            <span className="flex-1">
+                              {r.name}
+                              {r.me && <span className="ml-1 text-xs text-accent">({t("you")})</span>}
+                            </span>
+                            <span className="tabular-nums">{r.xp} XP</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                  {k.attendance != null && (
+                    <div className="self-start rounded-xl bg-surface-2 p-4 text-center">
+                      <p className="text-xs font-semibold text-muted">{t("attendance")}</p>
+                      <p className="text-2xl font-extrabold tabular-nums">{k.attendance}%</p>
+                    </div>
+                  )}
+                </div>
+              )}
             </article>
           ))}
         </section>
@@ -229,9 +321,32 @@ export function ClassesView() {
                   void run({ action: "apply", ...app });
                 }}
               >
-                <input className={input} value={app.fullName} onChange={(e) => setApp({ ...app, fullName: e.target.value })} placeholder={t("fullName")} aria-label={t("fullName")} required minLength={2} maxLength={120} />
-                <input className={input} value={app.organisation} onChange={(e) => setApp({ ...app, organisation: e.target.value })} placeholder={t("organisation")} aria-label={t("organisation")} maxLength={160} />
-                <input className={`${input} sm:col-span-2`} value={app.contact} onChange={(e) => setApp({ ...app, contact: e.target.value })} placeholder={t("contact")} aria-label={t("contact")} maxLength={120} />
+                <input
+                  className={input}
+                  value={app.fullName}
+                  onChange={(e) => setApp({ ...app, fullName: e.target.value })}
+                  placeholder={t("fullName")}
+                  aria-label={t("fullName")}
+                  required
+                  minLength={2}
+                  maxLength={120}
+                />
+                <input
+                  className={input}
+                  value={app.organisation}
+                  onChange={(e) => setApp({ ...app, organisation: e.target.value })}
+                  placeholder={t("organisation")}
+                  aria-label={t("organisation")}
+                  maxLength={160}
+                />
+                <input
+                  className={`${input} sm:col-span-2`}
+                  value={app.contact}
+                  onChange={(e) => setApp({ ...app, contact: e.target.value })}
+                  placeholder={t("contact")}
+                  aria-label={t("contact")}
+                  maxLength={120}
+                />
                 <textarea
                   className="min-h-24 w-full rounded-xl border border-line-strong bg-surface p-4 focus:border-accent focus:outline-none sm:col-span-2"
                   value={app.message}
