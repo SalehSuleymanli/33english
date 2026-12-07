@@ -14,4 +14,7 @@ for (const l of LESSON_LIST) for (const e of [...l.practice, ...l.review]) EXERC
 
 export const getLesson = (day: number) => BY_DAY.get(day);
 export const getExercise = (id: string) => EXERCISES.get(id);
+/** Auto-checkable exercises that practise one structure (frame). */
+export const exercisesForFrame = (frame: string) =>
+  [...EXERCISES.values()].filter((x) => x.exercise.frame === frame && x.exercise.type !== "speak" && x.exercise.type !== "reading");
 export const availableDays = () => [...BY_DAY.keys()].sort((a, b) => a - b);

@@ -94,3 +94,17 @@ All six phases are implemented. The product runs end to end without any external
 - **Lab:** the sentence picker shows real present-simple sentences built by the engine.
 - **Wording:** "frame" is now "structure" (struktur / структура) everywhere; new home headline and "what we don't promise" text; Today's rings are now "Today's progress" with explanations.
 - SQL: `supabase/migrations/20261206000000_classrooms.sql`. Make yourself admin: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'YOUR_EMAIL');`
+
+## Classroom v2 (December 2026)
+
+- **Teacher class screen** has tabs: Students, Structure map, Homework, Lessons & attendance, Payments, Announcements, Settings.
+- **Structure map:** accuracy per structure × skill (statement, negative, question, tense, word order) for the class and for each student (last 90 days).
+- **Homework types:** course day, structure practice (done after N correct answers on that structure), speaking topic, test, own task (student ticks it). Can target the whole class or one student; overdue is flagged.
+- **Smart homework:** one click gives each student practice on their own weakest structure (≥5 answers, <75%). Students open it at `/practice?frame=…`.
+- **Student page** `/classes/student?class=&id=`: stats, 5-week activity, structure map, recent mistakes (their answer vs the model answer), homework, attendance, payments, parent report link.
+- **Lessons & attendance:** log a lesson with topic, notes and present / late / absent per student.
+- **Payments:** monthly fee per class; mark each student paid / unpaid per month (tracking only, no money moves).
+- **Announcements** shown to students on /classes. **Weekly XP leaderboard** for students (can be switched off).
+- **Parent report** `/report?t=…`: read-only, no sign-in, revocable, rate-limited.
+- SQL: `supabase/migrations/20261207000000_classrooms_v2.sql`.
+

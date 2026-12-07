@@ -19,7 +19,7 @@ export async function caller(): Promise<{ uid: string; email: string; admin: Sup
 export async function roleOf(admin: SupabaseClient, uid: string): Promise<Role> {
   const { data, error } = await admin.from("profiles").select("role").eq("id", uid).maybeSingle();
   if (error) return "user"; // column missing until the migration runs
-  return ((data?.role as Role) ?? "user");
+  return (data?.role as Role) ?? "user";
 }
 
 export async function setRole(admin: SupabaseClient, uid: string, role: Role) {

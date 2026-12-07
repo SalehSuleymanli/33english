@@ -7,7 +7,16 @@ import { button, card } from "@/components/ui/styles";
 import { CT } from "./text";
 import { act, getJSON } from "./api";
 
-type App = { user_id: string; full_name: string; organisation: string; contact: string; message: string; status: "pending" | "approved" | "rejected"; created_at: string; email: string };
+type App = {
+  user_id: string;
+  full_name: string;
+  organisation: string;
+  contact: string;
+  message: string;
+  status: "pending" | "approved" | "rejected";
+  created_at: string;
+  email: string;
+};
 
 /** The owner's list of teacher applications, with approve / reject. */
 export function AdminApplications() {
@@ -49,7 +58,9 @@ export function AdminApplications() {
           <div className="flex flex-wrap items-baseline gap-2">
             <h2 className="text-lg font-bold">{a.full_name}</h2>
             <span className="text-sm text-muted">{a.email}</span>
-            <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-bold ${a.status === "approved" ? "bg-good/15 text-good" : a.status === "rejected" ? "bg-bad/15 text-bad" : "bg-accent/15 text-accent"}`}>
+            <span
+              className={`ml-auto rounded-full px-2 py-0.5 text-xs font-bold ${a.status === "approved" ? "bg-good/15 text-good" : a.status === "rejected" ? "bg-bad/15 text-bad" : "bg-accent/15 text-accent"}`}
+            >
               {CT.statusNames[a.status][lang]}
             </span>
           </div>
