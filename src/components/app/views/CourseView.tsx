@@ -22,7 +22,14 @@ export function CourseView() {
         <Tr>{"Your 33 days"}</Tr>
       </h1>
       <p className="mt-1 text-ink-2">
-        {hydrated ? <>{doneCount} <Tr>{"complete."}</Tr></> : " "} <Tr>{"You can open any day you have access to — the order is a recommendation, not a rule."}</Tr>
+        {hydrated ? (
+          <>
+            {doneCount} <Tr>{"complete."}</Tr>
+          </>
+        ) : (
+          " "
+        )}{" "}
+        <Tr>{"You can open any day you have access to — the order is a recommendation, not a rule."}</Tr>
       </p>
       {ent && !ent.premium && (
         <p className="mt-3 text-sm text-muted">
@@ -71,13 +78,28 @@ export function CourseView() {
                   <li key={c.day} className={frameClass(c.frame)}>
                     <Link
                       href={`/learn/${c.day}`}
-                      className={`flex h-full items-start gap-3 rounded-2xl border p-4 transition-colors hover:border-line-strong ${status === "next" ? "border-f border-2 bg-surface" : "border-line bg-surface"}`}
+                      className={`relative flex h-full items-start gap-3 rounded-2xl border p-4 transition-colors hover:border-line-strong ${status === "done" ? "border-good/40 bg-good/5" : status === "next" ? "border-f border-2 bg-surface" : "border-line bg-surface"}`}
                     >
                       <span
-                        className={`grid size-10 shrink-0 place-items-center rounded-xl text-sm font-bold tabular-nums ${status === "done" ? "bg-f text-white dark:text-paper" : "bg-f-tint text-f"}`}
+                        className={`relative grid size-10 shrink-0 place-items-center rounded-xl text-sm font-bold tabular-nums ${status === "done" ? "bg-good text-white dark:text-black" : "bg-f-tint text-f"}`}
                         aria-hidden
                       >
-                        {status === "done" ? "✓" : c.day}
+                        {status === "done" ? (
+                          <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                          </svg>
+                        ) : (
+                          c.day
+                        )}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-bold leading-snug">
@@ -87,11 +109,26 @@ export function CourseView() {
                           <Tr>{c.title}</Tr>
                         </span>
                         <span className="mt-0.5 block text-sm text-muted">
-                          {c.frame ? frameById(c.frame).name : <Tr>{"Mixed"}</Tr>} · <Tr>{c.minutes}</Tr> <Tr>{"min"}</Tr>
-                          {status === "done" && rec?.bestScore !== undefined ? ` · best ${rec.bestScore}%` : ""}
-                          {status === "started" ? <Tr>{"· in progress"}</Tr> : ""}
-                          {status === "next" ? <Tr>{"· up next"}</Tr> : ""}
+                          <Tr>{"Day"}</Tr> {c.day} · {c.frame ? <Tr>{frameById(c.frame).name}</Tr> : <Tr>{"Mixed"}</Tr>} · <Tr>{c.minutes}</Tr> <Tr>{"min"}</Tr>
                         </span>
+                        {status !== "todo" && (
+                          <span
+                            className={`mt-2 inline-block rounded-full px-2 py-0.5 text-xs font-bold ${status === "done" ? "bg-good/15 text-good" : status === "started" ? "bg-warn/15 text-warn" : "bg-f-tint text-f"}`}
+                          >
+                            {status === "done" ? (
+                              <>
+                                ✓ <Tr>{"Completed"}</Tr>
+                                {rec?.bestScore !== undefined ? ` · ${rec.bestScore}%` : ""}
+                              </>
+                            ) : status === "started" ? (
+                              <Tr>{"In progress"}</Tr>
+                            ) : (
+                              <>
+                                → <Tr>{"Up next"}</Tr>
+                              </>
+                            )}
+                          </span>
+                        )}
                       </span>
                       {locked && (
                         <span className="mt-1 text-muted" title="Premium" aria-label="Premium">

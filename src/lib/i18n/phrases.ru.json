@@ -378,7 +378,7 @@
 "I'm ready to speak": "Я готов(а) говорить",
 "If an account exists for": "Если аккаунт для",
 "In practice:": "На практике:",
-"In progress": "Длительный",
+"In progress": "В процессе",
 "In real life": "В реальной жизни",
 "Instead of learning twelve tenses as separate topics, you learn five kinds of change and apply them to any structure. The helper words — do, be, have, will, can — move and change; the structure stays the same.": "Вместо двенадцати времён как отдельных тем вы учите пять видов изменений и применяете их к любой структуре. Вспомогательные слова — do, be, have, will, can — двигаются и меняются, а структура остаётся прежней.",
 "Intermediate": "Средний",
@@ -1007,5 +1007,6 @@
 "Say it aloud": "Скажите вслух",
 "Read and answer": "Прочитайте и ответьте",
 "Hint:": "Подсказка:",
-" (optional)": " (необязательно)"
+" (optional)": " (необязательно)",
+"Up next": "Следующий урок"
 }
