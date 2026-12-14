@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_30: Teach = {
   day: 30,
-  summary: { az: "As və like (kimi), so və such (o qədər), feildən sonra -ing yoxsa to.", ru: "As и like (как), so и such (такой), -ing или to после глагола." },
+  summary: { az: "As və like (kimi), so və such (o qədər, elə), feldən sonra -ing və ya to.", ru: "As и like (как), so и such (такой), -ing или to после глагола." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "As = həqiqətən odur (He works as a teacher — müəllimdir). Like = ona oxşayır (He talks like a teacher). So + sifət, such a + sifət + isim. Enjoy, finish, mind + -ing; want, decide, hope + to.", ru: "As = так и есть (He works as a teacher — он учитель). Like = похоже на (He talks like a teacher). So + прилагательное, such a + прилагательное + существительное. Enjoy, finish, mind + -ing; want, decide, hope + to." } },
+        { kind: "p", text: { az: "As «həqiqətən odur» deməkdir (He works as a teacher, müəllim işləyir). Like «ona oxşayır» deməkdir (He talks like a teacher, müəllim kimi danışır). So + sifət, such a + sifət + isim. Enjoy, finish, mind + -ing; want, decide, hope + to.", ru: "As = так и есть (He works as a teacher — он учитель). Like = похоже на (He talks like a teacher). So + прилагательное, such a + прилагательное + существительное. Enjoy, finish, mind + -ing; want, decide, hope + to." } },
       ],
     },
     {
@@ -20,14 +20,14 @@ export const TEACH_30: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "He works as a teacher.", az: "O, müəllim kimi işləyir (müəllimdir).", ru: "Он работает учителем." },
             { en: "He talks like a teacher.", az: "O, müəllim kimi danışır (oxşayır).", ru: "Он говорит как учитель." },
-            { en: "It is so hot.", az: "O qədər istidir.", ru: "Так жарко." },
-            { en: "It's such a hot day.", az: "Elə isti gündür.", ru: "Такой жаркий день." },
+            { en: "It is so hot.", az: "Çox istidir.", ru: "Так жарко." },
+            { en: "It's such a hot day.", az: "Elə isti gündür ki!", ru: "Такой жаркий день." },
             { en: "I enjoy swimming.", az: "Üzməyi sevirəm.", ru: "Я люблю плавать." },
             { en: "I decided to go.", az: "Getməyə qərar verdim.", ru: "Я решил пойти." },
           ] },
@@ -54,9 +54,9 @@ export const TEACH_30: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "It's so a nice day.", right: "It's such a nice day.", why: { az: "İsim varsa → such a.", ru: "Есть существительное → such a." } }, { wrong: "He works like a teacher. (müəllimdir)", right: "He works as a teacher.", why: { az: "Həqiqi peşə → as.", ru: "Настоящая профессия → as." } }, { wrong: "I enjoy to swim.", right: "I enjoy swimming.", why: { az: "Enjoy + -ing.", ru: "Enjoy + -ing." } }] },
+        { kind: "mistakes", items: [{ wrong: "It's so a nice day.", right: "It's such a nice day.", why: { az: "İsim varsa, such a.", ru: "Есть существительное → such a." } }, { wrong: "He works like a teacher. (müəllimdir)", right: "He works as a teacher.", why: { az: "Həqiqi peşə: as.", ru: "Настоящая профессия → as." } }, { wrong: "I enjoy to swim.", right: "I enjoy swimming.", why: { az: "Enjoy + -ing.", ru: "Enjoy + -ing." } }] },
       ],
     },
   ],

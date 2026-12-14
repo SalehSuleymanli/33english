@@ -7,10 +7,43 @@ import "server-only";
 import type { Exercise, Lesson } from "../types";
 import { LESSON_LIST } from "./registry";
 import { TEACH } from "../teach";
+import { LESSON_AZ } from "../l10n/lessons";
 
-const BY_DAY = new Map<number, Lesson>(LESSON_LIST.map((l) => [l.day, TEACH[l.day] ? { ...l, teach: TEACH[l.day] } : l]));
+/** Translations for the English strings of one exercise, so it can be shown outside its lesson. */
+function exerciseTx(e: Exercise, az: Record<string, string>): Exercise["tx"] {
+  const own: Record<string, string> = {};
+  const add = (s?: string) => {
+    if (s && az[s]) own[s] = az[s];
+  };
+  const x = e as Exercise & Record<string, unknown>;
+  add(e.prompt);
+  add(e.explanation);
+  add(x.instruction as string | undefined);
+  add(x.hint as string | undefined);
+  Object.values((x.optionFeedback as Record<string, string> | undefined) ?? {}).forEach(add);
+  ((x.traps as { feedback?: string }[] | undefined) ?? []).forEach((t) => add(t.feedback));
+  ((x.alternatives as { note?: string }[] | undefined) ?? []).forEach((t) => add(t.note));
+  ((x.questions as { prompt?: string; explanation?: string; optionFeedback?: Record<string, string> }[] | undefined) ?? []).forEach((q) => {
+    add(q.prompt);
+    add(q.explanation);
+    Object.values(q.optionFeedback ?? {}).forEach(add);
+  });
+  return Object.keys(own).length ? { az: own } : undefined;
+}
+
+const BY_DAY = new Map<number, Lesson>(
+  LESSON_LIST.map((l) => {
+    const az = LESSON_AZ[l.day] ?? {};
+    const tx = Object.keys(az).length ? { az } : undefined;
+    return [l.day, { ...l, ...(TEACH[l.day] ? { teach: TEACH[l.day] } : {}), ...(tx ? { tx } : {}) }];
+  }),
+);
 const EXERCISES = new Map<string, { exercise: Exercise; day: number }>();
-for (const l of LESSON_LIST) for (const e of [...l.practice, ...l.review]) EXERCISES.set(e.id, { exercise: e, day: l.day });
+for (const l of LESSON_LIST)
+  for (const e of [...l.practice, ...l.review]) {
+    const tx = exerciseTx(e, LESSON_AZ[l.day] ?? {});
+    EXERCISES.set(e.id, { exercise: tx ? { ...e, tx } : e, day: l.day });
+  }
 
 export const getLesson = (day: number) => BY_DAY.get(day);
 export const getExercise = (id: string) => EXERCISES.get(id);

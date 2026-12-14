@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_20: Teach = {
   day: 20,
-  summary: { az: "Used to — keçmişdə adət olan, indi olmayan şey: \"əvvəllər tennis oynayırdım\" = I used to play tennis.", ru: "Used to — то, что было привычкой в прошлом, а сейчас нет: «раньше я играл в теннис» = I used to play tennis." },
+  summary: { az: "Used to keçmişdə vərdiş olan, indi olmayan şeyi bildirir: «əvvəllər tennis oynayırdım» = I used to play tennis.", ru: "Used to — то, что было привычкой в прошлом, а сейчас нет: «раньше я играл в теннис» = I used to play tennis." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Azərbaycanca \"əvvəllər …-ırdım\", rusca «раньше …-л» deyəndə → used to + feil. Sual və inkarda did gəlir, used-in \"d\"-si düşür: Did you use to…? I didn't use to…", ru: "Когда по-русски «раньше делал» → used to + глагол. В вопросе и отрицании — did, а в used пропадает «d»: Did you use to…? I didn't use to…" } },
+        { kind: "p", text: { az: "Azərbaycanca «əvvəllər …-ırdım» deyəndə ingiliscə used to + fel işlənir. Sual və inkarda did gəlir, used sözünün «d»-si düşür: Did you use to…? I didn't use to…", ru: "Когда по-русски «раньше делал» → used to + глагол. В вопросе и отрицании — did, а в used пропадает «d»: Did you use to…? I didn't use to…" } },
       ],
     },
     {
@@ -20,9 +20,9 @@ export const TEACH_20: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "I used to play tennis.", az: "Mən əvvəllər tennis oynayırdım.", ru: "Раньше я играл в теннис." },
             { en: "I used to speak Spanish.", az: "Mən əvvəllər ispanca danışırdım.", ru: "Раньше я говорил по-испански." },
@@ -54,15 +54,15 @@ export const TEACH_20: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "I use to play tennis (keçmiş).", right: "I used to play tennis.", why: { az: "Təsdiqdə used (d ilə).", ru: "В утверждении — used (с d)." } }, { wrong: "Did you used to work here?", right: "Did you use to work here?", why: { az: "Did-dən sonra use (d-siz).", ru: "После did — use (без d)." } }, { wrong: "I use to get up at 7 every day (indi).", right: "I usually get up at 7 every day.", why: { az: "İndi üçün usually.", ru: "Для настоящего — usually." } }] },
+        { kind: "mistakes", items: [{ wrong: "I use to play tennis (keçmiş).", right: "I used to play tennis.", why: { az: "Təsdiqdə used (d ilə).", ru: "В утверждении — used (с d)." } }, { wrong: "Did you used to work here?", right: "Did you use to work here?", why: { az: "Did-dən sonra use (d-siz).", ru: "После did — use (без d)." } }, { wrong: "I use to get up at 7 every day (indi).", right: "I usually get up at 7 every day.", why: { az: "İndiki vərdiş üçün usually.", ru: "Для настоящего — usually." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Əvvəllər …-ırdım → I used to + feil.", ru: "Раньше делал → I used to + глагол." },
+    { az: "«Əvvəllər …-ırdım» → I used to + fel.", ru: "Раньше делал → I used to + глагол." },
     { az: "Sual / inkar: Did you use to…? I didn't use to…", ru: "Вопрос / отрицание: Did you use to…? I didn't use to…" },
-    { az: "İndiki adət → usually + Present Simple.", ru: "Привычка сейчас → usually + Present Simple." },
+    { az: "İndiki vərdiş → usually + present simple.", ru: "Привычка сейчас → usually + Present Simple." },
   ],
 };

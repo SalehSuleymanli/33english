@@ -1,6 +1,7 @@
 "use client";
 
 import { Tr } from "@/components/i18n/Tr";
+import { LessonTextProvider } from "@/components/i18n/LessonText";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { Exercise } from "@/content/types";
 import { checkOrder, checkText, transcriptMatch, type CheckResult } from "@/engine/check";
@@ -30,19 +31,23 @@ const TYPE_LABEL: Record<Exercise["type"], string> = {
  * Plays one exercise: collects the answer, checks it, explains the result.
  * Calls onDone once the learner continues past the feedback.
  */
-export function ExercisePlayer({
-  exercise,
-  onAnswered,
-  onDone,
-  speechRate = 0.9,
-  continueLabel = "Continue",
-}: {
+type PlayerProps = {
   exercise: Exercise;
   onAnswered?: (o: ExerciseOutcome) => void;
   onDone: (o: ExerciseOutcome) => void;
   speechRate?: number;
   continueLabel?: string;
-}) {
+};
+
+export function ExercisePlayer(props: PlayerProps) {
+  return (
+    <LessonTextProvider tx={props.exercise.tx}>
+      <ExercisePlayerInner {...props} />
+    </LessonTextProvider>
+  );
+}
+
+function ExercisePlayerInner({ exercise, onAnswered, onDone, speechRate = 0.9, continueLabel = "Continue" }: PlayerProps) {
   const [result, setResult] = useState<{
     check: CheckResult | null;
     outcome: ExerciseOutcome;
@@ -62,8 +67,12 @@ export function ExercisePlayer({
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="text-sm font-bold text-muted">{TYPE_LABEL[exercise.type]}</p>
-        <h2 className="mt-1 text-xl font-bold leading-snug">{exercise.prompt}</h2>
+        <p className="text-sm font-bold text-muted">
+          <Tr>{TYPE_LABEL[exercise.type]}</Tr>
+        </p>
+        <h2 className="mt-1 text-xl font-bold leading-snug">
+          <Tr>{exercise.prompt}</Tr>
+        </h2>
       </div>
 
       <Body exercise={exercise} locked={!!result} onResult={finish} speechRate={speechRate} />
@@ -217,13 +226,19 @@ function TextInput({ exercise, locked, onResult, speechRate }: BodyProps) {
               )}
             </span>
           ))}
-          {ex.hint && <p className="mt-2 font-sans text-sm text-muted">Hint: {ex.hint}</p>}
+          {ex.hint && (
+            <p className="mt-2 font-sans text-sm text-muted">
+              <Tr>{"Hint:"}</Tr> <Tr>{ex.hint}</Tr>
+            </p>
+          )}
         </div>
       )}
       {ex.type === "transform" && (
         <div className="rounded-2xl bg-surface-2 p-4">
           <p className="specimen text-xl">{ex.source}</p>
-          <p className="mt-1 font-bold text-ink-2">{ex.instruction}</p>
+          <p className="mt-1 font-bold text-ink-2">
+            <Tr>{ex.instruction}</Tr>
+          </p>
         </div>
       )}
       {ex.type === "correct" && (

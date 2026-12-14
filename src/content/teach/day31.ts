@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_31: Teach = {
   day: 31,
-  summary: { az: "Reported speech — başqasının sözünü ötürmək: \"O, yorğun olduğunu dedi\" = She said she was tired. Zaman bir addım keçmişə gedir.", ru: "Косвенная речь — передать чужие слова: «Она сказала, что устала» = She said she was tired. Время сдвигается на шаг в прошлое." },
+  summary: { az: "Vasitəli nitq başqasının sözlərini çatdırmaqdır: «O, yorğun olduğunu dedi» = She said she was tired. Zaman bir addım keçmişə keçir.", ru: "Косвенная речь — передать чужие слова: «Она сказала, что устала» = She said she was tired. Время сдвигается на шаг в прошлое." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"Dedi ki …\" → said (that) + cümlə; zaman bir addım geri: am → was, will → would, can → could. Sual ötürəndə sual sırası olmur: She asked where I lived. Əmr: He told me to + feil.", ru: "«Сказал, что …» → said (that) + предложение; время на шаг назад: am → was, will → would, can → could. При передаче вопроса порядок обычный: She asked where I lived. Просьба: He told me to + глагол." } },
+        { kind: "p", text: { az: "«Dedi ki …» → said (that) + cümlə; zaman bir addım geri keçir: am → was, will → would, can → could. Sualı çatdıranda sual sırası olmur: She asked where I lived. Əmr: He told me to + fel.", ru: "«Сказал, что …» → said (that) + предложение; время на шаг назад: am → was, will → would, can → could. При передаче вопроса порядок обычный: She asked where I lived. Просьба: He told me to + глагол." } },
       ],
     },
     {
@@ -20,16 +20,16 @@ export const TEACH_31: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Dedi → dolayı nitq:", ru: "Сказал → косвенная речь:" } },
+        { kind: "p", text: { az: "Dedi → vasitəli nitq:", ru: "Сказал → косвенная речь:" } },
         { kind: "examples", items: [
-            { en: "\"I am tired.\" → She said she was tired.", az: "\"Yorğunam.\" → Yorğun olduğunu dedi.", ru: "«Я устала.» → Она сказала, что устала." },
-            { en: "\"I will come.\" → He said he would come.", az: "\"Gələcəyəm.\" → Gələcəyini dedi.", ru: "«Я приду.» → Он сказал, что придёт." },
-            { en: "\"I can swim.\" → He said he could swim.", az: "\"Üzə bilirəm.\" → Üzə bildiyini dedi.", ru: "«Я умею плавать.» → Он сказал, что умеет плавать." },
-            { en: "\"Where do you live?\" → She asked where I lived.", az: "\"Harada yaşayırsan?\" → Harada yaşadığımı soruşdu.", ru: "«Где ты живёшь?» → Она спросила, где я живу." },
-            { en: "\"Are you OK?\" → He asked if I was OK.", az: "\"Yaxşısan?\" → Yaxşı olub-olmadığımı soruşdu.", ru: "«Ты в порядке?» → Он спросил, в порядке ли я." },
-            { en: "\"Close the door.\" → He told me to close the door.", az: "\"Qapını bağla.\" → Qapını bağlamağımı dedi.", ru: "«Закрой дверь.» → Он сказал мне закрыть дверь." },
+            { en: "\"I am tired.\" → She said she was tired.", az: "«Yorğunam.» → Yorğun olduğunu dedi.", ru: "«Я устала.» → Она сказала, что устала." },
+            { en: "\"I will come.\" → He said he would come.", az: "«Gələcəyəm.» → Gələcəyini dedi.", ru: "«Я приду.» → Он сказал, что придёт." },
+            { en: "\"I can swim.\" → He said he could swim.", az: "«Üzə bilirəm.» → Üzə bildiyini dedi.", ru: "«Я умею плавать.» → Он сказал, что умеет плавать." },
+            { en: "\"Where do you live?\" → She asked where I lived.", az: "«Harada yaşayırsan?» → Harada yaşadığımı soruşdu.", ru: "«Где ты живёшь?» → Она спросила, где я живу." },
+            { en: "\"Are you OK?\" → He asked if I was OK.", az: "«Yaxşısan?» → Yaxşı olub-olmadığımı soruşdu.", ru: "«Ты в порядке?» → Он спросил, в порядке ли я." },
+            { en: "\"Close the door.\" → He told me to close the door.", az: "«Qapını bağla.» → Qapını bağlamağı mənə dedi.", ru: "«Закрой дверь.» → Он сказал мне закрыть дверь." },
           ] },
       ],
     },
@@ -37,7 +37,7 @@ export const TEACH_31: Teach = {
       id: "forms",
       title: { az: "4. Bütün formalar", ru: "4. Все формы" },
       blocks: [
-        { kind: "table", head: [{ az: "Dedi", ru: "Сказал" }, { az: "Ötürürük", ru: "Передаём" }], rows: [["am / is", "was"], ["do / does", "did"], ["will", "would"], ["can", "could"], ["have done", "had done"], ["did", "had done / did"]] },
+        { kind: "table", head: [{ az: "Dedi", ru: "Сказал" }, { az: "Çatdırırıq", ru: "Передаём" }], rows: [["am / is", "was"], ["do / does", "did"], ["will", "would"], ["can", "could"], ["have done", "had done"], ["did", "had done / did"]] },
       ],
     },
     {
@@ -54,15 +54,15 @@ export const TEACH_31: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "She asked where do I live.", right: "She asked where I lived.", why: { az: "Ötürülən sualda nəqli sıra.", ru: "В переданном вопросе — обычный порядок." } }, { wrong: "He said me that…", right: "He told me that… / He said to me that…", why: { az: "Said me yox: told me.", ru: "Не said me: told me." } }, { wrong: "He told to wait.", right: "He told me to wait.", why: { az: "Told + kimə + to.", ru: "Told + кому + to." } }] },
+        { kind: "mistakes", items: [{ wrong: "She asked where do I live.", right: "She asked where I lived.", why: { az: "Çatdırılan sualda nəqli cümlə sırası olur.", ru: "В переданном вопросе — обычный порядок." } }, { wrong: "He said me that…", right: "He told me that… / He said to me that…", why: { az: "Said me yox, told me.", ru: "Не said me: told me." } }, { wrong: "He told to wait.", right: "He told me to wait.", why: { az: "Told + kimə + to.", ru: "Told + кому + to." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Dedi ki → said (that) + bir addım keçmiş zaman.", ru: "Сказал, что → said (that) + на шаг в прошлое." },
-    { az: "Soruşdu → asked + sual sözü / if + nəqli sıra.", ru: "Спросил → asked + вопр. слово / if + обычный порядок." },
-    { az: "Əmr / xahiş → told / asked + kimə + to + feil.", ru: "Просьба → told / asked + кому + to + глагол." },
+    { az: "«Dedi ki» → said (that) + bir addım keçmiş zaman.", ru: "Сказал, что → said (that) + на шаг в прошлое." },
+    { az: "«Soruşdu» → asked + sual sözü / if + nəqli cümlə sırası.", ru: "Спросил → asked + вопр. слово / if + обычный порядок." },
+    { az: "Əmr / xahiş → told / asked + kimə + to + fel.", ru: "Просьба → told / asked + кому + to + глагол." },
   ],
 };

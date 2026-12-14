@@ -8,7 +8,7 @@ export const TEACH_10: Teach = {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Bu gün yeni qayda yoxdur — sadəcə çox işlənən qəliblər. Azərbaycanca cümləni tap, ingiliscəsini qəlib kimi yadda saxla.", ru: "Сегодня нет нового правила — только частые конструкции. Найдите русскую фразу и запомните английскую как шаблон." } },
+        { kind: "p", text: { az: "Bu gün yeni qayda yoxdur, sadəcə tez-tez işlənən qəliblər var. Azərbaycanca cümləni tapın, ingiliscəsini hazır qəlib kimi yadda saxlayın.", ru: "Сегодня нет нового правила — только частые конструкции. Найдите русскую фразу и запомните английскую как шаблон." } },
       ],
     },
     {
@@ -20,9 +20,9 @@ export const TEACH_10: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Qəliblər — tərcümə ilə:", ru: "Конструкции — через перевод:" } },
+        { kind: "p", text: { az: "Qəliblər və tərcümələri:", ru: "Конструкции — через перевод:" } },
         { kind: "examples", items: [
             { en: "It is important to do this.", az: "Bunu etmək vacibdir.", ru: "Это важно сделать." },
             { en: "Doing this is important.", az: "Bunu etmək vacibdir.", ru: "Делать это важно." },
@@ -56,15 +56,15 @@ export const TEACH_10: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "It is important do this.", right: "It is important to do this.", why: { az: "Sifətdən sonra to.", ru: "После прилагательного — to." } }, { wrong: "I know how play.", right: "I know how to play.", why: { az: "How to + feil.", ru: "How to + глагол." } }, { wrong: "I don't know how does he do it.", right: "I don't know how he does it.", why: { az: "Cümlənin içində sual sırası olmur.", ru: "Внутри предложения нет вопросительного порядка." } }, { wrong: "He has not enough money.", right: "He doesn't have enough money.", why: { az: "İnkar: doesn't have.", ru: "Отрицание: doesn't have." } }] },
+        { kind: "mistakes", items: [{ wrong: "It is important do this.", right: "It is important to do this.", why: { az: "Sifətdən sonra to gəlir.", ru: "После прилагательного — to." } }, { wrong: "I know how play.", right: "I know how to play.", why: { az: "How to + fel.", ru: "How to + глагол." } }, { wrong: "I don't know how does he do it.", right: "I don't know how he does it.", why: { az: "Cümlənin içində sual sırası işlənmir.", ru: "Внутри предложения нет вопросительного порядка." } }, { wrong: "He has not enough money.", right: "He doesn't have enough money.", why: { az: "İnkar: doesn't have.", ru: "Отрицание: doesn't have." } }] },
       ],
     },
   ],
   recap: [
-    { az: "It is + sifət + to + feil = … etmək …-dır.", ru: "It is + прил. + to + глагол = … делать … ." },
+    { az: "It is + sifət + to + fel = «… etmək …-dır».", ru: "It is + прил. + to + глагол = … делать … ." },
     { az: "Know how to = bacarmaq; know what to do = nə edəcəyini bilmək.", ru: "Know how to = уметь; know what to do = знать, что делать." },
-    { az: "What he says = onun dediyi; whatever = nə olsa.", ru: "What he says = то, что он говорит; whatever = что угодно." },
+    { az: "What he says = onun dediyi; whatever = nə olursa olsun.", ru: "What he says = то, что он говорит; whatever = что угодно." },
   ],
 };

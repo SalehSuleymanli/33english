@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_05: Teach = {
   day: 5,
-  summary: { az: "Bir şeyin kiminsə olduğunu demək: \"mənim maşınım var\" = I have a car. İndiki və keçmiş zamanda, sual və inkar ilə.", ru: "Как сказать, что у кого-то что-то есть: «у меня есть машина» = I have a car. В настоящем и прошедшем, с вопросом и отрицанием." },
+  summary: { az: "Nəyinsə kimə məxsus olduğunu necə deyirik: «mənim maşınım var» = I have a car. İndiki və keçmiş zamanda, sual və inkar formasında.", ru: "Как сказать, что у кого-то что-то есть: «у меня есть машина» = I have a car. В настоящем и прошедшем, с вопросом и отрицанием." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Azərbaycan dilində \"mənim … var\", rus dilində «у меня есть» deyirik. İngiliscə isə sahibi önə çıxır: I have. He / she / it → has. Keçmişdə hamı üçün had.", ru: "По-русски говорим «у меня есть», по-английски владелец идёт первым: I have. He / she / it → has. В прошлом для всех — had." } },
+        { kind: "p", text: { az: "Azərbaycan dilində «mənim … var» deyirik. İngiliscədə isə sahib cümlənin əvvəlində durur: I have. He / she / it ilə has. Keçmişdə hamı üçün had.", ru: "По-русски говорим «у меня есть», по-английски владелец идёт первым: I have. He / she / it → has. В прошлом для всех — had." } },
       ],
     },
     {
@@ -20,9 +20,9 @@ export const TEACH_05: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "\"Var\" və \"yoxdur\" ingiliscə necə olur:", ru: "Как «есть» и «нет» звучат по-английски:" } },
+        { kind: "p", text: { az: "«Var» və «yoxdur» ingiliscə necə deyilir:", ru: "Как «есть» и «нет» звучат по-английски:" } },
         { kind: "examples", items: [
             { en: "I have a car.", az: "Mənim maşınım var.", ru: "У меня есть машина." },
             { en: "She has two brothers.", az: "Onun iki qardaşı var.", ru: "У неё два брата." },
@@ -57,15 +57,15 @@ export const TEACH_05: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "She have a car.", right: "She has a car.", why: { az: "He / she / it → has.", ru: "He / she / it → has." } }, { wrong: "Does she has a car?", right: "Does she have a car?", why: { az: "Does-dan sonra have.", ru: "После does — have." } }, { wrong: "I have not car.", right: "I don't have a car.", why: { az: "İnkar: don't have.", ru: "Отрицание: don't have." } }, { wrong: "I had not money.", right: "I didn't have money.", why: { az: "Keçmişdə inkar: didn't have.", ru: "В прошлом отрицание: didn't have." } }] },
+        { kind: "mistakes", items: [{ wrong: "She have a car.", right: "She has a car.", why: { az: "He / she / it ilə has.", ru: "He / she / it → has." } }, { wrong: "Does she has a car?", right: "Does she have a car?", why: { az: "Does-dan sonra have.", ru: "После does — have." } }, { wrong: "I have not car.", right: "I don't have a car.", why: { az: "İnkar: don't have.", ru: "Отрицание: don't have." } }, { wrong: "I had not money.", right: "I didn't have money.", why: { az: "Keçmiş zamanda inkar: didn't have.", ru: "В прошлом отрицание: didn't have." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Mənim var → I have; onun var → she has.", ru: "У меня есть → I have; у неё есть → she has." },
+    { az: "«Mənim var» → I have; «onun var» → she has.", ru: "У меня есть → I have; у неё есть → she has." },
     { az: "Sual: Do you have? Does he have? Did you have?", ru: "Вопрос: Do you have? Does he have? Did you have?" },
-    { az: "Keçmiş hamı üçün: had / didn't have.", ru: "Прошлое для всех: had / didn't have." },
+    { az: "Keçmişdə hamı üçün: had / didn't have.", ru: "Прошлое для всех: had / didn't have." },
   ],
 };

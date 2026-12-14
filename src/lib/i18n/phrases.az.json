@@ -494,7 +494,6 @@
 "On your turn, attack a neighbour. You and the defender answer the same question; you win the region only if you are right and the defender is wrong. A right answer always defends.": "Növbəniz gələndə qonşuya hücum edin. Siz və müdafiəçi eyni suala cavab verirsiniz. Bölgə yalnız siz düz, müdafiəçi səhv cavab verəndə sizin olur. Düz cavab həmişə müdafiə edir.",
 "One full week": "Tam bir həftə",
 "One hundred right": "Yüz düz cavab",
-"One lesson a day, each about 20–30 minutes, in six stages. Every day builds on the ones before it — and you can go at your own pace.": "Gündə bir dərs, hər biri təxminən 20–30 dəqiqə, cəmi altı mərhələ. Hər dərs əvvəlkilərin üzərində qurulub, öz tempinizlə irəliləyə bilərsiniz.",
 "One question": "Bir sual",
 "Only approved teachers can create classes.": "Yalnız təsdiqlənmiş müəllimlər sinif yarada bilər.",
 "Only the admin can do this.": "Bunu yalnız admin edə bilər.",
@@ -991,5 +990,16 @@
 "About 80 minutes": "Təxminən 80 dəqiqə",
 "About 85 minutes": "Təxminən 85 dəqiqə",
 "About 90 minutes": "Təxminən 90 dəqiqə",
-"Six structures. Every sentence.": "Altı struktur. İstənilən cümlə."
+"Six structures. Every sentence.": "Altı struktur. İstənilən cümlə.",
+"One lesson a day, each about 20–30 minutes, in five stages. Every day builds on the ones before it — and you can go at your own pace.": "Gündə bir dərs, hər biri təxminən 20–30 dəqiqə, cəmi beş mərhələ. Hər dərs əvvəlkilərin üzərində qurulub, öz tempinizlə irəliləyə bilərsiniz.",
+"Choose the answer": "Cavabı seçin",
+"Fill the gap": "Boşluğu doldurun",
+"Correct the mistake": "Səhvi düzəldin",
+"Put the words in order": "Sözləri sıraya düzün",
+"Translate": "Tərcümə edin",
+"Listen and type": "Dinləyin və yazın",
+"Say it aloud": "Ucadan deyin",
+"Read and answer": "Oxuyun və cavab verin",
+"Hint:": "İpucu:",
+" (optional)": " (istəyə bağlı)"
 }

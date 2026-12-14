@@ -110,7 +110,7 @@ export const READING_ELEMENTARY: Test[] = [
         { en: "concentrate", az: "diqqəti cəmləmək", ru: "сосредоточиться" },
       ],
       grammar: [
-        { en: "students who sleep well", note: { az: "Nisbi budaq cümlə: who + feil (24-cü gün).", ru: "Относительное придаточное: who + глагол (24-й день)." } },
+        { en: "students who sleep well", note: { az: "Nisbi budaq cümlə: who + fel (24-cü gün).", ru: "Относительное придаточное: who + глагол (24-й день)." } },
         { en: "If you don't sleep enough, you can feel tired", note: { az: "Real şərt: If + Present, can/will + V1.", ru: "Реальное условие: If + Present, can/will + V1." } },
         { en: "You should go to bed … You shouldn't drink coffee", note: { az: "Məsləhət: should / shouldn't + V1.", ru: "Совет: should / shouldn't + V1." } },
         { en: "it's a good idea to put your phone away", note: { az: "It + sifət/isim + to + V1 (17-ci gün).", ru: "It + прилагательное/существительное + to + V1 (17-й день)." } },

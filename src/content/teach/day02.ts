@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_02: Teach = {
   day: 2,
-  summary: { az: "Kim və ya nə olduğunu, harada və necə olduğunu demək: \"mən yorğunam\" = I am tired. Burada hərəkət yoxdur — yalnız to be.", ru: "Как сказать, кто или что это, где и какое: «я устал» = I am tired. Здесь нет действия — только to be." },
+  summary: { az: "Kim və ya nə olduğunu, harada və necə olduğunu necə deyirik: «mən yorğunam» = I am tired. Burada hərəkət yoxdur, yalnız to be.", ru: "Как сказать, кто или что это, где и какое: «я устал» = I am tired. Здесь нет действия — только to be." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Azərbaycan dilində \"-am, -san, -dır\" şəkilçiləri ilə deyilən cümlələr ingiliscə to be ilə qurulur: I am, you are, he is. Keçmişdə was / were, gələcəkdə will be.", ru: "Русские предложения без глагола («я студент», «он дома») по-английски строятся с to be: I am, you are, he is. В прошлом — was / were, в будущем — will be." } },
+        { kind: "p", text: { az: "Azərbaycan dilində «-am, -san, -dır» şəkilçiləri ilə qurulan cümlələr ingiliscə to be ilə qurulur: I am, you are, he is. Keçmişdə was / were, gələcəkdə will be işlənir.", ru: "Русские предложения без глагола («я студент», «он дома») по-английски строятся с to be: I am, you are, he is. В прошлом — was / were, в будущем — will be." } },
       ],
     },
     {
@@ -20,9 +20,9 @@ export const TEACH_02: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Hər cümləni əvvəl öz dilində de, sonra ingiliscəsinə bax:", ru: "Сначала скажите на своём языке, потом посмотрите английский:" } },
+        { kind: "p", text: { az: "Hər cümləni əvvəlcə öz dilinizdə deyin, sonra ingiliscəsinə baxın:", ru: "Сначала скажите на своём языке, потом посмотрите английский:" } },
         { kind: "examples", items: [
             { en: "I am a student.", az: "Mən tələbəyəm.", ru: "Я студент." },
             { en: "She is at home.", az: "O, evdədir.", ru: "Она дома." },
@@ -57,15 +57,15 @@ export const TEACH_02: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "I tired.", right: "I am tired.", why: { az: "to be buraxılmır.", ru: "to be нельзя пропускать." } }, { wrong: "She are happy.", right: "She is happy.", why: { az: "He / she / it → is.", ru: "He / she / it → is." } }, { wrong: "I am agree.", right: "I agree.", why: { az: "Agree feildir, am lazım deyil.", ru: "Agree — глагол, am не нужен." } }, { wrong: "I will tired.", right: "I will be tired.", why: { az: "Gələcəkdə will be.", ru: "В будущем will be." } }] },
+        { kind: "mistakes", items: [{ wrong: "I tired.", right: "I am tired.", why: { az: "to be-ni buraxmaq olmaz.", ru: "to be нельзя пропускать." } }, { wrong: "She are happy.", right: "She is happy.", why: { az: "He / she / it ilə is.", ru: "He / she / it → is." } }, { wrong: "I am agree.", right: "I agree.", why: { az: "Agree feldir, ona görə am lazım deyil.", ru: "Agree — глагол, am не нужен." } }, { wrong: "I will tired.", right: "I will be tired.", why: { az: "Gələcəkdə will be işlənir.", ru: "В будущем will be." } }] },
       ],
     },
   ],
   recap: [
-    { az: "I → am / was; he, she, it → is / was; you, we, they → are / were.", ru: "I → am / was; he, she, it → is / was; you, we, they → are / were." },
-    { az: "Gələcək hamı üçün: will be.", ru: "Будущее для всех: will be." },
-    { az: "Sualda be önə keçir: Are you…? Was he…?", ru: "В вопросе be идёт первым: Are you…? Was he…?" },
+    { az: "I ilə am / was; he, she, it ilə is / was; you, we, they ilə are / were.", ru: "I → am / was; he, she, it → is / was; you, we, they → are / were." },
+    { az: "Gələcəkdə hamı üçün will be.", ru: "Будущее для всех: will be." },
+    { az: "Sualda be əvvələ keçir: Are you…? Was he…?", ru: "В вопросе be идёт первым: Are you…? Was he…?" },
   ],
 };

@@ -2,27 +2,27 @@ import type { Teach } from "./types";
 
 export const TEACH_29: Teach = {
   day: 29,
-  summary: { az: "Perfect + passive tərcümə ilə: \"edilib\" = has been done. Gün 11 (have done) + Gün 14 (is done) birləşir.", ru: "Perfect + пассив через перевод: «сделано (уже)» = has been done. День 11 (have done) + день 14 (is done)." },
+  summary: { az: "Perfect + məchul növ tərcümə ilə: «edilib» = has been done. 11-ci gün (have done) və 14-cü gün (is done) birləşir.", ru: "Perfect + пассив через перевод: «сделано (уже)» = has been done. День 11 (have done) + день 14 (is done)." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Azərbaycanca \"görülüb\", \"satılıb\", \"göndərilmişdi\" → has / have been + V3, had been + V3.", ru: "«Сделано», «продано», «было отправлено (до того)» → has / have been + V3, had been + V3." } },
+        { kind: "p", text: { az: "Azərbaycanca «görülüb», «satılıb», «göndərilmişdi» kimi fellər ingiliscə has / have been + V3, had been + V3 ilə deyilir.", ru: "«Сделано», «продано», «было отправлено (до того)» → has / have been + V3, had been + V3." } },
       ],
     },
     {
       id: "formula",
       title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
-        { kind: "formula", label: { az: "OBYEKT + HAS / HAVE BEEN + V3", ru: "ОБЪЕКТ + HAS / HAVE BEEN + V3" }, parts: [{ text: "The work", role: "subject", note: { az: "nə", ru: "что" } }, { text: "has been", role: "aux", note: { az: "-ıb (indiyə qədər)", ru: "уже" } }, { text: "done", role: "verb", note: { az: "V3", ru: "V3" } }], example: "The work has been done." },
+        { kind: "formula", label: { az: "OBYEKT + HAS / HAVE BEEN + V3", ru: "ОБЪЕКТ + HAS / HAVE BEEN + V3" }, parts: [{ text: "The work", role: "subject", note: { az: "nə", ru: "что" } }, { text: "has been", role: "aux", note: { az: "-ıb (indiyədək)", ru: "уже" } }, { text: "done", role: "verb", note: { az: "V3", ru: "V3" } }], example: "The work has been done." },
       ],
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "The work has been done.", az: "İş görülüb.", ru: "Работа сделана." },
             { en: "The house has been sold.", az: "Ev satılıb.", ru: "Дом продан." },
@@ -54,15 +54,15 @@ export const TEACH_29: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "It has done. (passiv mənasında)", right: "It has been done.", why: { az: "Been buraxılmır.", ru: "Been нельзя пропускать." } }, { wrong: "The house has been sell.", right: "The house has been sold.", why: { az: "V3: sold.", ru: "V3: sold." } }, { wrong: "It has being done.", right: "It has been done.", why: { az: "Has been, being yox.", ru: "Has been, а не being." } }] },
+        { kind: "mistakes", items: [{ wrong: "It has done. (passiv mənasında)", right: "It has been done.", why: { az: "Been-i buraxmaq olmaz.", ru: "Been нельзя пропускать." } }, { wrong: "The house has been sell.", right: "The house has been sold.", why: { az: "V3: sold.", ru: "V3: sold." } }, { wrong: "It has being done.", right: "It has been done.", why: { az: "Has been, being yox.", ru: "Has been, а не being." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Edilib → has / have been + V3.", ru: "Сделано → has / have been + V3." },
-    { az: "Edilmişdi → had been + V3.", ru: "Было сделано (до того) → had been + V3." },
-    { az: "Hazırda edilir → is being + V3.", ru: "Сейчас делают → is being + V3." },
+    { az: "«Edilib» → has / have been + V3.", ru: "Сделано → has / have been + V3." },
+    { az: "«Edilmişdi» → had been + V3.", ru: "Было сделано (до того) → had been + V3." },
+    { az: "«Hazırda edilir» → is being + V3.", ru: "Сейчас делают → is being + V3." },
   ],
 };

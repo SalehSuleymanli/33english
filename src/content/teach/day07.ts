@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_07: Teach = {
   day: 7,
-  summary: { az: "Müqayisə etmək: \"Tofiqdən ağıllıyam\" = I am smarter than Tofig; \"ən ağıllı\" = the smartest. Sadə qayda: qısa sözə -er / -est, uzun sözə more / the most.", ru: "Сравнение: «я умнее Тофига» = I am smarter than Tofig; «самый умный» = the smartest. Простое правило: короткому слову -er / -est, длинному — more / the most." },
+  summary: { az: "Necə müqayisə edirik: «Tofiqdən ağıllıyam» = I am smarter than Tofig; «ən ağıllı» = the smartest. Sadə qayda: qısa sifətə -er / -est, uzun sifətə more / the most.", ru: "Сравнение: «я умнее Тофига» = I am smarter than Tofig; «самый умный» = the smartest. Простое правило: короткому слову -er / -est, длинному — more / the most." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"Daha …\" → -er + than və ya more + than. \"Ən …\" → the + -est və ya the most.", ru: "«Более …» → -er + than или more + than. «Самый …» → the + -est или the most." } },
+        { kind: "p", text: { az: "«Daha …» → -er + than və ya more + than. «Ən …» → the + -est və ya the most.", ru: "«Более …» → -er + than или more + than. «Самый …» → the + -est или the most." } },
       ],
     },
     {
@@ -21,9 +21,9 @@ export const TEACH_07: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Nə demək istəyirsən?", ru: "Что вы хотите сказать?" } },
+        { kind: "p", text: { az: "Nə demək istəyirsiniz?", ru: "Что вы хотите сказать?" } },
         { kind: "examples", items: [
             { en: "I am smarter than Tofig.", az: "Tofiqdən ağıllıyam.", ru: "Я умнее Тофига." },
             { en: "I am more handsome than Tofig.", az: "Tofiqdən yaraşıqlıyam.", ru: "Я красивее Тофига." },
@@ -39,7 +39,7 @@ export const TEACH_07: Teach = {
       id: "forms",
       title: { az: "4. Bütün formalar", ru: "4. Все формы" },
       blocks: [
-        { kind: "table", head: [{ az: "Söz", ru: "Слово" }, { az: "Daha", ru: "Более" }, { az: "Ən", ru: "Самый" }], rows: [["smart", "smarter", "the smartest"], ["big", "bigger", "the biggest"], ["easy", "easier", "the easiest"], ["beautiful", "more beautiful", "the most beautiful"], ["good", "better", "the best"], ["bad", "worse", "the worst"]] },
+        { kind: "table", head: [{ az: "Sifət", ru: "Слово" }, { az: "Daha", ru: "Более" }, { az: "Ən", ru: "Самый" }], rows: [["smart", "smarter", "the smartest"], ["big", "bigger", "the biggest"], ["easy", "easier", "the easiest"], ["beautiful", "more beautiful", "the most beautiful"], ["good", "better", "the best"], ["bad", "worse", "the worst"]] },
       ],
     },
     {
@@ -56,15 +56,15 @@ export const TEACH_07: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "more smarter", right: "smarter", why: { az: "-er ilə more birlikdə olmur.", ru: "-er и more вместе не бывают." } }, { wrong: "the most smartest", right: "the smartest", why: { az: "-est ilə most birlikdə olmur.", ru: "-est и most вместе не бывают." } }, { wrong: "better then you", right: "better than you", why: { az: "Müqayisədə than.", ru: "В сравнении — than." } }, { wrong: "gooder", right: "better", why: { az: "good → better → the best.", ru: "good → better → the best." } }] },
+        { kind: "mistakes", items: [{ wrong: "more smarter", right: "smarter", why: { az: "-er ilə more birlikdə işlənmir.", ru: "-er и more вместе не бывают." } }, { wrong: "the most smartest", right: "the smartest", why: { az: "-est ilə most birlikdə işlənmir.", ru: "-est и most вместе не бывают." } }, { wrong: "better then you", right: "better than you", why: { az: "Müqayisədə than işlənir.", ru: "В сравнении — than." } }, { wrong: "gooder", right: "better", why: { az: "good → better → the best.", ru: "good → better → the best." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Qısa söz: -er than / the -est.", ru: "Короткое слово: -er than / the -est." },
-    { az: "Uzun söz: more … than / the most ….", ru: "Длинное слово: more … than / the most …." },
-    { az: "İstisna: good → better → the best; bad → worse → the worst.", ru: "Исключения: good → better → the best; bad → worse → the worst." },
+    { az: "Qısa sifət: -er than / the -est.", ru: "Короткое слово: -er than / the -est." },
+    { az: "Uzun sifət: more … than / the most ….", ru: "Длинное слово: more … than / the most …." },
+    { az: "İstisnalar: good → better → the best; bad → worse → the worst.", ru: "Исключения: good → better → the best; bad → worse → the worst." },
   ],
 };

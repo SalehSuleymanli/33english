@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_09: Teach = {
   day: 9,
-  summary: { az: "İki tərəfi eyniləşdirmək: \"o, Tofiq qədər ağıllıdır\" = He is as smart as Tofig. Birinci tərəfdə xüsusiyyət, ikinci tərəfdə bənzətdiyimiz şəxs və ya əşya.", ru: "Как сказать, что двое одинаковые: «он такой же умный, как Тофиг» = He is as smart as Tofig. В первой части — качество, во второй — с кем или с чем сравниваем." },
+  summary: { az: "İki tərəfin eyni olduğunu necə deyirik: «o, Tofiq qədər ağıllıdır» = He is as smart as Tofig. Birinci hissədə xüsusiyyət, ikinci hissədə müqayisə etdiyimiz insan və ya əşya olur.", ru: "Как сказать, что двое одинаковые: «он такой же умный, как Тофиг» = He is as smart as Tofig. В первой части — качество, во второй — с кем или с чем сравниваем." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"… qədər\" deyəndə as + sifət + as. \"… qədər deyil\" deyəndə not as … as.", ru: "«Такой же …, как» → as + прилагательное + as. «Не такой …, как» → not as … as." } },
+        { kind: "p", text: { az: "«… qədər» deyəndə as + sifət + as, «… qədər deyil» deyəndə not as … as işlənir.", ru: "«Такой же …, как» → as + прилагательное + as. «Не такой …, как» → not as … as." } },
       ],
     },
     {
@@ -20,9 +20,9 @@ export const TEACH_09: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Öz dilində müqayisəni tap:", ru: "Найдите своё сравнение:" } },
+        { kind: "p", text: { az: "Öz dilinizdə müqayisəni tapın:", ru: "Найдите своё сравнение:" } },
         { kind: "examples", items: [
             { en: "He is as smart as Tofig.", az: "O, Tofiq qədər ağıllıdır.", ru: "Он такой же умный, как Тофиг." },
             { en: "It is as expensive as a pen.", az: "O, qələm qədər bahadır.", ru: "Это стоит столько же, сколько ручка." },
@@ -54,15 +54,15 @@ export const TEACH_09: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "as smart than Tofig", right: "as smart as Tofig", why: { az: "as … as, than yox.", ru: "as … as, а не than." } }, { wrong: "as more smart as", right: "as smart as", why: { az: "Arada sadə sifət.", ru: "Между ними — простая форма." } }, { wrong: "as expensive as pen", right: "as expensive as a pen", why: { az: "Tək əşya → a.", ru: "Один предмет → a." } }] },
+        { kind: "mistakes", items: [{ wrong: "as smart than Tofig", right: "as smart as Tofig", why: { az: "as … as, than yox.", ru: "as … as, а не than." } }, { wrong: "as more smart as", right: "as smart as", why: { az: "Ortada sifət əsas formada olur.", ru: "Между ними — простая форма." } }, { wrong: "as expensive as pen", right: "as expensive as a pen", why: { az: "Tək əşyadan əvvəl a.", ru: "Один предмет → a." } }] },
       ],
     },
   ],
   recap: [
-    { az: "… qədər → as … as.", ru: "Такой же …, как → as … as." },
-    { az: "… qədər deyil → not as … as.", ru: "Не такой …, как → not as … as." },
-    { az: "Dəqiqləşdirmə: just, almost, twice.", ru: "Уточнение: just, almost, twice." },
+    { az: "«… qədər» → as … as.", ru: "Такой же …, как → as … as." },
+    { az: "«… qədər deyil» → not as … as.", ru: "Не такой …, как → not as … as." },
+    { az: "Dəqiqləşdirmək üçün: just, almost, twice.", ru: "Уточнение: just, almost, twice." },
   ],
 };

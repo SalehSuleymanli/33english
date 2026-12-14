@@ -29,7 +29,9 @@ export function GuidedBuilder({ build, rate }: { build: GuidedBuild; rate?: numb
 
   return (
     <div className="mt-3 flex flex-col gap-5">
-      <p className="text-ink-2">{build.goal}</p>
+      <p className="text-ink-2">
+        <Tr>{build.goal}</Tr>
+      </p>
       <div
         className="flex min-h-16 flex-wrap items-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-surface p-3"
         aria-live="polite"
@@ -49,7 +51,7 @@ export function GuidedBuilder({ build, rate }: { build: GuidedBuild; rate?: numb
       {!done ? (
         <div>
           <p className="font-bold">
-            <Tr>{"Step"}</Tr> {step + 1} <Tr>{"of"}</Tr> {build.steps.length}: {current.label}
+            <Tr>{"Step"}</Tr> {step + 1} <Tr>{"of"}</Tr> {build.steps.length}: <Tr>{current.label}</Tr>
           </p>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={current.label}>
             {current.options.map((o, k) => (

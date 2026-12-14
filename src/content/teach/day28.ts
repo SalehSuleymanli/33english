@@ -2,32 +2,32 @@ import type { Teach } from "./types";
 
 export const TEACH_28: Teach = {
   day: 28,
-  summary: { az: "Perfect + modal tərcümə ilə: \"etməli idim (amma etmədim)\" = should have done; \"edə bilərdim\" = could have done; \"yəqin ki edib\" = must have done.", ru: "Perfect + модальный через перевод: «надо было сделать (но не сделал)» = should have done; «мог бы сделать» = could have done; «наверное, сделал» = must have done." },
+  summary: { az: "Modal fel + perfect tərcümə ilə: «etməli idim (amma etmədim)» = should have done; «edə bilərdim» = could have done; «yəqin ki, edib» = must have done.", ru: "Perfect + модальный через перевод: «надо было сделать (но не сделал)» = should have done; «мог бы сделать» = could have done; «наверное, сделал» = must have done." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Modal + have + V3 keçmiş haqqında danışır. Hansını demək istədiyini tap — ingiliscəsi yanındadır.", ru: "Модальный + have + V3 говорит о прошлом. Найдите, что хотите сказать — английский рядом." } },
+        { kind: "p", text: { az: "Modal fel + have + V3 keçmişdən danışır. Demək istədiyinizi tapın, ingiliscəsi yanında yazılıb.", ru: "Модальный + have + V3 говорит о прошлом. Найдите, что хотите сказать — английский рядом." } },
       ],
     },
     {
       id: "formula",
       title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
-        { kind: "formula", label: { az: "S + SHOULD / COULD / MUST + HAVE + V3", ru: "S + SHOULD / COULD / MUST + HAVE + V3" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "should have", role: "modal", note: { az: "…-malı idim", ru: "надо было" } }, { text: "called", role: "verb", note: { az: "V3", ru: "V3" } }, { text: "you", role: "object", note: { az: "kimi", ru: "кому" } }], example: "I should have called you." },
+        { kind: "formula", label: { az: "S + SHOULD / COULD / MUST + HAVE + V3", ru: "S + SHOULD / COULD / MUST + HAVE + V3" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "should have", role: "modal", note: { az: "…-malı idim", ru: "надо было" } }, { text: "called", role: "verb", note: { az: "V3", ru: "V3" } }, { text: "you", role: "object", note: { az: "kimə", ru: "кому" } }], example: "I should have called you." },
       ],
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Hamısı budur — tərcümə ilə:", ru: "Вот и всё — через перевод:" } },
+        { kind: "p", text: { az: "Bütün mövzu budur, tərcümələrlə:", ru: "Вот и всё — через перевод:" } },
         { kind: "examples", items: [
             { en: "I should have done it.", az: "Bunu etməli idim (amma etmədim).", ru: "Мне надо было это сделать (но я не сделал)." },
             { en: "I could have done it.", az: "Bunu edə bilərdim (amma etmədim).", ru: "Я мог бы это сделать (но не сделал)." },
-            { en: "He must have done it.", az: "Yəqin ki, o, bunu edib.", ru: "Наверное, он это сделал." },
-            { en: "He might have done it.", az: "Ola bilər, o, bunu edib.", ru: "Может быть, он это сделал." },
+            { en: "He must have done it.", az: "Yəqin ki, o bunu edib.", ru: "Наверное, он это сделал." },
+            { en: "He might have done it.", az: "Ola bilər ki, o bunu edib.", ru: "Может быть, он это сделал." },
             { en: "I should have called you.", az: "Sənə zəng etməli idim.", ru: "Мне надо было тебе позвонить." },
             { en: "You could have told me.", az: "Mənə deyə bilərdin.", ru: "Ты мог бы мне сказать." },
             { en: "He must have forgotten.", az: "Yəqin ki, unudub.", ru: "Наверное, он забыл." },
@@ -54,15 +54,15 @@ export const TEACH_28: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "I should have call you.", right: "I should have called you.", why: { az: "Have-dan sonra V3.", ru: "После have — V3." } }, { wrong: "I should of called.", right: "I should have called.", why: { az: "Should have, of yox.", ru: "Should have, не of." } }, { wrong: "He must had forgotten.", right: "He must have forgotten.", why: { az: "Modaldan sonra have.", ru: "После модального — have." } }] },
+        { kind: "mistakes", items: [{ wrong: "I should have call you.", right: "I should have called you.", why: { az: "Have-dan sonra V3.", ru: "После have — V3." } }, { wrong: "I should of called.", right: "I should have called.", why: { az: "Should have, «should of» yox.", ru: "Should have, не of." } }, { wrong: "He must had forgotten.", right: "He must have forgotten.", why: { az: "Modal feldən sonra have.", ru: "После модального — have." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Etməli idim → should have + V3.", ru: "Надо было → should have + V3." },
-    { az: "Edə bilərdim → could have + V3.", ru: "Мог бы → could have + V3." },
-    { az: "Yəqin ki edib → must have + V3.", ru: "Наверное, сделал → must have + V3." },
+    { az: "«Etməli idim» → should have + V3.", ru: "Надо было → should have + V3." },
+    { az: "«Edə bilərdim» → could have + V3.", ru: "Мог бы → could have + V3." },
+    { az: "«Yəqin ki, edib» → must have + V3.", ru: "Наверное, сделал → must have + V3." },
   ],
 };

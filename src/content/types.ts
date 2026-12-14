@@ -93,6 +93,8 @@ export type Dialogue = {
 /* ---------------- Exercises ---------------- */
 
 type ExerciseBase = {
+  /** Translations of this exercise's English instructions (added on the server for practice outside a lesson). */
+  tx?: TextTx;
   id: string; // globally unique, e.g. "d01-e03"
   prompt: string;
   /** Shown after answering, whether right or wrong. */
@@ -216,7 +218,12 @@ export type GuidedBuild = {
 
 /* ---------------- Lesson ---------------- */
 
+/** English source text → translation, used for lesson text written in English. */
+export type TextTx = Partial<Record<"az" | "ru", Record<string, string>>>;
+
 export type Lesson = {
+  /** Translations of this lesson's English explanations (added on the server). */
+  tx?: TextTx;
   day: number;
   stage: Stage;
   frame?: FrameId; // primary frame, if any

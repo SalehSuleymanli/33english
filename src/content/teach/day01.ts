@@ -2,14 +2,14 @@ import type { Teach } from "./types";
 
 export const TEACH_01: Teach = {
   day: 1,
-  summary: { az: "Bir şeyin harasa var olduğunu demək: \"stolun üstündə telefon var\" = There is a phone on the table. İndiki, keçmiş və gələcək zamanda, sual və inkar ilə.", ru: "Как сказать, что где-то что-то есть: «на столе есть телефон» = There is a phone on the table. В настоящем, прошедшем и будущем, с вопросом и отрицанием." },
+  summary: { az: "Bir yerdə nəyinsə olduğunu necə deyirik: «stolun üstündə telefon var» = There is a phone on the table. İndiki, keçmiş və gələcək zamanda, sual və inkar formasında.", ru: "Как сказать, что где-то что-то есть: «на столе есть телефон» = There is a phone on the table. В настоящем, прошедшем и будущем, с вопросом и отрицанием." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Azərbaycan dilində \"var\", \"var idi\", \"olacaq\" deyəndə ingiliscə there is / there was / there will be işlənir. Bir əşya → is / was, çox əşya → are / were, gələcəkdə həmişə will be.", ru: "Когда по-русски мы говорим «есть», «был / было», «будет», по-английски используем there is / there was / there will be. Один предмет → is / was, много → are / were, в будущем всегда will be." } },
-        { kind: "tip", text: { az: "\"Etməyə ehtiyac yoxdur\", \"oynamağa səbəb yoxdur\" — there is no need to do, there is no reason to play. Yəni there is-dən sonra to + feil də gələ bilər.", ru: "«Нет необходимости делать», «нет причины играть» — there is no need to do, there is no reason to play. То есть после there is может идти to + глагол." } },
+        { kind: "p", text: { az: "Azərbaycan dilində «var», «var idi», «olacaq» dediyimiz yerdə ingiliscə there is / there was / there will be işlənir. Bir əşya üçün is / was, bir neçə əşya üçün are / were deyilir. Gələcəkdə isə həmişə will be.", ru: "Когда по-русски мы говорим «есть», «был / было», «будет», по-английски используем there is / there was / there will be. Один предмет → is / was, много → are / were, в будущем всегда will be." } },
+        { kind: "tip", text: { az: "«Bunu etməyə ehtiyac yoxdur», «futbol oynamağa səbəb yoxdur»: there is no need to do, there is no reason to play. Yəni there is-dən sonra to + fel də gələ bilər.", ru: "«Нет необходимости делать», «нет причины играть» — there is no need to do, there is no reason to play. То есть после there is может идти to + глагол." } },
       ],
     },
     {
@@ -21,9 +21,9 @@ export const TEACH_01: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Solda nə demək istədiyin, sağda ingiliscəsi:", ru: "Что вы хотите сказать — и как это звучит по-английски:" } },
+        { kind: "p", text: { az: "Solda Azərbaycan dilində, sağda ingiliscə:", ru: "Что вы хотите сказать — и как это звучит по-английски:" } },
         { kind: "examples", items: [
             { en: "There is a phone on the table.", az: "Stolun üstündə telefon var.", ru: "На столе есть телефон." },
             { en: "There are two cafés here.", az: "Burada iki kafe var.", ru: "Здесь есть два кафе." },
@@ -53,21 +53,21 @@ export const TEACH_01: Teach = {
             { en: "There are flying cars at the airport.", az: "Hava limanında uçan maşınlar var.", ru: "В аэропорту есть летающие машины." },
             { en: "There is a gift for you.", az: "Sənin üçün hədiyyə var.", ru: "Для тебя есть подарок." },
             { en: "There is a ball to play with.", az: "Oynamaq üçün top var.", ru: "Есть мяч, чтобы поиграть." },
-            { en: "There is the boy you told me about.", az: "Haqqında danışdığın oğlan oradadır.", ru: "Вон тот мальчик, о котором ты рассказывал." },
+            { en: "There is the boy you told me about.", az: "Haqqında danışdığın oğlan budur.", ru: "Вон тот мальчик, о котором ты рассказывал." },
           ] },
       ],
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "There is phone on the table.", right: "There is a phone on the table.", why: { az: "Tək əşyadan əvvəl a.", ru: "Перед одним предметом — a." } }, { wrong: "There is not reason to play.", right: "There is no reason to play.", why: { az: "İsimdən əvvəl inkar = no.", ru: "Перед существительным отрицание = no." } }, { wrong: "There are a phone here.", right: "There is a phone here.", why: { az: "Bir əşya → is.", ru: "Один предмет → is." } }, { wrong: "Will be there a test?", right: "Will there be a test?", why: { az: "Sual: Will + there + be.", ru: "Вопрос: Will + there + be." } }] },
+        { kind: "mistakes", items: [{ wrong: "There is phone on the table.", right: "There is a phone on the table.", why: { az: "Sayılan bir əşyadan əvvəl a işlənir.", ru: "Перед одним предметом — a." } }, { wrong: "There is not reason to play.", right: "There is no reason to play.", why: { az: "İsimdən əvvəl inkar no ilə düzəlir.", ru: "Перед существительным отрицание = no." } }, { wrong: "There are a phone here.", right: "There is a phone here.", why: { az: "Bir əşya olduğu üçün is.", ru: "Один предмет → is." } }, { wrong: "Will be there a test?", right: "Will there be a test?", why: { az: "Sualda söz sırası: Will + there + be.", ru: "Вопрос: Will + there + be." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Var → there is / are; var idi → there was / were; olacaq → there will be.", ru: "Есть → there is / are; был → there was / were; будет → there will be." },
+    { az: "«Var» → there is / are; «var idi» → there was / were; «olacaq» → there will be.", ru: "Есть → there is / are; был → there was / were; будет → there will be." },
     { az: "Sual: Is there…? Was there…? Will there be…?", ru: "Вопрос: Is there…? Was there…? Will there be…?" },
-    { az: "Flying car = feil-ing + isim; for you = sənin üçün; to play = oynamaq üçün.", ru: "Flying car = глагол-ing + сущ.; for you = для тебя; to play = чтобы играть." },
+    { az: "Flying car = fel-ing + isim; for you = sənin üçün; to play = oynamaq üçün.", ru: "Flying car = глагол-ing + сущ.; for you = для тебя; to play = чтобы играть." },
   ],
 };

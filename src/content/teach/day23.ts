@@ -8,7 +8,7 @@ export const TEACH_23: Teach = {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"Yağışa baxmayaraq\" → despite the rain / in spite of the rain. Sonra isim və ya feil-ing gəlir, tam cümlə yox. \"Tofiqin dediyinə görə\" → according to Tofig.", ru: "«Несмотря на дождь» → despite the rain / in spite of the rain. Дальше — существительное или глагол-ing, не целое предложение. «По словам Тофига» → according to Tofig." } },
+        { kind: "p", text: { az: "«Yağışa baxmayaraq» → despite the rain / in spite of the rain. Ardınca isim və ya fel-ing gəlir, tam cümlə yox. «Tofiqin dediyinə görə» → according to Tofig.", ru: "«Несмотря на дождь» → despite the rain / in spite of the rain. Дальше — существительное или глагол-ing, не целое предложение. «По словам Тофига» → according to Tofig." } },
       ],
     },
     {
@@ -21,9 +21,9 @@ export const TEACH_23: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "Despite the rain, we went out.", az: "Yağışa baxmayaraq, çölə çıxdıq.", ru: "Несмотря на дождь, мы вышли." },
             { en: "In spite of being tired, he worked.", az: "Yorğun olmasına baxmayaraq, işlədi.", ru: "Несмотря на усталость, он работал." },
@@ -38,7 +38,7 @@ export const TEACH_23: Teach = {
       id: "forms",
       title: { az: "4. Bütün formalar", ru: "4. Все формы" },
       blocks: [
-        { kind: "table", head: [{ az: "Söz", ru: "Слово" }, { az: "Sonra nə gəlir", ru: "Что идёт после" }, { az: "Nümunə", ru: "Пример" }], rows: [["despite", "noun / V-ing", "despite the cold"], ["in spite of", "noun / V-ing", "in spite of being ill"], ["according to", "person / source", "according to the forecast"]] },
+        { kind: "table", head: [{ az: "Söz", ru: "Слово" }, { az: "Ardınca nə gəlir", ru: "Что идёт после" }, { az: "Nümunə", ru: "Пример" }], rows: [["despite", "noun / V-ing", "despite the cold"], ["in spite of", "noun / V-ing", "in spite of being ill"], ["according to", "person / source", "according to the forecast"]] },
       ],
     },
     {
@@ -55,15 +55,15 @@ export const TEACH_23: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "Despite of the rain…", right: "Despite the rain…", why: { az: "Despite-dən sonra of yoxdur.", ru: "После despite нет of." } }, { wrong: "Despite it was raining…", right: "Despite the rain… / Although it was raining…", why: { az: "Despite + isim; cümlə üçün although (Gün 24).", ru: "Despite + сущ.; для предложения — although (день 24)." } }, { wrong: "According to me, it's wrong.", right: "In my opinion, it's wrong.", why: { az: "Öz fikrin üçün in my opinion.", ru: "Для своего мнения — in my opinion." } }] },
+        { kind: "mistakes", items: [{ wrong: "Despite of the rain…", right: "Despite the rain…", why: { az: "Despite-dən sonra of işlənmir.", ru: "После despite нет of." } }, { wrong: "Despite it was raining…", right: "Despite the rain… / Although it was raining…", why: { az: "Despite + isim; cümlə üçün although (24-cü gün).", ru: "Despite + сущ.; для предложения — although (день 24)." } }, { wrong: "According to me, it's wrong.", right: "In my opinion, it's wrong.", why: { az: "Öz fikriniz üçün in my opinion.", ru: "Для своего мнения — in my opinion." } }] },
       ],
     },
   ],
   recap: [
-    { az: "…-a baxmayaraq → despite / in spite of + isim / -ing.", ru: "Несмотря на → despite / in spite of + сущ. / -ing." },
-    { az: "Despite of yoxdur; in spite of var.", ru: "Нет despite of; есть in spite of." },
-    { az: "…-a görə → according to + şəxs / mənbə.", ru: "По словам / согласно → according to + человек / источник." },
+    { az: "«…-a baxmayaraq» → despite / in spite of + isim / -ing.", ru: "Несмотря на → despite / in spite of + сущ. / -ing." },
+    { az: "Despite of deyilmir; in spite of deyilir.", ru: "Нет despite of; есть in spite of." },
+    { az: "«…-a görə» → according to + şəxs / mənbə.", ru: "По словам / согласно → according to + человек / источник." },
   ],
 };

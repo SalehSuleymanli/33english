@@ -1,6 +1,7 @@
 "use client";
 
 import { Tr } from "@/components/i18n/Tr";
+import { LessonTextProvider } from "@/components/i18n/LessonText";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Exercise, Lesson } from "@/content/types";
@@ -51,6 +52,14 @@ const STEP_TITLE: Record<Step["kind"], string> = {
 };
 
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
+  return (
+    <LessonTextProvider tx={lesson.tx}>
+      <LessonPlayerInner lesson={lesson} />
+    </LessonTextProvider>
+  );
+}
+
+function LessonPlayerInner({ lesson }: { lesson: Lesson }) {
   const { state, dispatch, hydrated } = useLearner();
   const lang = state.profile.nativeLanguage;
   const rate = state.profile.speechRate;
@@ -175,7 +184,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       <main id="main" className="flex flex-1 flex-col pb-32 pt-6">
         <p className="text-f text-sm font-bold">
           <Tr>{STEP_TITLE[step.kind]}</Tr>
-          {isExercise ? ` · ${(step as { n: number }).n} of ${(step as { of: number }).of}` : ""}
+          {isExercise ? ` · ${(step as { n: number }).n}/${(step as { of: number }).of}` : ""}
         </p>
 
         <div key={i} className="anim-rise mt-2 flex flex-col">
@@ -317,7 +326,9 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                         ] as const
                       ).map(([lab, s]) => (
                         <div key={lab} className="contents">
-                          <dt className="text-f text-sm font-bold sm:pt-1.5">{lab}</dt>
+                          <dt className="text-f text-sm font-bold sm:pt-1.5">
+                            <Tr>{lab}</Tr>
+                          </dt>
                           <dd className="flex items-center gap-1">
                             <span className="specimen flex-1 text-lg">{s}</span>
                             <SpeakButton text={s} rate={rate} />
@@ -422,7 +433,9 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                     <li key={v.term} className="flex items-start gap-3 py-4">
                       <div className="min-w-0 flex-1">
                         <p className="font-bold">{v.term}</p>
-                        <p className="text-ink-2">{v.meaning}</p>
+                        <p className="text-ink-2">
+                          <Tr>{v.meaning}</Tr>
+                        </p>
                         <p className="specimen mt-1 text-muted">{v.example}</p>
                       </div>
                       <SpeakButton text={v.example} rate={rate} />

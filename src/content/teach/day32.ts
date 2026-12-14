@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_32: Teach = {
   day: 32,
-  summary: { az: "Əsas bağlayıcı sözlər: cümlələri hekayəyə və cavaba birləşdirmək üçün. Əlavə, ziddiyyət, səbəb, nəticə, sıra, nümunə, yekun.", ru: "Главные слова-связки: чтобы соединять предложения в рассказ и ответ. Добавление, противопоставление, причина, следствие, порядок, пример, вывод." },
+  summary: { az: "Əsas bağlayıcı sözlər cümlələri hekayəyə və cavaba birləşdirir: əlavə, qarşılaşdırma, səbəb, nəticə, ardıcıllıq, nümunə, yekun.", ru: "Главные слова-связки: чтобы соединять предложения в рассказ и ответ. Добавление, противопоставление, причина, следствие, порядок, пример, вывод." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Hər qrupdan 2–3 söz öyrən və hekayədə işlət. Dərsin sonunda bu sözlərlə 5–6 cümləlik qısa hekayə danışırsan.", ru: "Выучите по 2–3 слова из каждой группы и используйте в рассказе. В конце урока — короткий рассказ из 5–6 предложений с этими словами." } },
+        { kind: "p", text: { az: "Hər qrupdan 2–3 söz öyrənin və hekayədə işlədin. Dərsin sonunda bu sözlərlə 5–6 cümləlik qısa hekayə danışacaqsınız.", ru: "Выучите по 2–3 слова из каждой группы и используйте в рассказе. В конце урока — короткий рассказ из 5–6 предложений с этими словами." } },
       ],
     },
     {
@@ -20,9 +20,9 @@ export const TEACH_32: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Bağlayıcılar — tərcümə ilə:", ru: "Связки — через перевод:" } },
+        { kind: "p", text: { az: "Bağlayıcılar və tərcümələri:", ru: "Связки — через перевод:" } },
         { kind: "examples", items: [
             { en: "First, … Then, … After that, … Finally, …", az: "Əvvəlcə… Sonra… Ondan sonra… Nəhayət…", ru: "Сначала… Потом… После этого… Наконец…" },
             { en: "Moreover / In addition", az: "Üstəlik / Bundan əlavə", ru: "Кроме того / К тому же" },
@@ -48,21 +48,21 @@ export const TEACH_32: Teach = {
             { en: "I was late because the bus didn't come.", az: "Gecikdim, çünki avtobus gəlmədi.", ru: "Я опоздал, потому что не пришёл автобус." },
             { en: "It was raining, so we stayed home.", az: "Yağış yağırdı, ona görə evdə qaldıq.", ru: "Шёл дождь, поэтому мы остались дома." },
             { en: "The hotel was cheap. However, it was dirty.", az: "Otel ucuz idi. Lakin çirkli idi.", ru: "Отель был дешёвым. Однако грязным." },
-            { en: "Because of the traffic, we were late.", az: "Tıxac üzündən geciktik.", ru: "Из-за пробок мы опоздали." },
+            { en: "Because of the traffic, we were late.", az: "Tıxaca görə gecikdik.", ru: "Из-за пробок мы опоздали." },
           ] },
       ],
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "However, but it was late.", right: "However, it was late. / But it was late.", why: { az: "İkisindən biri.", ru: "Одно из двух." } }, { wrong: "Because of I was late…", right: "Because I was late… / Because of the traffic…", why: { az: "Because + cümlə; because of + isim.", ru: "Because + предложение; because of + сущ." } }, { wrong: "In conclusion of…", right: "In conclusion, …", why: { az: "In conclusion + vergül.", ru: "In conclusion + запятая." } }] },
+        { kind: "mistakes", items: [{ wrong: "However, but it was late.", right: "However, it was late. / But it was late.", why: { az: "İkisindən birini işlədin.", ru: "Одно из двух." } }, { wrong: "Because of I was late…", right: "Because I was late… / Because of the traffic…", why: { az: "Because + cümlə; because of + isim.", ru: "Because + предложение; because of + сущ." } }, { wrong: "In conclusion of…", right: "In conclusion, …", why: { az: "In conclusion + vergül.", ru: "In conclusion + запятая." } }] },
       ],
     },
   ],
   recap: [
     { az: "Sıra: first, then, after that, finally.", ru: "Порядок: first, then, after that, finally." },
-    { az: "Ziddiyyət: but, however; səbəb / nəticə: because, so.", ru: "Противопоставление: but, however; причина / следствие: because, so." },
+    { az: "Qarşılaşdırma: but, however; səbəb / nəticə: because, so.", ru: "Противопоставление: but, however; причина / следствие: because, so." },
     { az: "Because + cümlə, because of + isim.", ru: "Because + предложение, because of + сущ." },
   ],
 };
