@@ -148,8 +148,10 @@ const START_HERE = "bg-good text-white shadow-[0_2px_8px_rgba(22,163,74,0.35)] h
 
 export function AppNav() {
   const path = usePathname();
-  const { user, sync, hydrated } = useLearner();
+  const { user, sync, hydrated, state } = useLearner();
   const t = useT();
+  // stored with achievements so it syncs across devices without a new column
+  const highlightIntro = hydrated && !state.achievements["intro-read"];
   const active = (href: string) => path === href || path.startsWith(href + "/");
   return (
     <>
@@ -167,7 +169,7 @@ export function AppNav() {
                 key={href}
                 href={href}
                 aria-current={active(href) ? "page" : undefined}
-                className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold transition-colors ${href === "/intro" ? START_HERE : active(href) ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_svg]:text-accent" : "text-ink-2 hover:bg-surface/70 hover:text-ink"}`}
+                className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold transition-colors ${href === "/intro" && highlightIntro ? START_HERE : active(href) ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_svg]:text-accent" : "text-ink-2 hover:bg-surface/70 hover:text-ink"}`}
               >
                 <Icon />
                 {t(label)}
@@ -233,7 +235,7 @@ export function AppNav() {
                     href={href}
                     aria-current={active(href) ? "page" : undefined}
                     onClick={(e) => (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open")}
-                    className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold ${href === "/intro" ? START_HERE : active(href) ? "bg-surface-2 text-ink [&_svg]:text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}
+                    className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold ${href === "/intro" && highlightIntro ? START_HERE : active(href) ? "bg-surface-2 text-ink [&_svg]:text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}
                   >
                     <Icon />
                     {t(label)}

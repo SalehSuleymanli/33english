@@ -5,10 +5,13 @@ import { pick, pickList, type Lang } from "@/lib/i18n";
 import { useLang, useT } from "@/lib/i18n/useLang";
 import { LangSwitch } from "@/components/app/LangSwitch";
 import { button, card } from "@/components/ui/styles";
+import { useLearner } from "@/lib/learner/store";
 
 export function IntroView() {
   const lang = useLang();
   const t = useT();
+  const { state, hydrated, dispatch } = useLearner();
+  const read = hydrated && !!state.achievements["intro-read"];
   return (
     <article className="mx-auto flex max-w-2xl flex-col gap-8" lang={lang}>
       <header>
@@ -43,6 +46,24 @@ export function IntroView() {
           </div>
         </section>
       ))}
+
+      <div className="flex flex-col gap-2 rounded-2xl border border-good/30 bg-good/5 p-5">
+        {read ? (
+          <p className="font-bold text-good">✓ {t("intro.read")}</p>
+        ) : (
+          <>
+            <button
+              type="button"
+              disabled={!hydrated}
+              className={`${button("primary", "lg")} w-fit bg-good hover:bg-good`}
+              onClick={() => dispatch((s) => ({ ...s, achievements: { ...s.achievements, "intro-read": new Date().toISOString() } }))}
+            >
+              ✓ {t("intro.done")}
+            </button>
+            <p className="text-sm text-ink-2">{t("intro.doneHint")}</p>
+          </>
+        )}
+      </div>
 
       <div className="flex flex-wrap gap-3 border-t border-line pt-6">
         <Link href="/learn/1" className={button("primary", "lg")}>

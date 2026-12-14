@@ -61,6 +61,9 @@ export const UI = {
   "intro.minutes": { en: "about 12 minutes of reading", az: "təxminən 12 dəqiqəlik oxu", ru: "примерно 12 минут чтения" },
   "intro.cta": { en: "Start Day 1", az: "1-ci günə başla", ru: "Начать 1-й день" },
   "intro.course": { en: "See the whole course", az: "Bütün kursa bax", ru: "Посмотреть весь курс" },
+  "intro.done": { en: "I've read it", az: "Oxudum", ru: "Я прочитал(а)" },
+  "intro.doneHint": { en: "Mark this page as read and it stops being highlighted in the menu.", az: "Oxuduğunuzu qeyd edin, bu səhifə menyuda artıq yaşıl görünməyəcək.", ru: "Отметьте, что прочитали, и пункт в меню перестанет выделяться." },
+  "intro.read": { en: "Read", az: "Oxunub", ru: "Прочитано" },
   "intro.card": {
     en: "How the 33-day method works and how to get the most from it.",
     az: "33 günlük metodun necə işlədiyi və ondan maksimum fayda götürmək yolları.",

@@ -286,7 +286,7 @@ export const INTRO: IntroSection[] = [
             en: "You'll build affirmative, negative and question sentences in all six structures, in the past, present and future.",
           },
           {
-            az: "Perfect, Continuous və Passive formalarını, şərt cümlələrini, who / which ilə cümlələri və bağlayıcıları başa düşüb istifadə edəcəksiniz.",
+            az: "Perfect və Continuous formalarını, məchul növü, şərt cümlələrini, who / which ilə cümlələri və bağlayıcıları başa düşüb istifadə edəcəksiniz.",
             ru: "Вы будете понимать и использовать формы Perfect, Continuous и Passive, условные предложения, относительные придаточные и связующие слова.",
             en: "You'll understand and use perfect, continuous and passive forms, conditionals, relative clauses and linking words.",
           },
