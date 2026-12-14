@@ -143,6 +143,9 @@ const SYNC_LABEL = {
   error: "sync.error",
 } as const satisfies Record<string, UIKey>;
 
+/** "Start here" stands out so new learners find the method page first. */
+const START_HERE = "bg-good text-white shadow-[0_2px_8px_rgba(22,163,74,0.35)] hover:brightness-110 [&_svg]:text-white dark:text-black dark:[&_svg]:text-black";
+
 export function AppNav() {
   const path = usePathname();
   const { user, sync, hydrated } = useLearner();
@@ -164,7 +167,7 @@ export function AppNav() {
                 key={href}
                 href={href}
                 aria-current={active(href) ? "page" : undefined}
-                className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold transition-colors ${active(href) ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_svg]:text-accent" : "text-ink-2 hover:bg-surface/70 hover:text-ink"}`}
+                className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold transition-colors ${href === "/intro" ? START_HERE : active(href) ? "bg-surface text-ink shadow-[0_1px_3px_rgba(0,0,0,0.08)] [&_svg]:text-accent" : "text-ink-2 hover:bg-surface/70 hover:text-ink"}`}
               >
                 <Icon />
                 {t(label)}
@@ -230,7 +233,7 @@ export function AppNav() {
                     href={href}
                     aria-current={active(href) ? "page" : undefined}
                     onClick={(e) => (e.currentTarget.closest("details") as HTMLDetailsElement | null)?.removeAttribute("open")}
-                    className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold ${active(href) ? "bg-surface-2 text-ink [&_svg]:text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}
+                    className={`flex h-11 items-center gap-3 rounded-xl px-3 font-semibold ${href === "/intro" ? START_HERE : active(href) ? "bg-surface-2 text-ink [&_svg]:text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink"}`}
                   >
                     <Icon />
                     {t(label)}

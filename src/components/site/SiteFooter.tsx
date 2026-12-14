@@ -38,7 +38,7 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <Logo />
           <p className="mt-3 text-sm text-muted">
-            {BRAND.tagline} <Tr>{"A 33-day method for building English sentences with confidence."}</Tr>
+            <Tr>{BRAND.tagline}</Tr> <Tr>{"A 33-day method for building English sentences with confidence."}</Tr>
           </p>
         </div>
         {COLS.map((c) => (

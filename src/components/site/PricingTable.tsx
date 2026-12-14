@@ -39,7 +39,7 @@ const TX = {
   day1: { en: "Start Day 1", az: "1-ci günə başla", ru: "Начать 1-й день" },
   best: { en: "Best value", az: "Ən sərfəli", ru: "Выгоднее всего" },
   all: { en: "Everything in Free", az: "Pulsuz plandakı hər şey", ru: "Всё из бесплатного" },
-  get: { en: "Get", az: "Al:", ru: "Оформить:" },
+  get: { en: "Buy {p}", az: "{p} planı al", ru: "Купить: {p}" },
   orionH: { en: "Orion points:", az: "Orion xalları:", ru: "Баллы Orion:" },
   orion: {
     en: "earn Orion by learning and playing — 1 Orion = 1 AZN off, for up to half of any price.",
@@ -96,10 +96,10 @@ export function PricingTable() {
             <div className="mt-8">
               {live ? (
                 <Link href={`/billing?plan=${p.id}`} className={`${button("primary")} w-full`}>
-                  {TX.get[lang]} {p.name[lang]}
+                  {TX.get[lang].replace("{p}", p.name[lang])}
                 </Link>
               ) : (
-                <WaitlistForm plan={p.id} />
+                <WaitlistForm plan={p.id} buyLabel={TX.get[lang].replace("{p}", p.name[lang])} />
               )}
             </div>
           </section>
