@@ -2,32 +2,32 @@ import type { Teach } from "./types";
 
 export const TEACH_12: Teach = {
   day: 12,
-  summary: { az: "Sual sözləri: what, who, where, when, why, how. İki növ sual var: mübtədaya verilən (Who came?) və qalan hər şeyə verilən (What did you do?).", ru: "Вопросительные слова: what, who, where, when, why, how. Есть два вида вопросов: к подлежащему (Who came?) и ко всему остальному (What did you do?)." },
+  summary: { az: "Sual sözləri: what, who, where, when, why, how. Sualın iki növü var: mübtədaya verilən sual (Who came?) və qalan hissələrə verilən sual (What did you do?).", ru: "Вопросительные слова: what, who, where, when, why, how. Есть два вида вопросов: к подлежащему (Who came?) и ко всему остальному (What did you do?)." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "Sual mübtədaya deyilsə → sual sözü + köməkçi feil + subyekt + feil: What did you do? Sual mübtədanın özünə verilirsə (kim etdi? nə oldu?) → nəqli cümlə kimi, sual sözü mübtədanın yerinə keçir, köməkçi feil yoxdur: Who came?", ru: "Если вопрос не к подлежащему → вопросительное слово + вспомогательный глагол + подлежащее + глагол: What did you do? Если вопрос к самому подлежащему (кто сделал? что случилось?) → как обычное предложение, вопросительное слово встаёт на место подлежащего, без вспомогательного глагола: Who came?" } },
+        { kind: "p", text: { az: "Sual mübtədaya verilmirsə, belə qurulur: sual sözü + köməkçi fel + mübtəda + fel: What did you do? Sual mübtədanın özünə verilirsə (kim etdi? nə oldu?), cümlə nəqli cümlə kimi qalır, sual sözü mübtədanın yerində durur və köməkçi fel işlənmir: Who came?", ru: "Если вопрос не к подлежащему → вопросительное слово + вспомогательный глагол + подлежащее + глагол: What did you do? Если вопрос к самому подлежащему (кто сделал? что случилось?) → как обычное предложение, вопросительное слово встаёт на место подлежащего, без вспомогательного глагола: Who came?" } },
       ],
     },
     {
       id: "formula",
       title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
-        { kind: "formula", label: { az: "SUAL SÖZÜ + KÖMƏKÇİ FEİL + S + V", ru: "ВОПР. СЛОВО + ВСПОМ. ГЛАГОЛ + S + V" }, parts: [{ text: "What", role: "question", note: { az: "nə", ru: "что" } }, { text: "did", role: "aux", note: { az: "köməkçi feil", ru: "вспомогательный" } }, { text: "you", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "do?", role: "verb", note: { az: "feil", ru: "глагол" } }], example: "What did you do?" },
-        { kind: "formula", label: { az: "SUAL SÖZÜ (= MÜBTƏDA) + V", ru: "ВОПР. СЛОВО (= ПОДЛЕЖАЩЕЕ) + V" }, parts: [{ text: "Who", role: "question", note: { az: "kim (mübtəda)", ru: "кто (подлежащее)" } }, { text: "came?", role: "verb", note: { az: "feil, köməkçi yoxdur", ru: "глагол, без вспомогательного" } }], example: "Who came?" },
+        { kind: "formula", label: { az: "SUAL SÖZÜ + KÖMƏKÇİ FEL + S + V", ru: "ВОПР. СЛОВО + ВСПОМ. ГЛАГОЛ + S + V" }, parts: [{ text: "What", role: "question", note: { az: "nə", ru: "что" } }, { text: "did", role: "aux", note: { az: "köməkçi fel", ru: "вспомогательный" } }, { text: "you", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "do?", role: "verb", note: { az: "fel", ru: "глагол" } }], example: "What did you do?" },
+        { kind: "formula", label: { az: "SUAL SÖZÜ (= MÜBTƏDA) + V", ru: "ВОПР. СЛОВО (= ПОДЛЕЖАЩЕЕ) + V" }, parts: [{ text: "Who", role: "question", note: { az: "kim (mübtəda)", ru: "кто (подлежащее)" } }, { text: "came?", role: "verb", note: { az: "fel, köməkçi fel yoxdur", ru: "глагол, без вспомогательного" } }], example: "Who came?" },
       ],
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Öz dilindəki sualı tap:", ru: "Найдите свой вопрос:" } },
+        { kind: "p", text: { az: "Öz dilinizdəki sualı tapın:", ru: "Найдите свой вопрос:" } },
         { kind: "examples", items: [
             { en: "What did you do?", az: "Nə etdin?", ru: "Что ты сделал?" },
             { en: "Where does she live?", az: "O, harada yaşayır?", ru: "Где она живёт?" },
-            { en: "Why are you late?", az: "Niyə gecikmisən?", ru: "Почему ты опоздал?" },
+            { en: "Why are you late?", az: "Niyə gecikdin?", ru: "Почему ты опоздал?" },
             { en: "Who came?", az: "Kim gəldi?", ru: "Кто пришёл?" },
             { en: "What is new?", az: "Nə yenilik var?", ru: "Что нового?" },
             { en: "Who is calling?", az: "Kim zəng edir?", ru: "Кто звонит?" },
@@ -56,15 +56,15 @@ export const TEACH_12: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "Who did come?", right: "Who came?", why: { az: "Mübtədaya sualda did yoxdur.", ru: "В вопросе к подлежащему нет did." } }, { wrong: "What you did?", right: "What did you do?", why: { az: "Digər suallarda köməkçi feil lazımdır.", ru: "В остальных вопросах нужен вспомогательный глагол." } }, { wrong: "Where she lives?", right: "Where does she live?", why: { az: "Does + sadə feil.", ru: "Does + начальная форма." } }] },
+        { kind: "mistakes", items: [{ wrong: "Who did come?", right: "Who came?", why: { az: "Mübtədaya verilən sualda did işlənmir.", ru: "В вопросе к подлежащему нет did." } }, { wrong: "What you did?", right: "What did you do?", why: { az: "Digər suallarda köməkçi fel lazımdır.", ru: "В остальных вопросах нужен вспомогательный глагол." } }, { wrong: "Where she lives?", right: "Where does she live?", why: { az: "Does + felin əsas forması.", ru: "Does + начальная форма." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Mübtədaya sual: Who came? What happened? — köməkçi yoxdur.", ru: "Вопрос к подлежащему: Who came? What happened? — без вспомогательного." },
+    { az: "Mübtədaya sual: Who came? What happened? Köməkçi fel işlənmir.", ru: "Вопрос к подлежащему: Who came? What happened? — без вспомогательного." },
     { az: "Digər suallar: What did you do? Where does she live?", ru: "Остальные вопросы: What did you do? Where does she live?" },
-    { az: "Köməkçi feil: do / does / did, am / is / are, will, can…", ru: "Вспомогательные: do / does / did, am / is / are, will, can…" },
+    { az: "Köməkçi fel: do / does / did, am / is / are, will, can…", ru: "Вспомогательные: do / does / did, am / is / are, will, can…" },
   ],
 };

@@ -496,7 +496,6 @@
 "On your turn, attack a neighbour. You and the defender answer the same question; you win the region only if you are right and the defender is wrong. A right answer always defends.": "В свой ход атакуйте соседа. Вы и защитник отвечаете на один вопрос; регион ваш, только если вы правы, а защитник ошибся. Верный ответ всегда защищает.",
 "One full week": "Целая неделя",
 "One hundred right": "Сто верных",
-"One lesson a day, each about 20–30 minutes, in six stages. Every day builds on the ones before it — and you can go at your own pace.": "Один урок в день, по 20–30 минут, в шести этапах. Каждый день опирается на предыдущие — двигайтесь в своём темпе.",
 "One question": "Один вопрос",
 "Only approved teachers can create classes.": "Создавать классы могут только одобренные учителя.",
 "Only the admin can do this.": "Это может сделать только админ.",
@@ -997,5 +996,16 @@
 "About 80 minutes": "Около 80 минут",
 "About 85 minutes": "Около 85 минут",
 "About 90 minutes": "Около 90 минут",
-"Six structures. Every sentence.": "Шесть структур. Любое предложение."
+"Six structures. Every sentence.": "Шесть структур. Любое предложение.",
+"One lesson a day, each about 20–30 minutes, in five stages. Every day builds on the ones before it — and you can go at your own pace.": "Один урок в день, по 20–30 минут, в пяти этапах. Каждый день опирается на предыдущие — двигайтесь в своём темпе.",
+"Choose the answer": "Выберите ответ",
+"Fill the gap": "Заполните пропуск",
+"Correct the mistake": "Исправьте ошибку",
+"Put the words in order": "Расставьте слова по порядку",
+"Translate": "Переведите",
+"Listen and type": "Послушайте и напишите",
+"Say it aloud": "Скажите вслух",
+"Read and answer": "Прочитайте и ответьте",
+"Hint:": "Подсказка:",
+" (optional)": " (необязательно)"
 }

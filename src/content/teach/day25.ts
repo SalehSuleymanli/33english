@@ -8,7 +8,7 @@ export const TEACH_25: Teach = {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"Çayı qəhvədən üstün tuturam\" → I prefer tea to coffee (prefer A to B). \"Evdə qalmağı üstün tutardım\" → I'd rather stay home (would rather + feil, to yoxdur; müqayisədə than).", ru: "«Я предпочитаю чай кофе» → I prefer tea to coffee (prefer A to B). «Я бы лучше остался дома» → I'd rather stay home (would rather + глагол без to; при сравнении — than)." } },
+        { kind: "p", text: { az: "«Çayı qəhvədən üstün tuturam» → I prefer tea to coffee (prefer A to B). «Evdə qalmağı üstün tutardım» → I'd rather stay home (would rather + fel, to işlənmir; müqayisədə than).", ru: "«Я предпочитаю чай кофе» → I prefer tea to coffee (prefer A to B). «Я бы лучше остался дома» → I'd rather stay home (would rather + глагол без to; при сравнении — than)." } },
       ],
     },
     {
@@ -16,14 +16,14 @@ export const TEACH_25: Teach = {
       title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
         { kind: "formula", label: { az: "S + PREFER + A + TO + B", ru: "S + PREFER + A + TO + B" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "prefer", role: "verb", note: { az: "üstün tuturam", ru: "предпочитаю" } }, { text: "tea", role: "object", note: { az: "nəyi", ru: "что" } }, { text: "to coffee", role: "other", note: { az: "nədən", ru: "чему" } }], example: "I prefer tea to coffee." },
-        { kind: "formula", label: { az: "S + WOULD RATHER + V + THAN + V", ru: "S + WOULD RATHER + V + THAN + V" }, parts: [{ text: "I'd rather", role: "modal", note: { az: "üstün tutardım", ru: "я бы лучше" } }, { text: "walk", role: "verb", note: { az: "feil (to-suz)", ru: "глагол без to" } }, { text: "than drive", role: "other", note: { az: "maşın sürməkdənsə", ru: "чем ехать" } }], example: "I'd rather walk than drive." },
+        { kind: "formula", label: { az: "S + WOULD RATHER + V + THAN + V", ru: "S + WOULD RATHER + V + THAN + V" }, parts: [{ text: "I'd rather", role: "modal", note: { az: "üstün tutardım", ru: "я бы лучше" } }, { text: "walk", role: "verb", note: { az: "fel (to-suz)", ru: "глагол без to" } }, { text: "than drive", role: "other", note: { az: "maşın sürməkdənsə", ru: "чем ехать" } }], example: "I'd rather walk than drive." },
       ],
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "I prefer tea to coffee.", az: "Çayı qəhvədən üstün tuturam.", ru: "Я предпочитаю чай кофе." },
             { en: "I prefer walking to driving.", az: "Piyada getməyi maşın sürməkdən üstün tuturam.", ru: "Я предпочитаю ходить пешком, а не ездить." },
@@ -55,15 +55,15 @@ export const TEACH_25: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "I prefer tea than coffee.", right: "I prefer tea to coffee.", why: { az: "Prefer A to B.", ru: "Prefer A to B." } }, { wrong: "I'd rather to stay.", right: "I'd rather stay.", why: { az: "Would rather-dan sonra to yoxdur.", ru: "После would rather нет to." } }, { wrong: "I prefer more coffee than tea.", right: "I prefer coffee to tea.", why: { az: "Prefer onsuz da \"daha çox\" deməkdir.", ru: "Prefer уже значит «больше»." } }] },
+        { kind: "mistakes", items: [{ wrong: "I prefer tea than coffee.", right: "I prefer tea to coffee.", why: { az: "Prefer A to B.", ru: "Prefer A to B." } }, { wrong: "I'd rather to stay.", right: "I'd rather stay.", why: { az: "Would rather-dan sonra to işlənmir.", ru: "После would rather нет to." } }, { wrong: "I prefer more coffee than tea.", right: "I prefer coffee to tea.", why: { az: "Prefer onsuz da «daha çox bəyənmək» deməkdir.", ru: "Prefer уже значит «больше»." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Üstün tuturam → I prefer A to B.", ru: "Предпочитаю → I prefer A to B." },
-    { az: "Üstün tutardım → I'd rather + feil (to-suz).", ru: "Я бы лучше → I'd rather + глагол без to." },
+    { az: "«Üstün tuturam» → I prefer A to B.", ru: "Предпочитаю → I prefer A to B." },
+    { az: "«Üstün tutardım» → I'd rather + fel (to olmadan).", ru: "Я бы лучше → I'd rather + глагол без to." },
     { az: "Prefer … to, would rather … than.", ru: "Prefer … to, would rather … than." },
   ],
 };

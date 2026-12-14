@@ -15,7 +15,7 @@ export default function JourneyPage() {
     <>
       <PageIntro title="How the 33-day journey works">
         <p>
-          <Tr>{"One lesson a day, each about 20–30 minutes, in six stages. Every day builds on the ones before it — and you can go at your own pace."}</Tr>
+          <Tr>{"One lesson a day, each about 20–30 minutes, in five stages. Every day builds on the ones before it — and you can go at your own pace."}</Tr>
         </p>
       </PageIntro>
 

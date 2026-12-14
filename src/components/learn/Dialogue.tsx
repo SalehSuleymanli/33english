@@ -43,7 +43,9 @@ export function Dialogue({ dialogue, rate = 0.9 }: { dialogue: D; rate?: number 
 
   return (
     <div className="mt-2 flex flex-col gap-5">
-      <p className="text-ink-2">{dialogue.setting}</p>
+      <p className="text-ink-2">
+        <Tr>{dialogue.setting}</Tr>
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         {tts && (
           <button type="button" onClick={playing ? () => (window.speechSynthesis.cancel(), setPlaying(false)) : playAll} className={button("secondary", "sm")}>

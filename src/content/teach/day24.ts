@@ -8,8 +8,8 @@ export const TEACH_24: Teach = {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"Gəlib-gəlməyəcəyini bilmirəm\" → I don't know whether (if) he will come. \"Soyuq olmasına baxmayaraq, üzdük\" → Although it was cold, we swam. Dünənki despite-dən fərqi: burada tam cümlə gəlir.", ru: "«Не знаю, придёт ли он» → I don't know whether (if) he will come. «Хотя было холодно, мы плавали» → Although it was cold, we swam. Отличие от вчерашнего despite: здесь целое предложение." } },
-        { kind: "tip", text: { az: "Although ilə but birlikdə işlənmir: Although it was late, we continued (but yoxdur).", ru: "Although и but вместе не используются: Although it was late, we continued (без but)." } },
+        { kind: "p", text: { az: "«Gəlib-gəlməyəcəyini bilmirəm» → I don't know whether (if) he will come. «Soyuq olmasına baxmayaraq, üzdük» → Although it was cold, we swam. Dünənki despite-dən fərqi budur: burada ardınca tam cümlə gəlir.", ru: "«Не знаю, придёт ли он» → I don't know whether (if) he will come. «Хотя было холодно, мы плавали» → Although it was cold, we swam. Отличие от вчерашнего despite: здесь целое предложение." } },
+        { kind: "tip", text: { az: "Although və but birlikdə işlənmir: Although it was late, we continued (but yoxdur).", ru: "Although и but вместе не используются: Although it was late, we continued (без but)." } },
       ],
     },
     {
@@ -22,13 +22,13 @@ export const TEACH_24: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "I don't know whether he will come.", az: "Gəlib-gəlməyəcəyini bilmirəm.", ru: "Не знаю, придёт ли он." },
             { en: "Can you check if the shop is open?", az: "Mağazanın açıq olub-olmadığını yoxlaya bilərsən?", ru: "Можешь проверить, открыт ли магазин?" },
-            { en: "I'll go whether you like it or not.", az: "İstə xoşuna gəlsin, istə yox, gedəcəyəm.", ru: "Я пойду, нравится тебе это или нет." },
+            { en: "I'll go whether you like it or not.", az: "İstər xoşuna gəlsin, istər gəlməsin, gedəcəyəm.", ru: "Я пойду, нравится тебе это или нет." },
             { en: "Although it was cold, we swam.", az: "Soyuq olmasına baxmayaraq, üzdük.", ru: "Хотя было холодно, мы плавали." },
             { en: "Even though I was tired, I finished.", az: "Yorğun olsam da, bitirdim.", ru: "Даже хотя я устал, я закончил." },
             { en: "It depends on whether it rains.", az: "Yağış yağıb-yağmamasından asılıdır.", ru: "Зависит от того, будет ли дождь." },
@@ -56,15 +56,15 @@ export const TEACH_24: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "Although it was late, but we continued.", right: "Although it was late, we continued.", why: { az: "Although ilə but birlikdə yox.", ru: "Although и but не вместе." } }, { wrong: "Even I was tired, I finished.", right: "Even though I was tired, I finished.", why: { az: "Even though — iki söz.", ru: "Even though — два слова." } }, { wrong: "Although the rain, we went out.", right: "Despite the rain, we went out.", why: { az: "Although + cümlə; despite + isim.", ru: "Although + предложение; despite + сущ." } }] },
+        { kind: "mistakes", items: [{ wrong: "Although it was late, but we continued.", right: "Although it was late, we continued.", why: { az: "Although və but birlikdə işlənmir.", ru: "Although и but не вместе." } }, { wrong: "Even I was tired, I finished.", right: "Even though I was tired, I finished.", why: { az: "Even though iki sözdür.", ru: "Even though — два слова." } }, { wrong: "Although the rain, we went out.", right: "Despite the rain, we went out.", why: { az: "Although + cümlə; despite + isim.", ru: "Although + предложение; despite + сущ." } }] },
       ],
     },
   ],
   recap: [
-    { az: "…-ıb-ımadığını → whether / if + cümlə.", ru: "Ли → whether / if + предложение." },
-    { az: "Baxmayaraq ki → although; hətta … olsa da → even though.", ru: "Хотя → although; даже хотя → even though." },
-    { az: "Although + cümlə, despite + isim; but əlavə edilmir.", ru: "Although + предложение, despite + сущ.; but не добавляется." },
+    { az: "«…-ıb-ımadığını» → whether / if + cümlə.", ru: "Ли → whether / if + предложение." },
+    { az: "«Baxmayaraq ki» → although; «hətta … olsa da» → even though.", ru: "Хотя → although; даже хотя → even though." },
+    { az: "Although + cümlə, despite + isim; but əlavə olunmur.", ru: "Although + предложение, despite + сущ.; but не добавляется." },
   ],
 };

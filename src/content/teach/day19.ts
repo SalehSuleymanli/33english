@@ -2,13 +2,13 @@ import type { Teach } from "./types";
 
 export const TEACH_19: Teach = {
   day: 19,
-  summary: { az: "Xəyal və arzu: \"Əgər sənə müəllim olduğumu desəydim, nə edərdin?\" = What if I told you I was a teacher? \"Arzum səni başa düşməkdir\" = My dream is to understand you.", ru: "Мечты и фантазии: «А что если бы я сказал, что я учитель?» = What if I told you I was a teacher? «Моя мечта — понимать тебя» = My dream is to understand you." },
+  summary: { az: "Xəyal və arzu: «Sənə müəllim olduğumu desəydim, nə edərdin?» = What if I told you I was a teacher? «Arzum səni başa düşməkdir» = My dream is to understand you.", ru: "Мечты и фантазии: «А что если бы я сказал, что я учитель?» = What if I told you I was a teacher? «Моя мечта — понимать тебя» = My dream is to understand you." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "What if + keçmiş zaman = \"bəs … olsaydı / desəydim?\" (xəyal). My dream is to + feil = \"arzum …-maqdır\". Bacarıq üçün: My dream is to be able to + feil.", ru: "What if + прошедшее = «а что если бы …?» (фантазия). My dream is to + глагол = «моя мечта — …». Про умение: My dream is to be able to + глагол." } },
+        { kind: "p", text: { az: "What if + keçmiş zaman = «bəs … olsaydı / desəydim?» (xəyali). My dream is to + fel = «arzum …-maqdır». Bacarıq üçün: My dream is to be able to + fel.", ru: "What if + прошедшее = «а что если бы …?» (фантазия). My dream is to + глагол = «моя мечта — …». Про умение: My dream is to be able to + глагол." } },
       ],
     },
     {
@@ -21,9 +21,9 @@ export const TEACH_19: Teach = {
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "What if I told you I was a teacher? What would you do?", az: "Sənə müəllim olduğumu desəydim, nə edərdin?", ru: "Что бы ты сделал, если бы я сказал, что я учитель?" },
             { en: "What if it rains?", az: "Bəs yağış yağsa?", ru: "А вдруг пойдёт дождь?" },
@@ -55,15 +55,15 @@ export const TEACH_19: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "My dream is understand you.", right: "My dream is to understand you.", why: { az: "Dream is + to.", ru: "Dream is + to." } }, { wrong: "My dream is to can speak English.", right: "My dream is to be able to speak English.", why: { az: "To can yoxdur → to be able to.", ru: "To can не бывает → to be able to." } }, { wrong: "What if I tell you I am teacher?", right: "What if I told you I was a teacher?", why: { az: "Xəyal → keçmiş zaman; peşədən əvvəl a.", ru: "Фантазия → прошедшее; перед профессией a." } }] },
+        { kind: "mistakes", items: [{ wrong: "My dream is understand you.", right: "My dream is to understand you.", why: { az: "Dream is + to.", ru: "Dream is + to." } }, { wrong: "My dream is to can speak English.", right: "My dream is to be able to speak English.", why: { az: "Can-ın to forması yoxdur, ona görə to be able to.", ru: "To can не бывает → to be able to." } }, { wrong: "What if I tell you I am teacher?", right: "What if I told you I was a teacher?", why: { az: "Xəyali vəziyyət üçün keçmiş zaman; peşədən əvvəl a.", ru: "Фантазия → прошедшее; перед профессией a." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Bəs … desəydim? → What if I told you…?", ru: "А что если бы я сказал? → What if I told you…?" },
-    { az: "Arzum … → My dream is to + feil.", ru: "Моя мечта … → My dream is to + глагол." },
+    { az: "«Bəs … desəydim?» → What if I told you…?", ru: "А что если бы я сказал? → What if I told you…?" },
+    { az: "«Arzum …» → My dream is to + fel.", ru: "Моя мечта … → My dream is to + глагол." },
     { az: "Bacarıq arzusu → to be able to.", ru: "Мечта уметь → to be able to." },
   ],
 };

@@ -8,7 +8,7 @@ export const TEACH_22: Teach = {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"Bir-birini sevirlər\" → They love each other. \"Ya zəng et, ya da yaz\" → Either call or text. \"Nə Tofiq gəldi, nə də Əhməd\" → Neither Tofig nor Ahmad came (inkar artıq neither-dadır, feil müsbətdir).", ru: "«Они любят друг друга» → They love each other. «Или позвони, или напиши» → Either call or text. «Не пришли ни Тофиг, ни Ахмед» → Neither Tofig nor Ahmad came (отрицание уже в neither, глагол утвердительный)." } },
+        { kind: "p", text: { az: "«Bir-birini sevirlər» → They love each other. «Ya zəng et, ya da yaz» → Either call or text. «Nə Tofiq gəldi, nə də Əhməd» → Neither Tofig nor Ahmad came (inkar artıq neither sözündədir, ona görə fel təsdiq formasındadır).", ru: "«Они любят друг друга» → They love each other. «Или позвони, или напиши» → Either call or text. «Не пришли ни Тофиг, ни Ахмед» → Neither Tofig nor Ahmad came (отрицание уже в neither, глагол утвердительный)." } },
       ],
     },
     {
@@ -16,14 +16,14 @@ export const TEACH_22: Teach = {
       title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
         { kind: "formula", label: { az: "EITHER A OR B", ru: "EITHER A OR B" }, parts: [{ text: "You can", role: "subject", note: { az: "edə bilərsən", ru: "ты можешь" } }, { text: "either call me", role: "verb", note: { az: "ya zəng et", ru: "или позвонить" } }, { text: "or text me", role: "other", note: { az: "ya da yaz", ru: "или написать" } }], example: "You can either call me or text me." },
-        { kind: "formula", label: { az: "NEITHER A NOR B + MÜSBƏT FEİL", ru: "NEITHER A NOR B + УТВЕРДИТ. ГЛАГОЛ" }, parts: [{ text: "Neither Tofig", role: "subject", note: { az: "nə Tofiq", ru: "ни Тофиг" } }, { text: "nor Ahmad", role: "subject", note: { az: "nə də Əhməd", ru: "ни Ахмед" } }, { text: "came", role: "verb", note: { az: "gəldi (inkar artıq var)", ru: "пришёл (отрицание уже есть)" } }], example: "Neither Tofig nor Ahmad came." },
+        { kind: "formula", label: { az: "NEITHER A NOR B + TƏSDİQ FORMASINDA FEL", ru: "NEITHER A NOR B + УТВЕРДИТ. ГЛАГОЛ" }, parts: [{ text: "Neither Tofig", role: "subject", note: { az: "nə Tofiq", ru: "ни Тофиг" } }, { text: "nor Ahmad", role: "subject", note: { az: "nə də Əhməd", ru: "ни Ахмед" } }, { text: "came", role: "verb", note: { az: "gəldi (inkar artıq var)", ru: "пришёл (отрицание уже есть)" } }], example: "Neither Tofig nor Ahmad came." },
       ],
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
             { en: "They love each other.", az: "Onlar bir-birini sevir.", ru: "Они любят друг друга." },
             { en: "We help one another.", az: "Bir-birimizə kömək edirik.", ru: "Мы помогаем друг другу." },
@@ -55,15 +55,15 @@ export const TEACH_22: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "Neither Tofig or Ahmad came.", right: "Neither Tofig nor Ahmad came.", why: { az: "Neither … nor; either … or.", ru: "Neither … nor; either … or." } }, { wrong: "Neither Tofig nor Ahmad didn't come.", right: "Neither Tofig nor Ahmad came.", why: { az: "İnkar artıq var — feil müsbət.", ru: "Отрицание уже есть — глагол утвердительный." } }, { wrong: "I don't like it. — Me too.", right: "I don't like it. — Me neither.", why: { az: "İnkara razılıq: Me neither.", ru: "Согласие с отрицанием: Me neither." } }] },
+        { kind: "mistakes", items: [{ wrong: "Neither Tofig or Ahmad came.", right: "Neither Tofig nor Ahmad came.", why: { az: "Neither … nor; either … or.", ru: "Neither … nor; either … or." } }, { wrong: "Neither Tofig nor Ahmad didn't come.", right: "Neither Tofig nor Ahmad came.", why: { az: "İnkar artıq var, ona görə fel təsdiq formasında olur.", ru: "Отрицание уже есть — глагол утвердительный." } }, { wrong: "I don't like it. — Me too.", right: "I don't like it. — Me neither.", why: { az: "İnkar cümləyə razılıq: Me neither.", ru: "Согласие с отрицанием: Me neither." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Bir-biri → each other / one another.", ru: "Друг друга → each other / one another." },
-    { az: "Ya … ya da → either … or.", ru: "Или … или → either … or." },
-    { az: "Nə … nə də → neither … nor + müsbət feil.", ru: "Ни … ни → neither … nor + утвердительный глагол." },
+    { az: "«Bir-biri» → each other / one another.", ru: "Друг друга → each other / one another." },
+    { az: "«Ya … ya da» → either … or.", ru: "Или … или → either … or." },
+    { az: "«Nə … nə də» → neither … nor + təsdiq formasında fel.", ru: "Ни … ни → neither … nor + утвердительный глагол." },
   ],
 };

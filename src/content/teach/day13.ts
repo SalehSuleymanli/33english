@@ -2,30 +2,30 @@ import type { Teach } from "./types";
 
 export const TEACH_13: Teach = {
   day: 13,
-  summary: { az: "Perfect continuous-u da tərcümə ilə öyrənirik: \"etməkdəyəm\" (bir vaxtdan bəri) = have been doing. Üstəlik danışıq dilindən gonna və wanna.", ru: "Perfect continuous тоже учим через перевод: «делаю (уже какое-то время)» = have been doing. Плюс разговорные gonna и wanna." },
+  summary: { az: "Perfect continuous-u da tərcümə ilə öyrənirik: «(bir vaxtdan bəri) edirəm» = have been doing. Bundan əlavə, danışıq dilindən gonna və wanna.", ru: "Perfect continuous тоже учим через перевод: «делаю (уже какое-то время)» = have been doing. Плюс разговорные gonna и wanna." },
   sections: [
     {
       id: "goal",
       title: { az: "1. Məqsəd", ru: "1. Цель" },
       blocks: [
-        { kind: "p", text: { az: "\"Uşaqlıqdan bəri etməkdəyəm\", \"iki saatdır gözləyirəm\" → have / has been + feil-ing. Bu cümlələrdə adətən since (…-dan bəri) və ya for (… müddətdir) olur.", ru: "«Делаю это с детства», «жду уже два часа» → have / has been + глагол-ing. В таких предложениях обычно есть since (с) или for (в течение)." } },
-        { kind: "tip", text: { az: "Gonna = going to (edəcəyəm, plan), wanna = want to (istəyirəm). Bunlar danışıqdadır; yazıda və imtahanda tam formasını yazırıq.", ru: "Gonna = going to (собираюсь), wanna = want to (хочу). Это разговорные формы; в письме и на экзамене пишем полностью." } },
+        { kind: "p", text: { az: "«Uşaqlıqdan bəri bunu edirəm», «iki saatdır gözləyirəm» kimi cümlələr ingiliscə have / has been + fel-ing ilə qurulur. Bu cümlələrdə adətən since (…-dan bəri) və ya for (… müddətdir) olur.", ru: "«Делаю это с детства», «жду уже два часа» → have / has been + глагол-ing. В таких предложениях обычно есть since (с) или for (в течение)." } },
+        { kind: "tip", text: { az: "Gonna = going to (edəcəyəm, plan), wanna = want to (istəyirəm). Bunlar danışıqda işlənir, yazıda və imtahanda tam forma yazılır.", ru: "Gonna = going to (собираюсь), wanna = want to (хочу). Это разговорные формы; в письме и на экзамене пишем полностью." } },
       ],
     },
     {
       id: "formula",
       title: { az: "2. Formula", ru: "2. Формула" },
       blocks: [
-        { kind: "formula", label: { az: "S + HAVE / HAS BEEN + VERB-ING", ru: "S + HAVE / HAS BEEN + VERB-ING" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "have been", role: "aux", note: { az: "…-dır, …-dan bəri", ru: "уже (какое-то время)" } }, { text: "doing this", role: "verb", note: { az: "edirəm (davam edir)", ru: "делаю (продолжается)" } }, { text: "since my childhood", role: "time", note: { az: "uşaqlıqdan bəri", ru: "с детства" } }], example: "I have been doing this since my childhood." },
+        { kind: "formula", label: { az: "S + HAVE / HAS BEEN + VERB-ING", ru: "S + HAVE / HAS BEEN + VERB-ING" }, parts: [{ text: "I", role: "subject", note: { az: "kim", ru: "кто" } }, { text: "have been", role: "aux", note: { az: "…-dır, …-dan bəri", ru: "уже (какое-то время)" } }, { text: "doing this", role: "verb", note: { az: "edirəm (hələ davam edir)", ru: "делаю (продолжается)" } }, { text: "since my childhood", role: "time", note: { az: "uşaqlıqdan bəri", ru: "с детства" } }], example: "I have been doing this since my childhood." },
       ],
     },
     {
       id: "translate",
-      title: { az: "3. Tərcümə ilə", ru: "3. Через перевод" },
+      title: { az: "3. Tərcümə ilə öyrənək", ru: "3. Через перевод" },
       blocks: [
-        { kind: "p", text: { az: "Tərcümə ilə:", ru: "Через перевод:" } },
+        { kind: "p", text: { az: "Tərcümələr:", ru: "Через перевод:" } },
         { kind: "examples", items: [
-            { en: "I have been doing this since my childhood.", az: "Uşaqlıqdan bəri bunu etməkdəyəm.", ru: "Я делаю это с детства." },
+            { en: "I have been doing this since my childhood.", az: "Uşaqlıqdan bəri bunu edirəm.", ru: "Я делаю это с детства." },
             { en: "I have been waiting for two hours.", az: "İki saatdır gözləyirəm.", ru: "Я жду уже два часа." },
             { en: "How long have you been learning English?", az: "Nə vaxtdan ingiliscə öyrənirsən?", ru: "Сколько ты уже учишь английский?" },
             { en: "She has been working here since 2020.", az: "O, 2020-dən bəri burada işləyir.", ru: "Она работает здесь с 2020 года." },
@@ -56,14 +56,14 @@ export const TEACH_13: Teach = {
     },
     {
       id: "mistakes",
-      title: { az: "6. Tipik səhvlər", ru: "6. Типичные ошибки" },
+      title: { az: "6. Tez-tez edilən səhvlər", ru: "6. Типичные ошибки" },
       blocks: [
-        { kind: "mistakes", items: [{ wrong: "I am waiting for two hours.", right: "I have been waiting for two hours.", why: { az: "\"… saatdır\" → have been + -ing.", ru: "«уже … часов» → have been + -ing." } }, { wrong: "I have been knowing him for years.", right: "I have known him for years.", why: { az: "Know, like -ing ilə işlənmir.", ru: "Know, like не используются с -ing." } }, { wrong: "I'm gonna to call.", right: "I'm gonna call.", why: { az: "Gonna-dan sonra to yoxdur.", ru: "После gonna нет to." } }] },
+        { kind: "mistakes", items: [{ wrong: "I am waiting for two hours.", right: "I have been waiting for two hours.", why: { az: "«… saatdır» → have been + -ing.", ru: "«уже … часов» → have been + -ing." } }, { wrong: "I have been knowing him for years.", right: "I have known him for years.", why: { az: "Know və like -ing ilə işlənmir.", ru: "Know, like не используются с -ing." } }, { wrong: "I'm gonna to call.", right: "I'm gonna call.", why: { az: "Gonna-dan sonra to işlənmir.", ru: "После gonna нет to." } }] },
       ],
     },
   ],
   recap: [
-    { az: "Etməkdəyəm (…-dan bəri) → have been doing.", ru: "Делаю (уже какое-то время) → have been doing." },
+    { az: "«(…-dan bəri) edirəm» → have been doing.", ru: "Делаю (уже какое-то время) → have been doing." },
     { az: "Since = …-dan bəri, for = … müddətdir.", ru: "Since = с (момента), for = в течение." },
     { az: "Gonna = going to, wanna = want to (danışıqda).", ru: "Gonna = going to, wanna = want to (в разговоре)." },
   ],

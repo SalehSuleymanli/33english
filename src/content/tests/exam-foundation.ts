@@ -6,7 +6,7 @@ export const EXAM_FOUNDATION: Test = {
   title: { en: "Foundation grammar exam", az: "Təməl qrammatika imtahanı", ru: "Экзамен по базовой грамматике" },
   description: {
     en: "Days 1–5: there is, to be, simple and continuous tenses, modals and have — in the present, past and future. New sentences, not copied from the lessons.",
-    az: "1–5-ci günlər: there is, to be, sadə və davamedici zamanlar, modal feillər və have — indiki, keçmiş və gələcək zamanda. Dərslərdən köçürülməmiş yeni cümlələr.",
+    az: "1–5-ci günlər: there is, to be, sadə və davamedici zamanlar, modal fellər və have — indiki, keçmiş və gələcək zamanda. Dərslərdən köçürülməmiş yeni cümlələr.",
     ru: "Дни 1–5: there is, to be, простые и длительные времена, модальные глаголы и have — в настоящем, прошедшем и будущем. Новые предложения, не из уроков.",
   },
   minutes: 20,
@@ -23,7 +23,7 @@ export const EXAM_FOUNDATION: Test = {
         { id: "f04", type: "choice", skill: "states", prompt: "\"Are you from Ganja?\" \"No, I ___.\"", options: ["am not", "isn't", "don't", "amn't"], answer: 0, why: { az: "Qısa inkar cavabı: No, I am not (No, I'm not). \"I\" ilə isn't və amn't olmur.", ru: "Краткий отрицательный ответ: No, I am not (No, I'm not). С «I» не бывает isn't и amn't." } },
         { id: "f05", type: "choice", skill: "actions", prompt: "How often ___ your brother visit you?", options: ["do", "does", "is", "has"], answer: 1, why: { az: "Your brother = he → does.", ru: "Your brother = he → does." } },
         { id: "f06", type: "choice", skill: "actions", prompt: "When I got home, my kids ___ cartoons.", options: ["watched", "were watching", "are watching", "watch"], answer: 1, why: { az: "Evə gələndə proses gedirdi → Past Continuous.", ru: "Когда я пришёл, процесс уже шёл → Past Continuous." } },
-        { id: "f07", type: "choice", skill: "actions", prompt: "This coffee ___ terrible. I'm not drinking it.", options: ["is tasting", "tastes", "taste", "tasting"], answer: 1, why: { az: "Taste (dad vermək) vəziyyət feilidir → Present Simple.", ru: "Taste (иметь вкус) — глагол состояния → Present Simple." } },
+        { id: "f07", type: "choice", skill: "actions", prompt: "This coffee ___ terrible. I'm not drinking it.", options: ["is tasting", "tastes", "taste", "tasting"], answer: 1, why: { az: "Taste (dad vermək) vəziyyət felidir → Present Simple.", ru: "Taste (иметь вкус) — глагол состояния → Present Simple." } },
         { id: "f08", type: "choice", skill: "modals", prompt: "You ___ bring food. Lunch is included in the price.", options: ["mustn't", "don't have to", "can't", "shouldn't to"], answer: 1, why: { az: "Lazım deyil (məcburiyyət yoxdur) → don't have to. Mustn't qadağadır.", ru: "Не нужно (нет обязанности) → don't have to. Mustn't — запрет." } },
         { id: "f09", type: "choice", skill: "modals", prompt: "After the operation, she ___ walk for two months.", options: ["couldn't", "can't", "wasn't able", "mustn't"], answer: 0, why: { az: "Keçmişdə bacarmamaq → couldn't (wasn't able TO walk olardı).", ru: "Невозможность в прошлом → couldn't (было бы wasn't able TO walk)." } },
         { id: "f10", type: "choice", skill: "possession", prompt: "We ___ enough chairs for everyone. Can you bring two more?", options: ["haven't", "don't have", "hasn't", "aren't having"], answer: 1, why: { az: "Sahiblik inkarı → don't have.", ru: "Отрицание обладания → don't have." } },

@@ -64,7 +64,7 @@ export const IELTS_HOBBIES: IeltsSpeakingTopic = {
       { en: "it has become a really important part of my life", note: { az: "Present Perfect + over the last four years.", ru: "Present Perfect + over the last four years." } },
       { en: "I'd been working from home … and I'd put on quite a lot of weight", note: { az: "Past Perfect Continuous və Past Perfect: hekayədə fon.", ru: "Past Perfect Continuous и Past Perfect: фон в рассказе." } },
       { en: "my sister suggested that we go for a run", note: { az: "Suggest + that + V1 (təklif).", ru: "Suggest + that + V1 (предложение)." } },
-      { en: "she persuaded me to try again", note: { az: "Feil + şəxs + to + V1 (14-cü gün).", ru: "Глагол + человек + to + V1 (14-й день)." } },
+      { en: "she persuaded me to try again", note: { az: "Fel + şəxs + to + V1 (14-cü gün).", ru: "Глагол + человек + to + V1 (14-й день)." } },
       { en: "the only time of the day when my mind is completely clear", note: { az: "Nisbi cümlə when ilə (zaman).", ru: "Придаточное с when (время)." } },
     ],
   },
