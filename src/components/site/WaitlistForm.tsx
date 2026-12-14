@@ -6,22 +6,24 @@ import { useLang } from "@/lib/i18n/useLang";
 
 const TX = {
   done: {
-    en: "You're on the list. We'll email you when Premium opens on 16 December.",
-    az: "Siyahıdasınız. Premium 16 dekabrda açılanda sizə email göndərəcəyik.",
-    ru: "Вы в списке. Мы напишем, когда Premium откроется 16 декабря.",
+    en: "Done! We'll email you a payment link as soon as payments open.",
+    az: "Hazırdır! Ödəniş açılan kimi sizə alış linkini email ilə göndərəcəyik.",
+    ru: "Готово! Как только откроется оплата, мы пришлём ссылку на почту.",
   },
   label: {
-    en: "Premium opens on 16 December. Get an email when it does:",
-    az: "Premium 16 dekabrda açılır. Açılanda email alın:",
-    ru: "Premium откроется 16 декабря. Получите письмо, когда это случится:",
+    en: "Online payment opens in the next few days. Leave your email and we'll send you the payment link first:",
+    az: "Onlayn ödəniş bir neçə gün ərzində açılır. Emailinizi yazın, alış linkini ilk sizə göndərək:",
+    ru: "Онлайн-оплата откроется в ближайшие дни. Оставьте email — пришлём ссылку на оплату первым:",
   },
-  join: { en: "Join the list", az: "Siyahıya yazıl", ru: "Записаться" },
+  join: { en: "Send me the link", az: "Linki göndərin", ru: "Прислать ссылку" },
+  buy: { en: "Buy", az: "Al", ru: "Купить" },
   saving: { en: "Saving…", az: "Saxlanılır…", ru: "Сохраняем…" },
 } as const;
 
 /** Collects the email of someone who wants to buy before payments are live. */
-export function WaitlistForm({ plan, defaultEmail = "" }: { plan: "monthly" | "annual"; defaultEmail?: string }) {
+export function WaitlistForm({ plan, defaultEmail = "", buyLabel }: { plan: "monthly" | "annual"; defaultEmail?: string; buyLabel?: string }) {
   const lang = useLang();
+  const [open, setOpen] = useState(!buyLabel);
   const [email, setEmail] = useState(defaultEmail);
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [error, setError] = useState("");
@@ -40,6 +42,12 @@ export function WaitlistForm({ plan, defaultEmail = "" }: { plan: "monthly" | "a
       setState("error");
     }
   };
+  if (!open)
+    return (
+      <button type="button" className={`${button("primary")} w-full`} onClick={() => setOpen(true)}>
+        {buyLabel}
+      </button>
+    );
   if (state === "done")
     return (
       <p role="status" className="rounded-2xl bg-good/10 p-4 font-semibold text-good">
@@ -49,9 +57,10 @@ export function WaitlistForm({ plan, defaultEmail = "" }: { plan: "monthly" | "a
   return (
     <form onSubmit={submit} className="flex flex-col gap-2">
       <label htmlFor={`wl-${plan}`} className="text-sm font-semibold">
+        {/* payments aren't switched on yet: collect the email instead of faking a checkout */}
         {TX.label[lang]}
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2">
         <input
           id={`wl-${plan}`}
           type="email"
@@ -60,7 +69,7 @@ export function WaitlistForm({ plan, defaultEmail = "" }: { plan: "monthly" | "a
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="h-12 flex-1 rounded-full border border-line-strong bg-surface px-4 focus:border-accent focus:outline-none"
+          className="h-12 w-full min-w-0 rounded-full border border-line-strong bg-surface px-4 focus:border-accent focus:outline-none"
         />
         <button type="submit" disabled={state === "busy"} className={button("primary")}>
           {state === "busy" ? TX.saving[lang] : TX.join[lang]}

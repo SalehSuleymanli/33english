@@ -202,7 +202,9 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                   <dt className="text-sm font-bold text-muted">
                     <Tr>{"Builds on"}</Tr>
                   </dt>
-                  <dd className="text-ink-2"><Tr>{lesson.builds_on}</Tr></dd>
+                  <dd className="text-ink-2">
+                    <Tr>{lesson.builds_on}</Tr>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-sm font-bold text-muted">
@@ -217,7 +219,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
                     <Tr>{"Time"}</Tr>
                   </dt>
                   <dd className="text-ink-2">
-                    <Tr>{"About"}</Tr> {lesson.minutes} <Tr>{"minutes"}</Tr>
+                    <MinutesLabel n={lesson.minutes} />
                   </dd>
                 </div>
               </dl>
@@ -584,4 +586,8 @@ function Stat({ label, value }: { label: string; value: string }) {
       <dd className="mt-1 text-2xl font-bold tabular-nums">{value}</dd>
     </div>
   );
+}
+
+function MinutesLabel({ n }: { n: number }) {
+  return <Tr>{`About ${n} minutes`}</Tr>;
 }

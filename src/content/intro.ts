@@ -258,22 +258,22 @@ export const INTRO: IntroSection[] = [
   {
     id: "expectations",
     title: {
-      az: "6. 33 gündən sonra nə gözləməli: dürüst cavab",
-      ru: "6. Чего ожидать через 33 дня: честный ответ",
-      en: "6. What to expect after 33 days: an honest answer",
+      az: "6. 33 gündən sonra nəyə nail olacaqsınız",
+      ru: "6. Чего вы добьётесь за 33 дня",
+      en: "6. What you will achieve in 33 days",
     },
     blocks: [
       {
         kind: "p",
         text: {
           az: [
-            "33 gün ərzində heç kim ana dili səviyyəsində danışmağa başlamır, və biz sizə belə vəd vermirik. Amma dərsləri tam və diqqətlə keçsəniz, real və ölçülə bilən nəticə əldə edəcəksiniz:",
+            "33English-in məqsədi sizi qısa müddətdə ingiliscə danışdırmaqdır. Dərsləri tam və diqqətlə keçsəniz, 33 gündən sonra bunları bacaracaqsınız:",
           ],
           ru: [
-            "За 33 дня никто не начинает говорить как носитель языка, и мы этого не обещаем. Но если вы пройдёте уроки полностью и внимательно, вы получите реальный, измеримый результат:",
+            "Цель 33English — чтобы вы заговорили по-английски в короткий срок. Если вы пройдёте уроки полностью и внимательно, через 33 дня вы сможете:",
           ],
           en: [
-            "Nobody speaks like a native after 33 days, and we don't promise that. But if you complete the lessons fully and carefully, you'll get a real, measurable result:",
+            "33English is built to get you speaking English in a short time. Complete the lessons fully and carefully, and after 33 days you will be able to:",
           ],
         },
       },
