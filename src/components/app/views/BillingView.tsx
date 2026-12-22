@@ -26,6 +26,8 @@ type Viewer = {
   cancelAtPeriodEnd?: boolean;
   devUnlock: boolean;
   launch?: boolean;
+  /** Test account: every plan costs this much (decided on the server). */
+  testPrice?: number;
 };
 
 export function BillingView({ viewer }: { viewer: Viewer }) {
@@ -38,7 +40,8 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
   const { snapshot, refresh } = useRewards();
   const lang = useLang();
   const balance = snapshot?.orion?.balance ?? 0;
-  const q = quote(plan, balance, useOrion);
+  const tp = viewer.testPrice;
+  const q = tp ? { price: tp, orion: 0, amount: tp } : quote(plan, balance, useOrion);
   const paidOrder = params.get("paid");
   const [confirmed, setConfirmed] = useState(false);
 
@@ -62,14 +65,14 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
     return () => clearInterval(t);
   }, [paidOrder, confirmed, refresh]);
 
-  const pay = async (test = false) => {
+  const pay = async () => {
     setBusy(true);
     setMsg(null);
     try {
       const r = await fetch("/api/pay/create", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ plan, useOrion, lang, test }),
+        body: JSON.stringify({ plan, useOrion, lang }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.url) throw new Error(j.error ?? "Couldn't open the payment page.");
@@ -189,14 +192,14 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
                 className={`rounded-2xl border-2 p-4 text-left ${plan === p ? "border-ink" : "border-line-strong"}`}
               >
                 <span className="block font-bold">{p === "annual" ? <Tr>{"Lifetime"}</Tr> : <Tr>{"Monthly"}</Tr>}</span>
-                <span className="block text-2xl font-bold">{fmt(p === "annual" ? PRICES.annual : PRICES.monthly)}</span>
+                <span className="block text-2xl font-bold">{fmt(tp ?? (p === "annual" ? PRICES.annual : PRICES.monthly))}</span>
                 <span className="text-sm text-muted">{p === "annual" ? <Tr>{"one payment, forever"}</Tr> : <Tr>{"30 days of access"}</Tr>}</span>
               </button>
             ))}
           </div>
           {configured ? (
             <>
-              {balance > 0 && (
+              {balance > 0 && !tp && (
                 <label className="mt-5 flex items-center gap-3 rounded-2xl bg-surface-2 p-4">
                   <input type="checkbox" checked={useOrion} onChange={(e) => setUseOrion(e.target.checked)} className="size-5 accent-[var(--accent)]" />
                   <span>
@@ -214,11 +217,6 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
               <button type="button" onClick={() => void pay()} disabled={busy} className={`${button("primary", "lg")} mt-4 w-full sm:w-auto`}>
                 {busy ? <Tr>{"Opening secure payment…"}</Tr> : <Tr>{"Pay securely"}</Tr>}
               </button>
-              {params.get("test") === "1" && (
-                <button type="button" onClick={() => void pay(true)} disabled={busy} className={`${button("secondary")} mt-3 block`}>
-                  Test (admin): 1 AZN
-                </button>
-              )}
             </>
           ) : (
             <div className="mt-6">
