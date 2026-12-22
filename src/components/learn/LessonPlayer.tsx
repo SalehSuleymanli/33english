@@ -1,6 +1,7 @@
 "use client";
 
 import { Tr } from "@/components/i18n/Tr";
+import { useLang } from "@/lib/i18n/useLang";
 import { LessonTextProvider } from "@/components/i18n/LessonText";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -63,6 +64,10 @@ function LessonPlayerInner({ lesson }: { lesson: Lesson }) {
   const { state, dispatch, hydrated } = useLearner();
   const lang = state.profile.nativeLanguage;
   const rate = state.profile.speechRate;
+  // In Azerbaijani / Russian the full native explanation ("teach") already covers the rule, the forms and the
+  // common mistakes, so those English-first steps are skipped and each topic is explained once.
+  const uiLang = useLang();
+  const native = uiLang !== "en" && !!lesson.teach;
 
   const steps = useMemo<Step[]>(() => {
     const show = (e: Exercise) => e.type !== "translate" || e.from === lang;
@@ -70,11 +75,10 @@ function LessonPlayerInner({ lesson }: { lesson: Lesson }) {
     const review = lesson.review.filter(show);
     return [
       { kind: "intro" },
-      ...(lesson.teach ? [{ kind: "teach" } as Step] : []),
-      { kind: "learn" },
+      ...(native ? [{ kind: "teach" } as Step] : [{ kind: "learn" } as Step]),
       { kind: "examples" },
-      ...(lesson.forms.length ? [{ kind: "forms" } as Step] : []),
-      { kind: "mistakes" },
+      ...(!native && lesson.forms.length ? [{ kind: "forms" } as Step] : []),
+      ...(!native ? [{ kind: "mistakes" } as Step] : []),
       { kind: "build" },
       ...practice.map((ex, i) => ({ kind: "practice", ex, n: i + 1, of: practice.length }) as Step),
       // long lessons get a save point halfway, so they can be split over two sittings
@@ -84,7 +88,7 @@ function LessonPlayerInner({ lesson }: { lesson: Lesson }) {
       ...review.map((ex, i) => ({ kind: "review", ex, n: i + 1, of: review.length }) as Step),
       { kind: "done" },
     ];
-  }, [lesson, lang]);
+  }, [lesson, lang, native]);
 
   const [i, setI] = useState(0);
   const [resumeOffer, setResumeOffer] = useState<number | null>(null);

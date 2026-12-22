@@ -7,13 +7,15 @@ import "server-only";
 import type { Exercise, Lesson } from "../types";
 import { LESSON_LIST } from "./registry";
 import { TEACH } from "../teach";
-import { LESSON_AZ } from "../l10n/lessons";
+import { LESSON_AZ, LESSON_RU } from "../l10n/lessons";
 
 /** Translations for the English strings of one exercise, so it can be shown outside its lesson. */
-function exerciseTx(e: Exercise, az: Record<string, string>): Exercise["tx"] {
+function exerciseTx(e: Exercise, az: Record<string, string>, ru: Record<string, string>): Exercise["tx"] {
   const own: Record<string, string> = {};
+  const ownRu: Record<string, string> = {};
   const add = (s?: string) => {
     if (s && az[s]) own[s] = az[s];
+    if (s && ru[s]) ownRu[s] = ru[s];
   };
   const x = e as Exercise & Record<string, unknown>;
   add(e.prompt);
@@ -28,20 +30,21 @@ function exerciseTx(e: Exercise, az: Record<string, string>): Exercise["tx"] {
     add(q.explanation);
     Object.values(q.optionFeedback ?? {}).forEach(add);
   });
-  return Object.keys(own).length ? { az: own } : undefined;
+  return Object.keys(own).length || Object.keys(ownRu).length ? { az: own, ru: ownRu } : undefined;
 }
 
 const BY_DAY = new Map<number, Lesson>(
   LESSON_LIST.map((l) => {
     const az = LESSON_AZ[l.day] ?? {};
-    const tx = Object.keys(az).length ? { az } : undefined;
+    const ru = LESSON_RU[l.day] ?? {};
+    const tx = Object.keys(az).length || Object.keys(ru).length ? { az, ru } : undefined;
     return [l.day, { ...l, ...(TEACH[l.day] ? { teach: TEACH[l.day] } : {}), ...(tx ? { tx } : {}) }];
   }),
 );
 const EXERCISES = new Map<string, { exercise: Exercise; day: number }>();
 for (const l of LESSON_LIST)
   for (const e of [...l.practice, ...l.review]) {
-    const tx = exerciseTx(e, LESSON_AZ[l.day] ?? {});
+    const tx = exerciseTx(e, LESSON_AZ[l.day] ?? {}, LESSON_RU[l.day] ?? {});
     EXERCISES.set(e.id, { exercise: tx ? { ...e, tx } : e, day: l.day });
   }
 

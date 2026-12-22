@@ -109,7 +109,7 @@ const TERMS: Record<Lang, Section[]> = {
     { h: "Hesabınız", p: "Giriş məlumatlarınızı qoruyun. Hesabınızda baş verən fəaliyyətə görə siz cavabdehsiniz." },
     {
       h: "Ödənişlər",
-      p: "Aylıq plan 30 günlük giriş verir və avtomatik yenilənmir. Ömürlük plan bir dəfə ödənilir. Ödənişlər Epoint vasitəsilə qəbul olunur. Geri qaytarma Azərbaycan Respublikasının qanunvericiliyinə uyğun həyata keçirilir.",
+      p: "Aylıq plan 30 günlük giriş verir və avtomatik yenilənmir. Ömürlük plan bir dəfə ödənilir. Ödənişlər Epoint vasitəsilə qəbul olunur. Geri qaytarma qaydaları «Geri qaytarma» səhifəsində yazılıb.",
     },
     {
       h: "İstifadə qaydaları",
@@ -127,7 +127,7 @@ const TERMS: Record<Lang, Section[]> = {
     { h: "Ваш аккаунт", p: "Берегите данные для входа. Вы отвечаете за действия в своём аккаунте." },
     {
       h: "Оплата",
-      p: "Месячный план даёт доступ на 30 дней и не продлевается автоматически. Пожизненный оплачивается один раз. Платежи принимаются через Epoint. Возврат средств — по законодательству Азербайджанской Республики.",
+      p: "Месячный план даёт доступ на 30 дней и не продлевается автоматически. Пожизненный оплачивается один раз. Платежи принимаются через Epoint. Правила возврата описаны на странице «Возврат».",
     },
     { h: "Правила использования", p: "Запрещено копировать и перепродавать материалы курса, мешать работе сервиса и пытаться получить доступ к чужим данным." },
     { h: "Материалы", p: `Материалы курса и метод 33English принадлежат ${N} и его основателю. Вы можете использовать их для собственного обучения.` },
@@ -139,7 +139,7 @@ const TERMS: Record<Lang, Section[]> = {
     { h: "Your account", p: "Keep your login details safe. You are responsible for activity on your account." },
     {
       h: "Payments",
-      p: "The monthly plan gives 30 days of access and does not renew automatically. Lifetime is paid once. Payments are processed by Epoint. Refunds follow the law of the Republic of Azerbaijan.",
+      p: "The monthly plan gives 30 days of access and does not renew automatically. Lifetime is paid once. Payments are processed by Epoint. Refunds are covered on the Refund policy page.",
     },
     { h: "Acceptable use", p: "Don't copy or resell the course content, interfere with the service, or try to access other people's data." },
     { h: "Content", p: `The course content and the 33English method belong to ${N} and its founder. You may use them for your own learning.` },
@@ -241,11 +241,11 @@ const REFUND: Record<Lang, Section[]> = {
     { h: "Nə alırsınız", p: "Premium rəqəmsal xidmətdir: ödənişdən dərhal sonra kursun bütün 33 günü hesabınızda açılır. Fiziki məhsul göndərilmir." },
     {
       h: "Geri qaytarma",
-      p: `Ödənişdən sonra 7 gün ərzində müraciət etsəniz və 8-ci gündən sonrakı dərslərdən heç birini bitirməmisinizsə, pulunuz tam qaytarılır. Müraciət üçün ${E} ünvanına hesabınızın emailini və ödəniş tarixini yazın.`,
+      p: "Rəqəmsal məzmun ödənişdən dərhal sonra açıldığı üçün alınmış planlar üzrə pul geri qaytarılmır. Almadan əvvəl ilk 7 günü pulsuz sınaya bilərsiniz.",
     },
     {
-      h: "Qaytarma müddəti",
-      p: "Təsdiqlənmiş qaytarma 5 iş günü ərzində ödəniş etdiyiniz karta göndərilir. Pulun kartınıza düşməsi bankınızdan asılı olaraq bir neçə gün çəkə bilər.",
+      h: "Texniki xətalar",
+      p: `Ödəniş iki dəfə tutulubsa və ya pul tutulub, amma Premium açılmayıbsa, ${E} ünvanına hesabınızın emailini və ödəniş tarixini yazın. Yoxlayıb ya Premium-u açacağıq, ya da artıq tutulan məbləği 5 iş günü ərzində kartınıza qaytaracağıq.`,
     },
     { h: "Avtomatik ödəniş yoxdur", p: "Aylıq plan 30 gün üçündür və avtomatik yenilənmir, kartınızdan özbaşına heç nə tutulmur." },
   ],
@@ -253,11 +253,11 @@ const REFUND: Record<Lang, Section[]> = {
     { h: "Что вы покупаете", p: "Premium — цифровая услуга: сразу после оплаты в аккаунте открываются все 33 дня курса. Физические товары не отправляются." },
     {
       h: "Возврат",
-      p: `Если вы обратитесь в течение 7 дней после оплаты и не прошли ни одного урока после 8-го дня, деньги возвращаются полностью. Напишите на ${E}, указав email аккаунта и дату оплаты.`,
+      p: "Цифровой контент открывается сразу после оплаты, поэтому деньги за купленные планы не возвращаются. До покупки первые 7 дней можно попробовать бесплатно.",
     },
     {
-      h: "Сроки",
-      p: "Одобренный возврат отправляется на карту, с которой была оплата, в течение 5 рабочих дней. Зачисление может занять несколько дней в зависимости от банка.",
+      h: "Технические ошибки",
+      p: `Если оплата списалась дважды или деньги списаны, а Premium не открылся, напишите на ${E} с email аккаунта и датой оплаты. Мы проверим и либо откроем Premium, либо вернём лишнюю сумму на карту в течение 5 рабочих дней.`,
     },
     { h: "Без автоплатежей", p: "Месячный план действует 30 дней и не продлевается автоматически, с карты ничего не списывается без вашего ведома." },
   ],
@@ -268,11 +268,11 @@ const REFUND: Record<Lang, Section[]> = {
     },
     {
       h: "Refunds",
-      p: `If you ask within 7 days of paying and haven't completed any lesson after Day 8, you get a full refund. Email ${E} with your account email and the payment date.`,
+      p: "Because the digital content unlocks immediately after payment, purchased plans are not refundable. You can try the first 7 days free before you buy.",
     },
     {
-      h: "Timing",
-      p: "Approved refunds are sent to the card you paid with within 5 business days. It may take a few more days to appear, depending on your bank.",
+      h: "Technical errors",
+      p: `If you were charged twice, or charged but Premium didn't unlock, email ${E} with your account email and the payment date. We'll check and either unlock Premium or refund the extra charge to your card within 5 business days.`,
     },
     { h: "No automatic charges", p: "The monthly plan lasts 30 days and doesn't renew; nothing is charged to your card without you." },
   ],
