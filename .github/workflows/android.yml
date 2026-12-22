@@ -15,12 +15,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - name: Build unsigned release bundle
         id: gradle
         working-directory: android
         run: |
           set -o pipefail
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace bundleRelease -PversionCode=${{ github.run_number }} 2>&1 | tee ../build.log
       - uses: actions/upload-artifact@v4
