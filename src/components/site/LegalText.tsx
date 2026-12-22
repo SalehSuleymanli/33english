@@ -148,14 +148,149 @@ const TERMS: Record<Lang, Section[]> = {
   ],
 };
 
+const PHONE = "+994 55 656 87 98";
+const OWNER = { az: "Fərdi sahibkar Saleh Süleymanlı", ru: "Индивидуальный предприниматель Салех Сулейманлы", en: "Sole proprietor Saleh Suleymanli" };
+const VOEN = "1004376982";
+
+const ABOUT: Record<Lang, Section[]> = {
+  az: [
+    {
+      h: "33English nədir",
+      p: "33English ingilis dilində cümlə qurmağı 33 gündə öyrədən onlayn platformadır. Metod altı əsas struktura əsaslanır: qaydaları əzbərləmək əvəzinə, istənilən cümləni bu strukturlarla qurmağı öyrənirsiniz.",
+    },
+    {
+      h: "Nə təklif edirik",
+      ul: [
+        "33 günlük interaktiv kurs: izahlar, tapşırıqlar, dinləmə və danışıq məşqləri.",
+        "Vaxtaşırı təkrar sistemi, söz kolleksiyası, oyunlar və irəliləyişin izlənməsi.",
+        "Müəllimlər üçün siniflər: ev tapşırıqları, davamiyyət və valideyn hesabatları.",
+        "Fərdi və qrup şəklində canlı dərslər.",
+      ],
+    },
+    { h: "Kim üçündür", p: "Sıfırdan orta səviyyəyə qədər ingilis dilini öyrənən böyüklər üçün. Dərslər Azərbaycan, rus və ingilis dillərində izah olunur." },
+    { h: "Haqqımızda", p: `33English ${OWNER.az} tərəfindən yaradılıb və idarə olunur (VÖEN ${VOEN}, Bakı, Azərbaycan).` },
+  ],
+  ru: [
+    {
+      h: "Что такое 33English",
+      p: "33English — онлайн-платформа, которая за 33 дня учит строить предложения на английском. Метод основан на шести базовых структурах: вместо заучивания правил вы учитесь строить любое предложение с их помощью.",
+    },
+    {
+      h: "Что мы предлагаем",
+      ul: [
+        "33-дневный интерактивный курс: объяснения, упражнения, аудирование и практика речи.",
+        "Интервальное повторение, коллекция слов, игры и отслеживание прогресса.",
+        "Классы для учителей: домашние задания, посещаемость и отчёты для родителей.",
+        "Индивидуальные и групповые живые уроки.",
+      ],
+    },
+    { h: "Для кого", p: "Для взрослых, изучающих английский с нуля до среднего уровня. Объяснения на азербайджанском, русском и английском." },
+    { h: "О нас", p: `33English создан и управляется: ${OWNER.ru} (VÖEN ${VOEN}, Баку, Азербайджан).` },
+  ],
+  en: [
+    {
+      h: "What 33English is",
+      p: "33English is an online platform that teaches you to build English sentences in 33 days. The method is based on six core structures: instead of memorising rules, you learn to build any sentence with them.",
+    },
+    {
+      h: "What we offer",
+      ul: [
+        "A 33-day interactive course: explanations, exercises, listening and speaking practice.",
+        "Spaced review, a word collection, games and progress tracking.",
+        "Classes for teachers: homework, attendance and parent reports.",
+        "Live one-to-one and group lessons.",
+      ],
+    },
+    { h: "Who it's for", p: "Adults learning English from beginner to intermediate level. Explanations are in Azerbaijani, Russian and English." },
+    { h: "About us", p: `33English is created and run by ${OWNER.en} (VÖEN ${VOEN}, Baku, Azerbaijan).` },
+  ],
+};
+
+const CONTACT: Record<Lang, Section[]> = {
+  az: [
+    {
+      h: "Bizimlə əlaqə",
+      ul: [`Email: ${E}`, `Telefon və WhatsApp: ${PHONE}`, "Ünvan: Bakı, Azərbaycan", "Cavab vaxtı: iş günləri 10:00–19:00, adətən 24 saat ərzində."],
+    },
+    { h: "Rekvizitlər", ul: [OWNER.az, `VÖEN: ${VOEN}`] },
+    { h: "Ödəniş və hesab məsələləri", p: "Ödəniş, giriş və ya hesabla bağlı sualınız varsa, emailinizi və ödəniş tarixini yazın, tez yoxlayaq." },
+  ],
+  ru: [
+    {
+      h: "Связаться с нами",
+      ul: [`Email: ${E}`, `Телефон и WhatsApp: ${PHONE}`, "Адрес: Баку, Азербайджан", "Время ответа: будни 10:00–19:00, обычно в течение 24 часов."],
+    },
+    { h: "Реквизиты", ul: [OWNER.ru, `VÖEN: ${VOEN}`] },
+    { h: "Оплата и аккаунт", p: "Если вопрос об оплате, входе или аккаунте — укажите свой email и дату оплаты, чтобы мы быстро проверили." },
+  ],
+  en: [
+    {
+      h: "Get in touch",
+      ul: [`Email: ${E}`, `Phone and WhatsApp: ${PHONE}`, "Address: Baku, Azerbaijan", "Reply time: weekdays 10:00–19:00, usually within 24 hours."],
+    },
+    { h: "Business details", ul: [OWNER.en, `VÖEN: ${VOEN}`] },
+    {
+      h: "Payments and accounts",
+      p: "For questions about a payment, signing in or your account, include your email and the payment date so we can check quickly.",
+    },
+  ],
+};
+
+const REFUND: Record<Lang, Section[]> = {
+  az: [
+    { h: "Nə alırsınız", p: "Premium rəqəmsal xidmətdir: ödənişdən dərhal sonra kursun bütün 33 günü hesabınızda açılır. Fiziki məhsul göndərilmir." },
+    {
+      h: "Geri qaytarma",
+      p: `Ödənişdən sonra 7 gün ərzində müraciət etsəniz və 8-ci gündən sonrakı dərslərdən heç birini bitirməmisinizsə, pulunuz tam qaytarılır. Müraciət üçün ${E} ünvanına hesabınızın emailini və ödəniş tarixini yazın.`,
+    },
+    {
+      h: "Qaytarma müddəti",
+      p: "Təsdiqlənmiş qaytarma 5 iş günü ərzində ödəniş etdiyiniz karta göndərilir. Pulun kartınıza düşməsi bankınızdan asılı olaraq bir neçə gün çəkə bilər.",
+    },
+    { h: "Avtomatik ödəniş yoxdur", p: "Aylıq plan 30 gün üçündür və avtomatik yenilənmir, kartınızdan özbaşına heç nə tutulmur." },
+  ],
+  ru: [
+    { h: "Что вы покупаете", p: "Premium — цифровая услуга: сразу после оплаты в аккаунте открываются все 33 дня курса. Физические товары не отправляются." },
+    {
+      h: "Возврат",
+      p: `Если вы обратитесь в течение 7 дней после оплаты и не прошли ни одного урока после 8-го дня, деньги возвращаются полностью. Напишите на ${E}, указав email аккаунта и дату оплаты.`,
+    },
+    {
+      h: "Сроки",
+      p: "Одобренный возврат отправляется на карту, с которой была оплата, в течение 5 рабочих дней. Зачисление может занять несколько дней в зависимости от банка.",
+    },
+    { h: "Без автоплатежей", p: "Месячный план действует 30 дней и не продлевается автоматически, с карты ничего не списывается без вашего ведома." },
+  ],
+  en: [
+    {
+      h: "What you buy",
+      p: "Premium is a digital service: all 33 days of the course unlock in your account right after payment. Nothing physical is shipped.",
+    },
+    {
+      h: "Refunds",
+      p: `If you ask within 7 days of paying and haven't completed any lesson after Day 8, you get a full refund. Email ${E} with your account email and the payment date.`,
+    },
+    {
+      h: "Timing",
+      p: "Approved refunds are sent to the card you paid with within 5 business days. It may take a few more days to appear, depending on your bank.",
+    },
+    { h: "No automatic charges", p: "The monthly plan lasts 30 days and doesn't renew; nothing is charged to your card without you." },
+  ],
+};
+
 const TITLE = {
+  about: { az: "Haqqımızda", ru: "О нас", en: "About us" },
+  contact: { az: "Əlaqə", ru: "Контакты", en: "Contact" },
+  refund: { az: "Geri qaytarma qaydaları", ru: "Правила возврата", en: "Refund policy" },
   privacy: { az: "Məxfilik siyasəti", ru: "Политика конфиденциальности", en: "Privacy policy" },
   terms: { az: "İstifadə şərtləri", ru: "Условия использования", en: "Terms of service" },
 };
 
-export function LegalText({ doc }: { doc: "privacy" | "terms" }) {
+const DOCS = { privacy: PRIVACY, terms: TERMS, about: ABOUT, contact: CONTACT, refund: REFUND };
+
+export function LegalText({ doc }: { doc: keyof typeof DOCS }) {
   const lang = useLang();
-  const body = (doc === "privacy" ? PRIVACY : TERMS)[lang];
+  const body = DOCS[doc][lang];
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-12 sm:px-6 md:pt-16">

@@ -23,10 +23,13 @@ const COLS = [
     ],
   },
   {
-    title: "Legal",
+    title: "Company",
     links: [
+      ["/about", "About us"],
+      ["/contact", "Contact"],
       ["/privacy", "Privacy policy"],
       ["/terms", "Terms of service"],
+      ["/refund", "Refund policy"],
     ],
   },
 ] as const;
