@@ -62,14 +62,14 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
     return () => clearInterval(t);
   }, [paidOrder, confirmed, refresh]);
 
-  const pay = async () => {
+  const pay = async (test = false) => {
     setBusy(true);
     setMsg(null);
     try {
       const r = await fetch("/api/pay/create", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ plan, useOrion, lang }),
+        body: JSON.stringify({ plan, useOrion, lang, test }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.url) throw new Error(j.error ?? "Couldn't open the payment page.");
@@ -154,7 +154,7 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
                 <Tr>{". It doesn't renew by itself — nothing is charged automatically."}</Tr>
               </p>
               {configured && (
-                <button type="button" onClick={pay} disabled={busy} className={`${button("secondary")} mt-5`}>
+                <button type="button" onClick={() => void pay()} disabled={busy} className={`${button("secondary")} mt-5`}>
                   {busy ? <Tr>{"Opening…"}</Tr> : `Add 30 days — ${fmt(q.amount)}`}
                 </button>
               )}
@@ -211,9 +211,14 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
                 <Tr>{"To pay:"}</Tr> <b className="text-2xl">{fmt(q.amount)}</b>
                 {q.orion > 0 && <span className="ml-2 text-muted line-through">{fmt(q.price)}</span>}
               </p>
-              <button type="button" onClick={pay} disabled={busy} className={`${button("primary", "lg")} mt-4 w-full sm:w-auto`}>
+              <button type="button" onClick={() => void pay()} disabled={busy} className={`${button("primary", "lg")} mt-4 w-full sm:w-auto`}>
                 {busy ? <Tr>{"Opening secure payment…"}</Tr> : <Tr>{"Pay securely"}</Tr>}
               </button>
+              {params.get("test") === "1" && (
+                <button type="button" onClick={() => void pay(true)} disabled={busy} className={`${button("secondary")} mt-3 block`}>
+                  Test (admin): 1 AZN
+                </button>
+              )}
             </>
           ) : (
             <div className="mt-6">
