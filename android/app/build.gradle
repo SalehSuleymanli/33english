@@ -57,7 +57,7 @@ android {
         applicationId "com.english33.app"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode ((project.findProperty("versionCode") ?: "1") as String).toInteger()
+        versionCode Integer.parseInt((project.findProperty("versionCode") ?: "1").toString())
         versionName "1.0.0"
 
         // The name for the application
