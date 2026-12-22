@@ -23,18 +23,21 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace bundleRelease -PversionCode=${{ github.run_number }} 2>&1 | tee ../build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 33english-unsigned-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
       - name: Publish as a GitHub release (signed afterwards, outside CI)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/bundle/release/app-release.aab 33english-unsigned-${{ github.run_number }}.aab
+          set -o pipefail
           gh release create "android-${{ github.run_number }}" 33english-unsigned-${{ github.run_number }}.aab \
-            --title "Android build ${{ github.run_number }}" --notes "Unsigned bundle, versionCode ${{ github.run_number }}." --prerelease
-      - name: Publish the build log when something fails
+            --title "Android build ${{ github.run_number }}" --notes "Unsigned bundle, versionCode ${{ github.run_number }}." --prerelease 2>&1 | tee release.log
+      - name: Report the error as an annotation
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          touch build.log
-          tail -c 200000 build.log > build-log.txt || true
-          gh release create "android-log-${{ github.run_number }}" build-log.txt --title "Android build log ${{ github.run_number }}" --notes "Failed build log." --prerelease
+          touch build.log release.log
+          msg=$( (grep -nE "FAILURE|What went wrong|error|Error|Exception" build.log | head -n 25; echo ---; tail -n 25 build.log; echo --- release; cat release.log) | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=android-build::$msg"
