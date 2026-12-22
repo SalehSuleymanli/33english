@@ -5,15 +5,11 @@ import { createPayment, epointConfigured } from "@/lib/payments/epoint";
 import { quote } from "@/lib/payments/plans";
 import { isPaymentsConfigured } from "@/lib/env";
 import { allow } from "@/lib/rate-limit";
-import { roleOf } from "@/lib/classroom/server";
-
-/** Admin-only test payment: 1 AZN, gives the admin 30 days, so the real Epoint flow can be checked cheaply. */
-const TEST_AMOUNT = 1;
+import { TEST_PRICE, isTestPriceAccount } from "@/lib/payments/test-accounts";
 
 const Body = z.object({
   plan: z.enum(["monthly", "annual"]),
   useOrion: z.boolean().default(false),
-  test: z.boolean().default(false),
   lang: z.enum(["az", "en", "ru"]).default("az"),
 });
 
@@ -30,9 +26,8 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   if (!(await allow(admin, `pay:${user.id}`, 3600, 10)))
     return NextResponse.json({ error: "Too many payment attempts. Try again in an hour." }, { status: 429 });
-  const { useOrion, lang, test } = parsed.data;
-  if (test && (await roleOf(admin, user.id)) !== "admin") return NextResponse.json({ error: "Not available." }, { status: 403 });
-  const plan = test ? "monthly" : parsed.data.plan;
+  const { plan, useOrion, lang } = parsed.data;
+  const test = isTestPriceAccount(user.email);
 
   // Orion available = ledger balance minus points held by unpaid orders from the last hour
   let balance = 0;
@@ -48,7 +43,7 @@ export async function POST(req: NextRequest) {
     ]);
     balance = (rows ?? []).reduce((n, r) => n + Number(r.amount), 0) - (held ?? []).reduce((n, r) => n + Number(r.orion_used), 0);
   }
-  const q = test ? { price: TEST_AMOUNT, orion: 0, amount: TEST_AMOUNT } : quote(plan, Math.max(0, balance), useOrion);
+  const q = test ? { price: TEST_PRICE, orion: 0, amount: TEST_PRICE } : quote(plan, Math.max(0, balance), useOrion);
 
   const { data: order, error } = await admin
     .from("payment_orders")
@@ -64,7 +59,7 @@ export async function POST(req: NextRequest) {
   const r = await createPayment({
     orderId: order.id,
     amount: q.amount,
-    description: test ? "33English — test payment" : plan === "annual" ? "33English Premium — lifetime" : "33English Premium — 30 days",
+    description: plan === "annual" ? "33English Premium — lifetime" : "33English Premium — 30 days",
     language: lang,
     successUrl: `${origin}/billing?paid=${order.id}`,
     errorUrl: `${origin}/billing?failed=1`,
