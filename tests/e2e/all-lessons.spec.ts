@@ -3,7 +3,6 @@
  * Needs all days unlocked: run against `DEV_UNLOCK_ALL=true next dev`
  * (see README → Testing). Skipped otherwise.
  */
-import { TEACH } from "../../src/content/teach/registry";
 import { expect, test } from "@playwright/test";
 import { LESSON_LIST } from "../../src/content/lessons/registry";
 import { answer } from "./helpers";
@@ -16,9 +15,10 @@ test.describe("every lesson can be completed with the authored answers", () => {
     test(`Day ${lesson.day}: ${lesson.title}`, async ({ page }) => {
       await page.goto(`/learn/${lesson.day}`);
       await page.getByRole("button", { name: "Start lesson" }).click();
-      const reading = (lesson.forms.length ? 4 : 3) + (TEACH[lesson.day] ? 1 : 0); // + the full explanation step
+      const reading = lesson.forms.length ? 4 : 3; // English: how it works, examples, (forms), mistakes — the native "full explanation" replaces these in AZ / RU
       for (let i = 0; i < reading; i++) await page.getByRole("button", { name: "Continue" }).click();
-      for (const s of lesson.guided.steps) await page.getByRole("group", { name: s.label }).getByRole("button", { name: s.options[s.answer], exact: true }).click();
+      for (const s of lesson.guided.steps)
+        await page.getByRole("group", { name: s.label }).getByRole("button", { name: s.options[s.answer], exact: true }).click();
       await page.getByRole("button", { name: "Continue" }).click();
       for (const ex of lesson.practice.filter((e) => e.type !== "translate")) {
         await answer(page, ex);
@@ -34,8 +34,13 @@ test.describe("every lesson can be completed with the authored answers", () => {
       await page.getByRole("button", { name: "Continue" }).click(); // dialogue
       for (const [k, ex] of lesson.review.entries()) {
         await answer(page, ex);
-        await expect(page.getByRole("status").filter({ hasText: /Correct|Also correct|Not quite|Almost/ }), `${ex.id} should be correct`).toContainText(/Correct|Also correct/);
-        await page.getByRole("button", { name: k === lesson.review.length - 1 ? "Finish lesson" : "Continue" }).last().click();
+        await expect(page.getByRole("status").filter({ hasText: /Correct|Also correct|Not quite|Almost/ }), `${ex.id} should be correct`).toContainText(
+          /Correct|Also correct/,
+        );
+        await page
+          .getByRole("button", { name: k === lesson.review.length - 1 ? "Finish lesson" : "Continue" })
+          .last()
+          .click();
       }
       await expect(page.getByRole("heading", { name: `Day ${lesson.day} complete` })).toBeVisible();
       await expect(page.getByText("100%", { exact: true })).toBeVisible();

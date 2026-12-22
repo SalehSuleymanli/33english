@@ -4,6 +4,7 @@ import { LearnerProvider } from "@/lib/learner/store";
 import { RewardsProvider } from "@/lib/rewards/client";
 import { Toaster } from "@/components/ui/Toaster";
 import { Celebrations } from "@/components/rewards/Celebrations";
+import { PlatformBoot } from "@/components/PlatformBoot";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function Providers({ children }: { children: ReactNode }) {
         {children}
         <Toaster />
         <Celebrations />
+        <PlatformBoot />
       </RewardsProvider>
     </LearnerProvider>
   );

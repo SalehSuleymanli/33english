@@ -14,6 +14,7 @@ import { WaitlistForm } from "@/components/site/WaitlistForm";
 import { LAUNCH_END } from "@/lib/launch";
 import { OrionCard } from "@/components/app/OrionCard";
 import { OrionInfo } from "@/components/app/OrionInfo";
+import { useInAndroidApp } from "@/lib/platform";
 
 type Viewer = {
   signedIn: boolean;
@@ -44,6 +45,7 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
   const q = tp ? { price: tp, orion: 0, amount: tp } : quote(plan, balance, useOrion);
   const paidOrder = params.get("paid");
   const [confirmed, setConfirmed] = useState(false);
+  const inApp = useInAndroidApp();
 
   // after returning from Epoint, wait for the server to confirm the payment
   useEffect(() => {
@@ -82,6 +84,24 @@ export function BillingView({ viewer }: { viewer: Viewer }) {
       setBusy(false);
     }
   };
+
+  // Google Play allows no outside payment for digital goods inside the app: show the status only.
+  if (inApp)
+    return (
+      <div className="max-w-2xl">
+        <h1 className="text-[2rem] font-bold tracking-[-0.02em]">
+          <Tr>{"Subscription"}</Tr>
+        </h1>
+        <div className={`${card} mt-6 p-5`}>
+          <p className="font-bold">{viewer.premium ? <Tr>{"Premium is active on your account."}</Tr> : <Tr>{"Premium can't be bought in the app."}</Tr>}</p>
+          {!viewer.premium && (
+            <p className="mt-2 text-ink-2">
+              <Tr>{"If your account already has Premium, sign in and everything is unlocked here too."}</Tr>
+            </p>
+          )}
+        </div>
+      </div>
+    );
 
   return (
     <div className="max-w-2xl">

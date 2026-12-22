@@ -4,8 +4,54 @@ import day02 from "../../src/content/lessons/day02";
 import { answer, collectErrors } from "./helpers";
 import { generatePuzzle } from "../../src/lib/game/crossword";
 
-const PUBLIC = ["/", "/method", "/journey", "/curriculum", "/pricing", "/faq", "/privacy", "/terms", "/login", "/signup", "/forgot-password", "/reset-password"];
-const APP = ["/today", "/course", "/practice", "/lab", "/words", "/progress", "/scenarios", "/settings", "/billing", "/onboarding", "/scenarios/first-meeting", "/learn/1", "/games", "/speaking", "/speaking/dream-house", "/profile", "/play/crossword", "/play/quest", "/play/conquest", "/intro", "/play/drill/builder", "/play/drill/vocab", "/exams", "/exams/exam-final", "/reading", "/reading/rd-a1-memory", "/ielts", "/ielts/listening", "/ielts/speaking", "/ielts/speaking/work-career", "/ielts/reading", "/ielts/reading/ielts-r1-tea"];
+const PUBLIC = [
+  "/",
+  "/method",
+  "/journey",
+  "/curriculum",
+  "/pricing",
+  "/faq",
+  "/privacy",
+  "/terms",
+  "/login",
+  "/signup",
+  "/forgot-password",
+  "/reset-password",
+];
+const APP = [
+  "/today",
+  "/course",
+  "/practice",
+  "/lab",
+  "/words",
+  "/progress",
+  "/scenarios",
+  "/settings",
+  "/billing",
+  "/onboarding",
+  "/scenarios/first-meeting",
+  "/learn/1",
+  "/games",
+  "/speaking",
+  "/speaking/dream-house",
+  "/profile",
+  "/play/crossword",
+  "/play/quest",
+  "/play/conquest",
+  "/intro",
+  "/play/drill/builder",
+  "/play/drill/vocab",
+  "/exams",
+  "/exams/exam-final",
+  "/reading",
+  "/reading/rd-a1-memory",
+  "/ielts",
+  "/ielts/listening",
+  "/ielts/speaking",
+  "/ielts/speaking/work-career",
+  "/ielts/reading",
+  "/ielts/reading/ielts-r1-tea",
+];
 
 test.describe("routes", () => {
   for (const path of [...PUBLIC, ...APP]) {
@@ -34,7 +80,7 @@ test.describe("learning flow", () => {
     await page.goto("/learn/1");
     await page.getByRole("button", { name: "Start lesson" }).click();
     // reading steps until the guided builder
-    for (let i = 0; i < 5; i++) await page.getByRole("button", { name: "Continue" }).click(); // the full explanation is the first step
+    for (let i = 0; i < (day01.forms.length ? 4 : 3); i++) await page.getByRole("button", { name: "Continue" }).click(); // rule, examples, forms, mistakes
     for (const s of day01.guided.steps) await page.getByRole("button", { name: s.options[s.answer], exact: true }).click();
     await expect(page.getByText(day01.guided.result).first()).toBeVisible();
     await page.getByRole("button", { name: "Continue" }).click();
@@ -57,7 +103,10 @@ test.describe("learning flow", () => {
     // review
     for (const [k, ex] of day01.review.entries()) {
       await answer(page, ex);
-      await page.getByRole("button", { name: k === day01.review.length - 1 ? "Finish lesson" : "Continue" }).last().click();
+      await page
+        .getByRole("button", { name: k === day01.review.length - 1 ? "Finish lesson" : "Continue" })
+        .last()
+        .click();
     }
     await expect(page.getByRole("heading", { name: "Day 1 complete" })).toBeVisible();
     await expect(page.getByText("100%", { exact: true })).toBeVisible();
@@ -70,7 +119,7 @@ test.describe("learning flow", () => {
     await page.reload();
     await expect(page.getByText("1 of 33 days complete.")).toBeVisible();
     await page.goto("/course");
-    await expect(page.getByRole("link", { name: /Day 1: There is \/ there are/ })).toContainText("best 100%");
+    await expect(page.getByRole("link", { name: /Day 1: There is \/ there are/ })).toContainText("Completed · 100%");
     await page.goto("/words");
     await expect(page.getByText(day01.vocabulary[0].term, { exact: true })).toBeVisible();
     await page.goto("/progress");
@@ -81,7 +130,7 @@ test.describe("learning flow", () => {
   test("mistakes go into review, and review reschedules them", async ({ page }) => {
     await page.goto("/learn/2");
     await page.getByRole("button", { name: "Start lesson" }).click();
-    for (let i = 0; i < 5; i++) await page.getByRole("button", { name: "Continue" }).click(); // the full explanation is the first step
+    for (let i = 0; i < (day02.forms.length ? 4 : 3); i++) await page.getByRole("button", { name: "Continue" }).click(); // rule, examples, forms, mistakes
     for (const s of day02.guided.steps) await page.getByRole("button", { name: s.options[s.answer], exact: true }).click();
     await page.getByRole("button", { name: "Continue" }).click();
     // answer the first practice item wrong, the second right
@@ -212,7 +261,10 @@ test.describe("tools", () => {
     await page.getByRole("group", { name: "Options" }).getByRole("button").nth(2).click();
     await page.getByRole("button", { name: "Continue" }).last().click();
     for (let i = 0; i < 2; i++) {
-      await page.getByRole("button", { name: /I said it aloud|Skip speaking/ }).first().click();
+      await page
+        .getByRole("button", { name: /I said it aloud|Skip speaking/ })
+        .first()
+        .click();
       await page.getByRole("button", { name: "Continue" }).last().click();
     }
     await expect(page.getByText("Conversation complete.")).toBeVisible();
